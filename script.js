@@ -72,9 +72,9 @@ const COUNSELLING_TEAMS = {
     { name: "Ipshita Barman", designation: ["Assistant Wellness Instructor", "Psychologist (Spl. Counseling)"], photo: "images/ipshita-barman.webp" },
     { name: "Shivangi Harkare", designation: ["Assistant Wellness Instructor", "Pursuing MA Psychology (Counselling)"], photo: "images/shivangi-harkare.webp" },
     { name: "Apurva Kondgekar", designation: ["Program Coordinator", "MMS, BE"] },
-    { name: "Dinesh Misal", designation: "Administrative Assistant" },
-    { name: "Riya Shinde", designation: "Administrative Assistant" },
-    { name: "Pradeep Patil", designation: "Digital Content Creator" }
+    { name: "Dinesh Misal", designation: "Administrative Assistant", photo: "images/dinesh-misal.webp" },
+    { name: "Riya Shinde", designation: "Administrative Assistant", photo: "images/riya-shinde.webp" },
+    { name: "Pradeep Patil", designation: "Digital Content Creator", photo: "images/pradeep-patil.webp" }
   ]
 };
 const COUNSELLING_VISIBLE = 16;
