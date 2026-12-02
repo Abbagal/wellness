@@ -62,13 +62,22 @@ const BOARD_VISIBLE = 6;
 const COUNSELLING_TEAMS = {
   wellness: [],     // Wellness Counselling Team (CARE)
   flourishing: [    // Flourishing Counselling Team (Flourishing Hub)
+    { name: "Anchita Bhavsar", designation: ["Program Manager", "Wellness Instructor"], photo: "images/anchita-bhavsar.webp" },
     { name: "Chaitali Phadke", designation: ["Wellness Instructor", "Psychologist (Spl. Counseling)"], photo: "images/chaitali-phadke.webp" },
     { name: "Revati Shinde", designation: ["Wellness Instructor", "Psychologist (Spl. Clinical)"] },
     { name: "Charvi Joshi", designation: ["Wellness Instructor", "Psychologist (Spl. Industrial)"], photo: "images/charvi-joshi.webp" },
-    { name: "Malvika Singhal", designation: ["Wellness Instructor", "Psychologist (Spl. Counseling)"], photo: "images/malvika-singhal.webp" }
+    { name: "Malvika Singhal", designation: ["Wellness Instructor", "Psychologist (Spl. Counseling)"], photo: "images/malvika-singhal.webp" },
+    { name: "Chaitralee Deshpande", designation: ["Assistant Wellness Instructor", "Psychologist (Spl. Clinical)"], photo: "images/chaitralee-deshpande.webp" },
+    { name: "Manasi Salvi", designation: ["Assistant Wellness Instructor", "Psychologist (Spl. Clinical)"], photo: "images/manasi-salvi.webp" },
+    { name: "Ipshita Barman", designation: ["Assistant Wellness Instructor", "Psychologist (Spl. Counseling)"], photo: "images/ipshita-barman.webp" },
+    { name: "Shivangi Harkare", designation: ["Assistant Wellness Instructor", "Pursuing MA Psychology (Counselling)"], photo: "images/shivangi-harkare.webp" },
+    { name: "Apurva Kondgekar", designation: ["Program Coordinator", "MMS, BE"] },
+    { name: "Dinesh Misal", designation: "Administrative Assistant" },
+    { name: "Riya Shinde", designation: "Administrative Assistant" },
+    { name: "Pradeep Patil", designation: "Digital Content Creator" }
   ]
 };
-const COUNSELLING_VISIBLE = 8;
+const COUNSELLING_VISIBLE = 16;
 
 // Student Body on the Our People page. { name: "", place: "Hostel 12" or "Department of Physics", photo: "images/name.webp" }
 // An empty list shows placeholder cards until the names are supplied.
