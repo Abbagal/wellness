@@ -64,7 +64,7 @@ const COUNSELLING_TEAMS = {
   flourishing: [    // Flourishing Counselling Team (Flourishing Hub)
     { name: "Anchita Bhavsar", designation: ["Program Manager", "Wellness Instructor"], photo: "images/anchita-bhavsar.webp" },
     { name: "Chaitali Phadke", designation: ["Wellness Instructor", "Psychologist (Spl. Counseling)"], photo: "images/chaitali-phadke.webp" },
-    { name: "Revati Shinde", designation: ["Wellness Instructor", "Psychologist (Spl. Clinical)"] },
+    { name: "Revati Shinde", designation: ["Wellness Instructor", "Psychologist (Spl. Clinical)"], photo: "images/revati-shinde.webp" },
     { name: "Charvi Joshi", designation: ["Wellness Instructor", "Psychologist (Spl. Industrial)"], photo: "images/charvi-joshi.webp" },
     { name: "Malvika Singhal", designation: ["Wellness Instructor", "Psychologist (Spl. Counseling)"], photo: "images/malvika-singhal.webp" },
     { name: "Chaitralee Deshpande", designation: ["Assistant Wellness Instructor", "Psychologist (Spl. Clinical)"], photo: "images/chaitralee-deshpande.webp" },
