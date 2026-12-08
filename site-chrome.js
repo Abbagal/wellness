@@ -104,7 +104,7 @@
         '<p class="safety">If you or someone you know is in immediate danger, call <span data-phone="emergency" data-empty="112">112</span>.</p>' +
         '<p class="privacy">' + icon("shield") + "<span>Your privacy comes first. This site has no sign-ups, no forms and no tracking, and keeps none of your data.</span></p>" +
         "<p>© IIT Bombay, Student Wellness</p>" +
-        '<p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg" target="_blank" rel="noopener">Main Building</a> by Shishirdasika, CC BY-SA 4.0, cropped.</p>' +
+        '<p class="credit">Photos: <a href="https://commons.wikimedia.org/wiki/File:IITB_Large_hall_in_lecture_hall_complex.JPG" target="_blank" rel="noopener">Lecture hall, Lecture Hall Complex</a> by Prateek Karandikar, CC BY-SA 4.0, resized; <a href="https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg" target="_blank" rel="noopener">Main Building</a> by Shishirdasika, CC BY-SA 4.0, cropped.</p>' +
       "</div>" +
     "</footer>";
 
