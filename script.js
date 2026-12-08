@@ -537,6 +537,34 @@ const HIGHLIGHTS = [
     byId.forEach((a, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
   }
 
+  // home: initiatives as a programme, with Prevent / Respond / Flourish tabs (without JavaScript all three show)
+  const prog = $("[data-prog]");
+  if (prog) {
+    const pTabs = $$("[role=tab]", prog);
+    let pCur = 0;
+    const pShow = (n, focus) => {
+      pCur = (n + pTabs.length) % pTabs.length;
+      pTabs.forEach((t, i) => {
+        const on = i === pCur;
+        t.setAttribute("aria-selected", on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (focus) pTabs[pCur].focus();
+    };
+    prog.classList.add("js");
+    pTabs.forEach((t, i) => {
+      t.addEventListener("click", () => pShow(i));
+      t.addEventListener("keydown", (e) => {
+        const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (d) { e.preventDefault(); pShow(pCur + d, true); }
+        if (e.key === "Home") { e.preventDefault(); pShow(0, true); }
+        if (e.key === "End") { e.preventDefault(); pShow(pTabs.length - 1, true); }
+      });
+    });
+    pShow(0);
+  }
+
   // RISE: the four pillars turn every few seconds until someone picks one; arrow keys move between them
   const rsTabs = $$(".rs-tabs [role=tab]");
   if (rsTabs.length) {

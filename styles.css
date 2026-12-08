@@ -1164,3 +1164,124 @@ img.portrait { object-fit: cover; object-position: center 18%; }
 @media (min-width: 960px) { .counters > div.pending:first-child { grid-row: auto; } }
 @media (min-width: 1000px) { .jr-body { padding: 18px; } .jr-body h3 { font-size: 1.12rem; } .jr-body p:not(.jr-when) { font-size: .94rem; } }
 .btn[hidden], [data-motto][hidden] { display: none !important; }
+
+/* ---- design pass 7 (2026-12-08): make the NWC26 lessons visible, still in our own blues ----
+   The user said the lessons could not be seen, because everything sat in the same white cards.
+   Four bigger moves: a framed "help at a glance" bar; initiatives as a programme with
+   Prevent / Respond / Flourish tabs, a time column and cards that open; the journey on a
+   deep blue band with big figures; and the team as rings of photos, like a speakers' grid. */
+
+/* 1. help at a glance: one framed bar with a label and dividers, not four loose boxes */
+.help-strip { padding-block: 0 clamp(28px, 4vw, 44px); }
+.help-strip .hs-inner { width: calc(100% - 2 * var(--gutter)); max-width: calc(1200px - 2 * var(--gutter)); gap: 0; padding: 0; border: 1px solid var(--line); border-radius: 26px; background: var(--white); box-shadow: 0 24px 50px -38px rgba(27, 58, 107, .6); overflow: hidden; }
+.hs-label { display: flex; align-items: center; gap: 6px; padding: 16px 22px; background: var(--heading); color: #fff; font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.hs-label span { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.35rem; letter-spacing: 0; text-transform: none; }
+.help-strip .hs-item { border: 0; border-radius: 0; background: var(--white); padding: 18px 22px; border-top: 1px solid var(--line); }
+.help-strip .hs-item:hover { background: var(--soft); box-shadow: none; transform: none; }
+.help-strip .hs-free { padding: 18px 22px; border-top: 1px solid var(--line); background: var(--soft); }
+@media (min-width: 640px) {
+  .help-strip .hs-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hs-label { grid-column: 1 / -1; }
+  .help-strip .hs-item:nth-of-type(2n) { border-left: 1px solid var(--line); }
+  .help-strip .hs-free { border-left: 1px solid var(--line); }
+}
+@media (min-width: 1240px) {
+  .help-strip .hs-inner { grid-template-columns: 130px repeat(3, minmax(0, 1fr)) auto; }
+  .hs-label { grid-column: auto; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; }
+  .help-strip .hs-item, .help-strip .hs-free { border-top: 0; border-left: 1px solid var(--line); }
+}
+
+/* 2. initiatives as a programme */
+.prog { display: grid; gap: 22px; }
+.prog-tabs { display: grid; gap: 10px; }
+.prog-tab { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); color: var(--heading); font: inherit; text-align: left; cursor: pointer; transition: background .25s, border-color .25s, box-shadow .25s, color .25s; }
+.prog-tab:hover { border-color: var(--mid); }
+.pt-icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--soft); color: var(--mid); transition: background .25s, color .25s; }
+.pt-icon .ic { width: 22px; height: 22px; }
+.pt-text { display: flex; flex-direction: column; line-height: 1.3; }
+.pt-text b { font-family: var(--display); font-weight: 600; font-size: 1.2rem; letter-spacing: -.02em; }
+.pt-text small { font-size: .9rem; color: var(--muted); }
+.prog-tab[aria-selected="true"] { background: var(--heading); border-color: var(--heading); color: #fff; box-shadow: 0 20px 40px -26px rgba(27, 58, 107, .9); }
+.prog-tab[aria-selected="true"] .pt-icon { background: rgba(255, 255, 255, .14); color: #fff; }
+.prog-tab[aria-selected="true"] .pt-text small { color: #C9DAF0; }
+.prog-panel-title { margin: 0 0 12px; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--mid-dark); }
+.prog.js .prog-panel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.prog:not(.js) .prog-panel + .prog-panel { margin-top: 28px; }
+.prog-list { position: relative; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.prog-item { position: relative; display: grid; gap: 8px; }
+.prog-when { display: flex; align-items: baseline; gap: 10px; margin: 0; color: var(--heading); }
+.prog-when b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 1.5rem; line-height: 1.1; color: var(--mid); }
+.prog-when span:not(.status) { font-size: .82rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.prog-card { border: 1px solid var(--line); border-radius: 20px; background: var(--white); box-shadow: var(--shadow); transition: border-color .25s, box-shadow .25s; }
+.prog-card[open] { border-color: var(--mid); box-shadow: 0 24px 44px -30px rgba(27, 58, 107, .6); }
+.prog-card summary { position: relative; display: grid; gap: 4px; padding: 18px 64px 18px 22px; list-style: none; cursor: pointer; }
+.prog-card summary::-webkit-details-marker { display: none; }
+.prog-card summary:focus-visible { outline: 3px solid var(--mid); outline-offset: 2px; border-radius: 20px; }
+.prog-tag { justify-self: start; padding: 2px 10px; border-radius: 999px; background: var(--soft); font-size: .7rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mid-dark); }
+.prog-title { margin-top: 4px; font-family: var(--display); font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; color: var(--heading); }
+.prog-hook { color: var(--muted); }
+.prog-chev { position: absolute; right: 18px; top: 50%; display: grid; place-items: center; width: 34px; height: 34px; margin-top: -17px; border: 1px solid var(--line); border-radius: 50%; color: var(--mid); transition: transform .3s ease, background .25s; }
+.prog-chev .ic { width: 16px; height: 16px; transform: rotate(90deg); transition: transform .3s ease; }
+.prog-card[open] .prog-chev { background: var(--soft); }
+.prog-card[open] .prog-chev .ic { transform: rotate(-90deg); }
+.prog-more { padding: 0 22px 20px; border-top: 1px dashed var(--line); margin: 0 22px; padding-inline: 0; }
+.prog-more p { margin-top: 14px; color: #3B4A5E; }
+.prog-more .figure { font-weight: 600; color: var(--heading); }
+.prog-more .figure.pending { display: none; }
+.prog-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.btn.small { min-height: 40px; padding: 8px 18px; font-size: .95rem; }
+.prog-item.soon .prog-card { border-style: dashed; box-shadow: none; }
+@media (min-width: 720px) {
+  .prog-list::before { content: ""; position: absolute; left: 150px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(180deg, var(--line), var(--mid) 50%, var(--line)); }
+  .prog-item { grid-template-columns: 128px minmax(0, 1fr); gap: 44px; align-items: start; }
+  .prog-item::before { content: ""; position: absolute; left: 145px; top: 26px; width: 12px; height: 12px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 2px var(--mid); }
+  .prog-item:first-child::before { background: var(--mid); box-shadow: 0 0 0 4px var(--soft), 0 0 0 5px var(--mid); }
+  .prog-when { flex-direction: column; align-items: flex-end; gap: 2px; padding-top: 16px; text-align: right; }
+}
+@media (min-width: 1000px) {
+  .prog { grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .prog-tabs { position: sticky; top: calc(var(--header, 72px) + 24px); }
+}
+
+/* 3. our journey on a deep blue band, with big figures */
+.journey-band { position: relative; background: radial-gradient(70% 90% at 100% 0%, rgba(47, 109, 181, .55), transparent 70%), var(--heading); color: #E6EEF8; }
+.journey-band h2, .journey-band h2 em { color: #fff; }
+.journey-band .folio { color: #C9DAF0; }
+.journey-band .folio span { border-color: rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .08); color: #fff; box-shadow: none; }
+.journey-band .folio::after { background: linear-gradient(90deg, #fff, transparent); }
+.journey-band .section-intro { color: #C9DAF0; }
+.jr-stats { display: grid; gap: 1px; margin: 0 0 clamp(36px, 5vw, 56px); border: 1px solid rgba(255, 255, 255, .18); border-radius: 24px; background: rgba(255, 255, 255, .18); overflow: hidden; }
+.jr-stats div { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; background: var(--heading); }
+.jr-stats dd { order: -1; margin: 0; font-family: var(--serif); font-size: clamp(2.6rem, 2rem + 2.6vw, 4rem); line-height: 1; color: #fff; }
+.jr-stats dd sup { font-size: .45em; vertical-align: super; }
+.jr-stats dt { color: #C9DAF0; font-size: .95rem; }
+@media (min-width: 720px) { .jr-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.journey-band .journey::before { background: linear-gradient(90deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .7) 60%, rgba(255, 255, 255, .2)); }
+.journey-band .jr-dot { background: var(--heading); box-shadow: 0 0 0 2px #fff; }
+.journey-band .jr.ours .jr-dot { background: #fff; box-shadow: 0 0 0 5px rgba(255, 255, 255, .18), 0 0 0 6px #fff; }
+.journey-band .jr.here .jr-dot { background: var(--mid); box-shadow: 0 0 0 2px #fff, 0 0 0 8px rgba(255, 255, 255, .15); }
+.journey-band .jr-body { border-color: rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06); }
+.journey-band .jr.ours .jr-body { border-color: #fff; background: #fff; box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .6); }
+.journey-band .jr.here .jr-body { border-color: rgba(255, 255, 255, .5); }
+.journey-band .jr-when { color: #C9DAF0; }
+.journey-band .jr-body h3 { color: #fff; }
+.journey-band .jr-body p:not(.jr-when) { color: #D5E2F2; }
+.journey-band .jr.ours .jr-when { color: var(--mid-dark); }
+.journey-band .jr.ours h3 { color: var(--heading); }
+.journey-band .jr.ours .jr-body p:not(.jr-when) { color: #3B4A5E; }
+.journey-band .jr-flag.here { background: transparent; color: #fff; border-color: #fff; }
+.journey-band .jr-note { color: #C9DAF0; }
+.journey-band .status { background: transparent; border-color: rgba(255, 255, 255, .45); color: #fff; }
+.journey-band .status::before { background: #fff; }
+.journey-band :focus-visible { outline-color: #fff; }
+
+/* 4. the team as rings of photos, like a speakers' grid */
+.lead-card { align-items: center; }
+.lead-photo { width: 220px; height: 220px; padding: 6px; background: var(--white); box-shadow: 0 0 0 2px var(--mid), 0 0 0 10px var(--soft), 0 0 0 11px var(--line), 0 30px 50px -26px rgba(27, 58, 107, .7); }
+.side-card .avatar { box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--mid); }
+.people.core-grid { gap: 36px 20px; padding-top: 6px; }
+.people.core-grid li .avatar { width: 136px; height: 136px; box-shadow: 0 0 0 4px var(--white), 0 0 0 6px var(--mid), 0 0 0 14px rgba(47, 109, 181, .08); }
+.people.core-grid li b { margin-top: 18px; font-size: 1.05rem; }
+.people.core-grid li span:not(.avatar) { margin-top: 2px; font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--mid-dark); }
+.band.soft:has(+ .journey-band)::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 44' preserveAspectRatio='none'%3E%3Cpath d='M0 44h1440V28c-240-24-480-28-720-13S240 38 0 20z' fill='%231B3A6B'/%3E%3C/svg%3E"); }
+.journey-band + .band.soft::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 44' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1440v16c-240 24-480 28-720 13S240 6 0 24z' fill='%231B3A6B'/%3E%3C/svg%3E"); }
