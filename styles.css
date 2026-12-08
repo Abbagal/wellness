@@ -1290,8 +1290,12 @@ img.portrait { object-fit: cover; object-position: center 18%; }
    "learn more" links and breadcrumbs. An invisible layer around each link grows the area you can
    tap to about 44px tall, without moving anything on the page. */
 @media (pointer: coarse), (max-width: 720px) {
-  :is(dd, p) a:not([class]), li > a:not([class]):is([href^="tel:"], [href^="mailto:"]), .crumbs a, .more-link a, a.learn:not(.btn) { position: relative; }
-  :is(dd, p) a:not([class])::before, li > a:not([class]):is([href^="tel:"], [href^="mailto:"])::before, .crumbs a::before, .more-link a::before, a.learn:not(.btn)::before { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
+  /* links inside text: vertical padding on an inline link grows the tap area on every line it wraps onto, without moving the text */
+  :is(dd, p) a:not([class]), li > a:not([class]):is([href^="tel:"], [href^="mailto:"]), .more-link a { position: relative; padding-block: 11px; }
+  :is(dd, p) a[href^="tel:"]:not([class]) { white-space: nowrap; }
+  /* short links that never wrap: an invisible layer around them */
+  .crumbs a, a.learn:not(.btn) { position: relative; }
+  .crumbs a::before, a.learn:not(.btn)::before { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
   .service .learn { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; }
 }
 /* footer quick links on phones: each one a full 44px row, so they are easy to tap one by one */
@@ -1303,3 +1307,5 @@ img.portrait { object-fit: cover; object-position: center 18%; }
   .footer p > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
   .footer p > a:only-child::before { content: none; }
 }
+/* section pills on Events and RISE: 44px tall on phones */
+@media (pointer: coarse), (max-width: 720px) { .ev-tabs a { display: flex; align-items: center; min-height: 44px; } }
