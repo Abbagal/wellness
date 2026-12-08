@@ -1294,3 +1294,12 @@ img.portrait { object-fit: cover; object-position: center 18%; }
   :is(dd, p) a:not([class])::before, li > a:not([class]):is([href^="tel:"], [href^="mailto:"])::before, .crumbs a::before, .more-link a::before, a.learn:not(.btn)::before { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
   .service .learn { display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; }
 }
+/* footer quick links on phones: each one a full 44px row, so they are easy to tap one by one */
+@media (pointer: coarse), (max-width: 720px) {
+  .footer ul li { display: flex; align-items: center; min-height: 44px; }
+  .footer ul li + li { margin-top: 0; }
+  .footer ul li > a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer ul li > a::before { content: none; }
+  .footer p > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer p > a:only-child::before { content: none; }
+}
