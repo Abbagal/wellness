@@ -19,8 +19,34 @@ const WELLNESS_DATA = {
     careBooking: "https://app.swc.iitb.ac.in/", // SWC appointment portal (from swc.iitb.ac.in/in-person); works on the IITB network only
     guidance: null
   },
-  asOf: "2026-10"
+  asOf: "2026-10",
+  // A short motto under the hero title, only once sir supplies one, e.g. { text: "...", lang: "hi" }
+  motto: null
 };
+
+// "Our journey" (home and About). Oldest first. here: true marks where we stand today.
+// date: null shows "Date being confirmed". link is optional.
+const JOURNEY = [
+  { date: "May 2024", title: "A national programme begins",
+    text: "The Ministry of Education starts the Integrated Approach to Promoting Positive Mental Health in higher education, under the Malaviya Mission Teacher Training Programme." },
+  { date: "Nov 2024", title: "1st National Wellbeing Conclave",
+    text: "Institutions from across India meet at IIT Hyderabad to share what works for student wellbeing." },
+  { date: "22–23 Nov 2025", title: "IIT Bombay hosts the 2nd Conclave", ours: true, link: "events.html",
+    text: "Students and faculty from institutions across the country spend two days on our campus in talks, panels, workshops and exhibitions." },
+  { date: "6–7 Dec 2026", title: "3rd National Wellbeing Conclave",
+    text: "The conversation moves to IIT Ropar, and the network of campuses keeps growing." },
+  { date: "Now", title: "RISE IITB and SHINE", here: true,
+    text: "A wellness app for every student and quiet support in every department are on their way." }
+];
+// IIT Bombay's own milestones (CARE, the 24x7 WRT, the Flourishing Hub) go in JOURNEY once the office confirms their dates.
+const JOURNEY_NOTE = "Our own milestones, from the first CARE sessions to the 24x7 Wellness Response Team and the Flourishing Hub, will be added here once their dates are confirmed.";
+
+// Quiet places on campus (About page). mapQuery opens Google Maps; keep the list short and calm.
+const QUIET_PLACES = [
+  { name: "The Powai Lake side", when: "Sunrise and sunset", text: "The campus sits beside Powai Lake. A slow walk along the lakeside road is one of the gentlest ways to start or end a day. Stay on the road, away from the water's edge.", mapQuery: "Powai Lake IIT Bombay" },
+  { name: "Central Library", when: "During library hours", text: "Quiet reading rooms for the days when you need stillness more than conversation.", mapQuery: "Central Library IIT Bombay" },
+  { name: "Gymkhana grounds", when: "Early morning or evening", text: "Open grounds for a walk, a run, or simply sitting under the sky for a while.", mapQuery: "Gymkhana IIT Bombay" }
+];
 
 // The numbers in the "Get help now" panel and on the Get Help page, in this order.
 // key points into WELLNESS_DATA.helplines; a null number shows as "to be confirmed".
@@ -88,14 +114,14 @@ const STUDENT_BODY = {
 };
 const STUDENT_BODY_VISIBLE = 10;
 
-// { caption: "", photo: "images/name.webp", alt: "" }. Captions below mark the six events the brief asks for.
+// { caption: "", photo: "images/name.webp", alt: "" }. Without a photo, a "Photograph coming soon" card shows the caption.
 const HIGHLIGHTS = [
-  { caption: "[A workshop in progress]" },
-  { caption: "[Wellbeing Ambassador training]" },
-  { caption: "[A yoga or breathwork session]" },
-  { caption: "[An orientation or hostel wellbeing event]" },
-  { caption: "[A student mentors' meet]" },
-  { caption: "[A Flourishing Hub gathering]" }
+  { caption: "A workshop in progress" },
+  { caption: "Wellbeing Ambassador training" },
+  { caption: "A yoga or breathwork session" },
+  { caption: "An orientation or hostel wellbeing event" },
+  { caption: "A student mentors' meet" },
+  { caption: "A Flourishing Hub gathering" }
 ];
 
 /* ---- Page behaviour below; no content to edit. ---- */
@@ -104,7 +130,8 @@ const HIGHLIGHTS = [
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const PLACEHOLDER = "[XX]";
+  // honest status labels stand in for anything the office has not confirmed yet
+  const status = (text) => { const s = document.createElement("span"); s.className = "status"; s.textContent = text; return s; };
   const digits = (n) => n.replace(/[^\d+]/g, "");
   const fmt = (n) => Number(n).toLocaleString("en-IN");
   const el = (tag, cls, text) => {
@@ -134,7 +161,7 @@ const HIGHLIGHTS = [
       const row = el(v ? "a" : "div", "call" + (v ? "" : " pending"));
       if (v) row.href = "tel:" + digits(v);
       const text = el("span", "call-text");
-      text.append(el("b", "", c.name), el("span", "", c.note), el("span", "call-number", v || "[number to be confirmed]"));
+      text.append(el("b", "", c.name), el("span", "", c.note), v ? el("span", "call-number", v) : status("Number to be confirmed"));
       row.appendChild(text);
       if (v) row.appendChild(icon("phone"));
       li.appendChild(row);
@@ -151,9 +178,10 @@ const HIGHLIGHTS = [
       head.append(el("h3", "", sv.name), el("span", "tag", "Confidential"));
       card.append(head, el("p", "", sv.what));
       const dl = el("dl", "facts");
-      [["When", sv.when, "[hours]"], ["How", sv.how, "[how to reach]"], ["Where", sv.where, "[location]"]].forEach(([k, v, ph]) => {
-        const row = el("div");
-        row.append(el("dt", "", k), el("dd", v ? "" : "ph", v || ph));
+      [["When", sv.when], ["How", sv.how], ["Where", sv.where]].forEach(([k, v]) => {
+        const row = el("div"), dd = el("dd");
+        dd.append(v || status("To be confirmed"));
+        row.append(el("dt", "", k), dd);
         dl.appendChild(row);
       });
       card.appendChild(dl);
@@ -170,10 +198,26 @@ const HIGHLIGHTS = [
   }
 
   /* data into the page */
+  // data-if: the whole phrase is left out until its figure is confirmed
+  $$("[data-if]").forEach((n) => { if (WELLNESS_DATA[n.dataset.if] === null) n.remove(); });
+  // data-bind: a confirmed figure; otherwise nothing on cards, or the data-empty words in a sentence
   $$("[data-bind]").forEach((n) => {
     const v = WELLNESS_DATA[n.dataset.bind];
-    n.textContent = v === null ? PLACEHOLDER : fmt(v);
+    if (v !== null) { n.textContent = fmt(v); return; }
+    const fig = n.closest(".figure");
+    // on a card the figure simply stays out until it is confirmed; "At a glance" says the figures are being compiled
+    if (fig) { fig.classList.add("pending"); fig.replaceChildren(); return; }
+    if (n.isConnected) n.textContent = n.dataset.empty || "";
   });
+  const counts = $$("[data-count]");
+  counts.forEach((n) => {
+    if (WELLNESS_DATA[n.dataset.count] !== null) return;
+    n.replaceChildren(status("Being compiled"));
+    n.closest("div").classList.add("pending");
+  });
+  if (counts.length && counts.every((n) => WELLNESS_DATA[n.dataset.count] === null) && $(".as-of")) {
+    $(".as-of").replaceChildren("The Student Wellness office is compiling this year's figures. They will appear here once confirmed.");
+  }
   const [y, m] = WELLNESS_DATA.asOf.split("-").map(Number);
   if ($("#asOf")) $("#asOf").textContent = new Date(y, m - 1, 1).toLocaleDateString("en-IN", { month: "long", year: "numeric" });
 
@@ -186,7 +230,7 @@ const HIGHLIGHTS = [
   $$("[data-mail]").forEach((a) => { a.href = "mailto:" + lines.wrtEmail; a.textContent = a.textContent.includes("@") ? lines.wrtEmail : a.textContent; });
   $$("[data-phone]").forEach((n) => {
     const v = lines[n.dataset.phone];
-    if (v === null) { n.textContent = n.dataset.empty; return; }
+    if (v === null) { n.replaceChildren(status(n.dataset.empty || "To be confirmed")); return; }
     const a = el("a", "", v);
     a.href = "tel:" + digits(v);
     n.replaceChildren(a);
@@ -201,6 +245,54 @@ const HIGHLIGHTS = [
     n.replaceWith(a);
   });
 
+  /* motto under the hero title, once supplied */
+  const motto = $("[data-motto]");
+  if (motto && WELLNESS_DATA.motto) {
+    motto.textContent = WELLNESS_DATA.motto.text;
+    if (WELLNESS_DATA.motto.lang) motto.lang = WELLNESS_DATA.motto.lang;
+    motto.hidden = false;
+  }
+
+  /* feedback: an email draft with a subject line; nothing is stored by the site */
+  $$("[data-feedback]").forEach((a) => {
+    a.href = "mailto:" + lines.wrtEmail + "?subject=" + encodeURIComponent("Feedback on Student Wellness");
+  });
+
+  /* our journey: a milestone path, with "You are here" on today's step */
+  $$("[data-journey]").forEach((ol) => {
+    JOURNEY.forEach((j) => {
+      const li = el("li", "jr" + (j.ours ? " ours" : "") + (j.here ? " here" : ""));
+      if (j.here) li.setAttribute("aria-current", "step");
+      const when = el("p", "jr-when");
+      when.append(j.date ? j.date : status("Date being confirmed"));
+      if (j.ours) when.append(el("span", "jr-flag", "IIT Bombay"));
+      if (j.here) when.append(el("span", "jr-flag here", "You are here"));
+      const body = el("div", "jr-body");
+      body.append(when, el("h3", "", j.title), el("p", "", j.text));
+      if (j.link) { const a = el("a", "learn", "See the conclave"); a.href = j.link; a.appendChild(icon("right")); body.appendChild(a); }
+      li.append(el("span", "jr-dot"), body);
+      ol.appendChild(li);
+    });
+    if (JOURNEY_NOTE) {
+      const note = el("p", "jr-note");
+      note.append(status("Being compiled"), " " + JOURNEY_NOTE);
+      ol.after(note);
+    }
+  });
+
+  /* quiet places on campus */
+  const quiet = $("#quietPlaces");
+  if (quiet) {
+    QUIET_PLACES.forEach((q) => {
+      const li = el("li", "quiet");
+      const a = el("a", "learn", "Open in Google Maps");
+      a.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q.mapQuery);
+      a.target = "_blank"; a.rel = "noopener";
+      li.append(el("p", "quiet-when", q.when), el("h3", "", q.name), el("p", "", q.text), a);
+      quiet.appendChild(li);
+    });
+  }
+
   /* one observer helper: each block runs once when it enters view */
   function once(nodes, fn, threshold = 0.12) {
     if (reduced || !("IntersectionObserver" in window)) { nodes.forEach(fn); return; }
@@ -212,9 +304,8 @@ const HIGHLIGHTS = [
   once($$(".reveal"), (n) => n.classList.add("in"));
 
   /* counters: null shows the placeholder and does not animate */
-  once($$("[data-count]"), (n) => {
+  once(counts.filter((n) => WELLNESS_DATA[n.dataset.count] !== null), (n) => {
     const to = WELLNESS_DATA[n.dataset.count];
-    if (to === null) { n.textContent = PLACEHOLDER; return; }
     if (reduced) { n.textContent = fmt(to); return; }
     const start = performance.now(), dur = 1500;
     (function tick(now) {
@@ -316,6 +407,13 @@ const HIGHLIGHTS = [
   function peopleGrid(list, visible) {
     const ul = document.getElementById(list.id), btn = document.getElementById(list.id + "Toggle");
     if (!ul) return;
+    if (!list.people.length) {
+      const li = el("li", "soon-card");
+      li.append(status("Coming soon"), el("p", "", list.soon));
+      ul.classList.add("is-soon");
+      ul.appendChild(li);
+      return;
+    }
     list.people.forEach((p, i) => {
       const li = personCard(p);
       if (i >= visible) li.hidden = true;
@@ -331,22 +429,16 @@ const HIGHLIGHTS = [
       });
     }
   }
-  const placeholders = (n, place) => Array.from({ length: n }, () => ({ name: "[Name]", lines: [place] }));
-  peopleGrid({ id: "board", people: ADVISORY_BOARD.length
-    ? ADVISORY_BOARD.map((p) => ({ name: p.name, photo: p.photo, lines: [p.designation, p.affiliation] }))
-    : Array.from({ length: 10 }, () => ({ name: "[Name]", lines: ["[Designation]", "[Affiliation]"] })) }, BOARD_VISIBLE);
-  [["wellness", "wellnessCounsellors"], ["flourishing", "flourishingCounsellors"]].forEach(([key, id]) => {
-    const list = COUNSELLING_TEAMS[key];
-    peopleGrid({ id, people: list.length
-      ? list.map((p) => ({ name: p.name, photo: p.photo, lines: [].concat(p.designation) }))
-      : placeholders(4, "[Designation]") }, COUNSELLING_VISIBLE);
+  peopleGrid({ id: "board", soon: "The members of the Advisory Board will be introduced here.",
+    people: ADVISORY_BOARD.map((p) => ({ name: p.name, photo: p.photo, lines: [p.designation, p.affiliation] })) }, BOARD_VISIBLE);
+  [["wellness", "wellnessCounsellors", "The CARE counsellors will be introduced here."],
+   ["flourishing", "flourishingCounsellors", "The Flourishing Hub team will be introduced here."]].forEach(([key, id, soon]) => {
+    peopleGrid({ id, soon, people: COUNSELLING_TEAMS[key].map((p) => ({ name: p.name, photo: p.photo, lines: [].concat(p.designation) })) }, COUNSELLING_VISIBLE);
   });
-  [["institute", "ambInstitute", "[Programme, year]"], ["hostel", "ambHostel", "[Hostel]"], ["department", "ambDepartment", "[Department]"]]
-    .forEach(([key, id, place]) => {
-      const list = STUDENT_BODY[key];
-      peopleGrid({ id, people: list.length
-        ? list.map((p) => ({ name: p.name, photo: p.photo, lines: [p.place] }))
-        : placeholders(5, place) }, STUDENT_BODY_VISIBLE);
+  [["institute", "ambInstitute", "Institute"], ["hostel", "ambHostel", "Hostel"], ["department", "ambDepartment", "Department"]]
+    .forEach(([key, id, level]) => {
+      peopleGrid({ id, soon: level + " Wellbeing Ambassadors for this year will be listed here once they are selected.",
+        people: STUDENT_BODY[key].map((p) => ({ name: p.name, photo: p.photo, lines: [p.place] })) }, STUDENT_BODY_VISIBLE);
     });
 
   /* report tabs (reports page) */
@@ -361,20 +453,24 @@ const HIGHLIGHTS = [
     });
     const items = REPORTS.filter((r) => r.category === cat).sort((a, b) => b.year - a.year);
     reportPanel.replaceChildren();
-    (items.length ? items : [null]).forEach((r) => {
+    if (!items.length) {
+      const row = el("div", "report soon");
+      const title = el("div", "report-title");
+      title.append(el("b", "", cat), el("span", "", "The first documents in this section will be published here."));
+      row.append(icon("file"), title, status("Coming soon"));
+      reportPanel.appendChild(row);
+      return;
+    }
+    items.forEach((r) => {
       const row = el("div", "report");
       const title = el("div", "report-title");
-      title.append(el("b", "", r ? r.title : "[" + cat + ": title]"), el("span", "", r ? String(r.year) : "[Year]"));
+      title.append(el("b", "", r.title), el("span", "", String(r.year)));
       row.append(icon("file"), title);
-      if (r) {
-        const a = el("a", "btn outline", "Download");
-        a.href = r.file;
-        a.download = "";
-        a.setAttribute("aria-label", "Download " + r.title + ", " + r.year);
-        row.appendChild(a);
-      } else {
-        row.appendChild(el("span", "", "[PDF to be added]"));
-      }
+      const a = el("a", "btn outline", "Download");
+      a.href = r.file;
+      a.download = "";
+      a.setAttribute("aria-label", "Download " + r.title + ", " + r.year);
+      row.appendChild(a);
       reportPanel.appendChild(row);
     });
   }
@@ -406,8 +502,8 @@ const HIGHLIGHTS = [
     } else {
       const ph = el("div", "slide-img");
       ph.setAttribute("role", "img");
-      ph.setAttribute("aria-label", "Event photograph to be supplied");
-      ph.appendChild(icon("image"));
+      ph.setAttribute("aria-label", "Event photograph coming soon");
+      ph.append(icon("image"), status("Photograph coming soon"));
       li.appendChild(ph);
     }
     li.appendChild(el("p", "", h.caption));
@@ -533,7 +629,7 @@ const HIGHLIGHTS = [
     });
   }
 
-  /* ---- motion: staggered 3D reveals, card tilt, hero depth ---- */
+  /* ---- motion: grids fade up one item after another; nothing else moves ---- */
   if (!reduced) {
     // grids rise into place one item after another
     $$(".cards, .trio, .counters, .services, .ladder, .call-list.wide, .ev-facts, .ev-goals, .ev-gallery").forEach((grid) => {
@@ -548,54 +644,6 @@ const HIGHLIGHTS = [
       n.classList.add("in");
       setTimeout(() => n.classList.add("settled"), 1100 + parseInt(n.style.getPropertyValue("--d") || 0, 10));
     });
-
-    // cards and boxes tilt towards the pointer, with a soft light following it
-    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      $$(".cards .card, .trio .box").forEach((c) => {
-        c.classList.add("tilt");
-        const glare = el("span", "glare");
-        glare.setAttribute("aria-hidden", "true");
-        c.appendChild(glare);
-        let frame = 0;
-        c.addEventListener("pointermove", (e) => {
-          cancelAnimationFrame(frame);
-          frame = requestAnimationFrame(() => {
-            const r = c.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-            c.style.setProperty("--ry", ((x - 0.5) * 9).toFixed(2) + "deg");
-            c.style.setProperty("--rx", ((0.5 - y) * 7).toFixed(2) + "deg");
-            c.style.setProperty("--mx", ((x - 0.5) * 8).toFixed(1) + "px");
-            c.style.setProperty("--my", ((y - 0.5) * 8).toFixed(1) + "px");
-            c.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
-            c.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
-          });
-        });
-        c.addEventListener("pointerleave", () => {
-          cancelAnimationFrame(frame);
-          ["--rx", "--ry", "--mx", "--my"].forEach((p) => c.style.removeProperty(p));
-        });
-      });
-    }
-
-    // hero: soft floating orbs and a gentle parallax on the photo
-    const hero = $(".hero");
-    if (hero) {
-      ["orb one", "orb two", "orb three"].forEach((cls) => {
-        const o = el("span", cls);
-        o.setAttribute("aria-hidden", "true");
-        hero.appendChild(o);
-      });
-      const photo = $(".hero-photo", hero);
-      const wide = matchMedia("(min-width: 960px)");
-      let ticking = false;
-      const move = () => {
-        ticking = false;
-        const y = Math.min(window.scrollY, hero.offsetHeight);
-        photo.style.transform = wide.matches ? "translate3d(0," + (y * 0.08).toFixed(1) + "px,0)" : "";
-        hero.style.setProperty("--fade", (1 - (y / hero.offsetHeight) * 0.6).toFixed(3));
-      };
-      addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
-    }
   }
 
   // thin reading-progress bar at the top; it only follows the scroll position

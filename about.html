@@ -72,9 +72,8 @@
         <div class="message-body">
           <h3>Director's Message</h3>
           <blockquote>“The strength of an institution is measured by how it cares for its people.”</blockquote>
-          <p class="byline"><b>[Name]</b><br>Director, IIT Bombay</p>
-          <div class="more" id="msgDirector" hidden><p>[Full text, 150 to 200 words, from the Director's office.]</p></div>
-          <button class="link-btn" type="button" data-expand="msgDirector" aria-expanded="false" aria-controls="msgDirector">Read full message</button>
+          <p class="byline"><b class="tba">To be announced</b><br>Director, IIT Bombay</p>
+          <p class="status-line"><span class="status">Full message coming soon</span></p>
         </div>
       </article>
       <article class="message reveal">
@@ -83,11 +82,32 @@
           <h3>Associate Dean's Message</h3>
           <blockquote>“No student should ever have to wonder where to turn.”</blockquote>
           <p class="byline"><b>Prof. Deepak Marla</b><br>Professor In-Charge<br>Associate Dean, Student Wellness</p>
-          <div class="more" id="msgDean" hidden><p>[Full text, 150 to 200 words, to be supplied by the Associate Dean, Student Wellness.]</p></div>
-          <button class="link-btn" type="button" data-expand="msgDean" aria-expanded="false" aria-controls="msgDean">Read full message</button>
+          <p class="status-line"><span class="status">Full message coming soon</span></p>
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- Our journey: rendered from JOURNEY in script.js -->
+<section class="band" id="journey" aria-labelledby="journeyTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><p class="folio"><span>01</span>Our journey</p><h2 id="journeyTitle">Part of a <em>national movement</em></h2></div>
+      <p class="section-intro">Student wellbeing is now a national priority in higher education. IIT Bombay hosted the second National Wellbeing Conclave, and the work carries on here every day.</p>
+    </div>
+    <ol class="journey reveal" data-journey></ol>
+  </div>
+</section>
+
+<!-- Quiet places on campus: rendered from QUIET_PLACES in script.js -->
+<section class="band soft" id="quiet-places" aria-labelledby="quietTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><p class="folio"><span>02</span>Beyond the centre</p><h2 id="quietTitle">Quiet places <em>on campus</em></h2></div>
+      <p class="section-intro">Wellbeing is not only found in a counselling room. A few calm corners for a free hour. Know one we missed? <a href="mailto:wellness@iitb.ac.in" data-mail>Write to us</a>.</p>
+    </div>
+    <ul class="quiet-list reveal" id="quietPlaces"></ul>
   </div>
 </section>
 

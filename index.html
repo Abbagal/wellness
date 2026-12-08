@@ -58,6 +58,7 @@
   <div class="wrap hero-copy">
     <p class="eyebrow">Student Wellness, IIT Bombay</p>
     <h1 id="heroTitle">Wellness at <em>IIT Bombay</em></h1>
+    <p class="hero-motto" data-motto hidden></p>
     <p class="hero-sub">Care that is always on. Support that is always near. A community that flourishes together.</p>
     <div class="btn-row">
       <a class="btn" href="get-help.html">Get Support Now</a>
@@ -216,11 +217,44 @@
   </div>
 </section>
 
-<!-- Messages: the Director, then the Associate Dean -->
-<section class="band soft" aria-labelledby="messagesTitle">
+<!-- 03 Who we support: one short answer for each audience -->
+<section class="band soft" aria-labelledby="supportTitle">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><p class="folio"><span>03</span>Messages</p><h2 id="messagesTitle">Messages from <em>Our Leadership</em></h2></div>
+      <div><p class="folio"><span>03</span>Who we support</p><h2 id="supportTitle">Who we <em>support</em></h2></div>
+      <p class="section-intro">Students first, always. And the people around them, who are often the first to notice.</p>
+    </div>
+    <div class="audience reveal">
+      <article class="aud">
+        <span class="aud-icon" aria-hidden="true"><svg class="ic"><use href="#i-user"/></svg></span>
+        <p class="aud-tag">For students</p>
+        <h3>Whatever you are carrying, <em>you can bring it here.</em></h3>
+        <p>Counselling, a 24x7 response team, psychiatry, peer support and programmes to help you thrive. Free, confidential, and no reason is too small.</p>
+        <a class="learn" href="get-help.html">Where to start<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </article>
+      <article class="aud">
+        <span class="aud-icon" aria-hidden="true"><svg class="ic"><use href="#i-book"/></svg></span>
+        <p class="aud-tag">For faculty and staff</p>
+        <h3>Worried about a student? <em>You do not have to handle it alone.</em></h3>
+        <p>Call the Wellness Response Team at any hour, or encourage the student to book a CARE session. We will tell you what to do next.</p>
+        <a class="learn" href="get-help.html#who-to-write">Who to contact<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </article>
+      <article class="aud">
+        <span class="aud-icon" aria-hidden="true"><svg class="ic"><use href="#i-heart"/></svg></span>
+        <p class="aud-tag">For parents and families</p>
+        <h3>Far from home, <em>but never on their own.</em></h3>
+        <p>If you are worried about your child, you can share your concern with the Wellness Response Team, at any hour, by phone or WhatsApp.</p>
+        <a class="learn" href="tel:+918356810252" data-tel>Call the Wellness Response Team<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Messages: the Director, then the Associate Dean -->
+<section class="band" aria-labelledby="messagesTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><p class="folio"><span>04</span>Messages</p><h2 id="messagesTitle">Messages from <em>Our Leadership</em></h2></div>
       <p class="section-intro">Why student wellbeing sits at the heart of life at IIT Bombay.</p>
     </div>
     <article class="message solo reveal">
@@ -228,9 +262,8 @@
       <div class="message-body">
         <h3>Director's Message</h3>
         <blockquote>“The strength of an institution is measured by how it cares for its people.”</blockquote>
-        <p class="byline"><b>[Name]</b><br>Director, IIT Bombay</p>
-        <div class="more" id="msgDirectorHome" hidden><p>[Full text, 150 to 200 words, from the Director's office.]</p></div>
-        <button class="link-btn" type="button" data-expand="msgDirectorHome" aria-expanded="false" aria-controls="msgDirectorHome">Read full message</button>
+        <p class="byline"><b class="tba">To be announced</b><br>Director, IIT Bombay</p>
+        <p class="status-line"><span class="status">Full message coming soon</span></p>
       </div>
     </article>
     <article class="message solo reveal">
@@ -239,18 +272,17 @@
         <h3>Associate Dean's Message</h3>
         <blockquote>“No student should ever have to wonder where to turn.”</blockquote>
         <p class="byline"><b>Prof. Deepak Marla</b><br>Professor In-Charge<br>Associate Dean, Student Wellness</p>
-        <div class="more" id="msgDeanHome" hidden><p>[Full text, 150 to 200 words, to be supplied by the Associate Dean, Student Wellness.]</p></div>
-        <button class="link-btn" type="button" data-expand="msgDeanHome" aria-expanded="false" aria-controls="msgDeanHome">Read full message</button>
+        <p class="status-line"><span class="status">Full message coming soon</span></p>
       </div>
     </article>
   </div>
 </section>
 
 <!-- Our Team -->
-<section class="band" aria-labelledby="teamTitle">
+<section class="band soft" aria-labelledby="teamTitle">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><p class="folio"><span>04</span>Our team</p><h2 id="teamTitle">Our <em>Team</em></h2></div>
+      <div><p class="folio"><span>05</span>Our team</p><h2 id="teamTitle">Our <em>Team</em></h2></div>
       <p class="section-intro">The people who make sure there is always someone to turn to.</p>
     </div>
     <div class="leads reveal">
@@ -263,26 +295,37 @@
         </div>
       </div>
       <div class="lead-side">
-        <div class="side-card"><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><div><p class="lead-tag">Institute leadership</p><p class="side-name">[Name]</p><p class="lead-role">Director, IIT Bombay</p></div></div>
-        <div class="side-card"><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><div><p class="lead-tag">Student Wellness</p><p class="side-name">[Name]</p><p class="lead-role">Chief Wellness Officer</p></div></div>
+        <div class="side-card"><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><div><p class="lead-tag">Institute leadership</p><p class="side-name tba">To be announced</p><p class="lead-role">Director, IIT Bombay</p></div></div>
+        <div class="side-card"><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><div><p class="lead-tag">Student Wellness</p><p class="side-name tba">To be announced</p><p class="lead-role">Chief Wellness Officer</p></div></div>
       </div>
     </div>
     <div class="rule-head reveal"><h3>Core <em>team</em></h3><span aria-hidden="true"></span></div>
     <ul class="people core-grid reveal">
-      <li><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><b>[Name]</b><span>Flourishing Wellness Officer</span></li>
-      <li><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><b>[Name]</b><span>Head Counsellor</span></li>
-      <li><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><b>[Name]</b><span>SWC Lead</span></li>
-      <li><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><b>[Name]</b><span>Flourishing Hub Lead</span></li>
+      <li><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><b class="tba">To be announced</b><span>Flourishing Wellness Officer</span></li>
+      <li><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><b class="tba">To be announced</b><span>Head Counsellor</span></li>
+      <li><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><b class="tba">To be announced</b><span>SWC Lead</span></li>
+      <li><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><b class="tba">To be announced</b><span>Flourishing Hub Lead</span></li>
     </ul>
     <p class="more-link"><a href="people.html">Meet the full team and the Advisory Board</a></p>
   </div>
 </section>
 
-<!-- Events: the featured event, in full on events.html -->
-<section class="band" aria-labelledby="eventsTitle">
+<!-- 06 Our journey: rendered from JOURNEY in script.js -->
+<section class="band journey-band" aria-labelledby="journeyTitle">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><p class="folio"><span>05</span>Events</p><h2 id="eventsTitle">Recent <em>Events</em></h2></div>
+      <div><p class="folio"><span>06</span>Our journey</p><h2 id="journeyTitle">Part of a <em>national movement</em></h2></div>
+      <p class="section-intro">Student wellbeing is now a national priority in higher education. IIT Bombay hosted the second National Wellbeing Conclave, and the work carries on here every day.</p>
+    </div>
+    <ol class="journey reveal" data-journey></ol>
+  </div>
+</section>
+
+<!-- Events: the featured event, in full on events.html -->
+<section class="band soft" aria-labelledby="eventsTitle">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div><p class="folio"><span>07</span>Events</p><h2 id="eventsTitle">Recent <em>Events</em></h2></div>
       <p class="section-intro">Where students, faculty and practitioners from across India meet to talk about wellbeing.</p>
     </div>
     <a class="ev-feature reveal" href="events.html">
@@ -305,10 +348,10 @@
 </section>
 
 <!-- Explore: one card per page -->
-<section class="band soft" aria-labelledby="exploreTitle">
+<section class="band" aria-labelledby="exploreTitle">
   <div class="wrap">
     <div class="section-head reveal">
-      <div><p class="folio"><span>06</span>Explore</p><h2 id="exploreTitle">Explore <em>Wellness</em></h2></div>
+      <div><p class="folio"><span>08</span>Explore</p><h2 id="exploreTitle">Explore <em>Wellness</em></h2></div>
       <p class="section-intro">Every page of the site, one tap away.</p>
     </div>
     <div class="cards four">
@@ -336,6 +379,24 @@
         <p>Annual and activity reports, workshop calendars, newsletters and event highlights.</p>
         <span class="learn" aria-hidden="true">Open</span>
       </a>
+    </div>
+  </div>
+</section>
+
+<!-- 09 Feedback: opens an email draft, so the site itself stores nothing -->
+<section class="band soft" aria-labelledby="feedbackTitle">
+  <div class="wrap">
+    <div class="feedback-card reveal">
+      <div>
+        <p class="folio"><span>09</span>Feedback</p>
+        <h2 id="feedbackTitle">Tell us how <em>we are doing</em></h2>
+        <p>What helped, what did not, and what you wish we offered. It takes two minutes, and every message is read by the Student Wellness team.</p>
+      </div>
+      <div class="feedback-act">
+        <span class="status open">Now open</span>
+        <a class="btn" href="mailto:wellness@iitb.ac.in" data-feedback>Write your feedback</a>
+        <p class="feedback-note">Opens an email to the Student Wellness team. This site keeps none of your data.</p>
+      </div>
     </div>
   </div>
 </section>

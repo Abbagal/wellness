@@ -83,14 +83,15 @@
         "<div>" +
           "<h2>Helplines</h2>" +
           '<p>Wellness Response Team (24x7): <a href="tel:+918356810252" data-tel data-show-number>+91 8356-810252</a></p>' +
-          '<p>Psychiatry (24x7): <span data-phone="psychiatry24x7" data-empty="[number]">[number]</span></p>' +
-          '<p>Tele-MANAS (24x7, free): <span data-phone="teleManas" data-empty="[number]">[number]</span></p>' +
-          '<p>Emergency: <span data-phone="emergency" data-empty="[number]">[number]</span></p>' +
+          '<p>Psychiatry (24x7): <span data-phone="psychiatry24x7" data-empty="To be confirmed">To be confirmed</span></p>' +
+          '<p>Tele-MANAS (24x7, free): <span data-phone="teleManas" data-empty="To be confirmed">To be confirmed</span></p>' +
+          '<p>Emergency: <span data-phone="emergency" data-empty="To be confirmed">To be confirmed</span></p>' +
         "</div>" +
         "<div>" +
           "<h2>Quick links</h2>" +
           "<ul>" +
             '<li><a href="get-help.html">How to get help</a></li>' +
+            '<li><a href="get-help.html#who-to-write">Who to write to</a></li>' +
             '<li><a href="events.html">National Wellbeing Conclave 2025</a></li>' +
             '<li><a href="https://swc.iitb.ac.in" target="_blank" rel="noopener">swc.iitb.ac.in</a></li>' +
             '<li><a href="https://flourishing-iitb.org" target="_blank" rel="noopener">flourishing-iitb.org</a></li>' +
@@ -100,7 +101,7 @@
         "</div>" +
       "</div>" +
       '<div class="wrap foot-bottom">' +
-        '<p class="safety">If you or someone you know is in immediate danger, call <span data-phone="emergency" data-empty="[emergency number]">[emergency number]</span>.</p>' +
+        '<p class="safety">If you or someone you know is in immediate danger, call <span data-phone="emergency" data-empty="112">112</span>.</p>' +
         '<p class="privacy">' + icon("shield") + "<span>Your privacy comes first. This site has no sign-ups, no forms and no tracking, and keeps none of your data.</span></p>" +
         "<p>© IIT Bombay, Student Wellness</p>" +
         '<p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg" target="_blank" rel="noopener">Main Building</a> by Shishirdasika, CC BY-SA 4.0, cropped.</p>' +
