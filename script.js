@@ -280,6 +280,24 @@ const HIGHLIGHTS = [
     }
   });
 
+  /* Flourishing Hub: the Wellness Instructors, from COUNSELLING_TEAMS.flourishing */
+  $$("[data-instructors]").forEach((ul) => {
+    COUNSELLING_TEAMS.flourishing
+      .filter((p) => [].concat(p.designation).some((d) => /Wellness Instructor/.test(d)))
+      .forEach((p) => {
+        const li = el("li");
+        if (p.photo) {
+          const img = el("img");
+          img.src = p.photo; img.alt = ""; img.width = 64; img.height = 64; img.loading = "lazy";
+          li.appendChild(img);
+        } else {
+          const s = el("span", "crs-face-empty"); s.setAttribute("aria-hidden", "true"); s.appendChild(icon("user")); li.appendChild(s);
+        }
+        li.appendChild(el("span", "crs-face-name", p.name));
+        ul.appendChild(li);
+      });
+  });
+
   /* quiet places on campus */
   const quiet = $("#quietPlaces");
   if (quiet) {
