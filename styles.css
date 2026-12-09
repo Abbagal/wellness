@@ -611,7 +611,14 @@ h3 em { font-family: var(--serif); font-style: italic; font-weight: 400; font-si
 .btn-note { margin-left: 10px; padding-left: 10px; border-left: 1px solid rgba(255, 255, 255, .45); font-size: .82rem; font-weight: 500; opacity: .9; white-space: nowrap; }
 @media (max-width: 479px) { .btn-note { display: none; } }
 /* with Events in the menu the header is too tight below 1180px; Contact stays in every page's footer */
-@media (min-width: 960px) and (max-width: 1179px) { .main-nav > ul > li:last-child { display: none; } }
+/* desktop menu widths (2026-12-09, with the Flourishing Hub link added):
+   960–1179px: no Contact, and the Flourishing Hub only inside the Initiatives dropdown;
+   1180–1279px: no Contact; 1280px and up: everything. Contact is always in the footer. */
+@media (min-width: 960px) and (max-width: 1279.98px) { .main-nav > ul > li.nav-contact { display: none; } }
+@media (min-width: 960px) and (max-width: 1179.98px) { .main-nav > ul > li.nav-fh { display: none; } }
+@media (min-width: 960px) { .logo { flex: none; } }
+@media (min-width: 960px) and (max-width: 1099.98px) { .main-nav > ul { gap: 0; } .main-nav > ul > li > a { padding-inline: 6px; } .main-nav { margin-right: 4px; } }
+@media (min-width: 1180px) { .main-nav > ul > li > a { padding-inline: 9px; } }
 .ev-label { margin-bottom: 10px; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--mid-dark); }
 
 /* hero: title and details beside the poster */

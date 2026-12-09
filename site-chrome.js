@@ -22,6 +22,8 @@
       { href: "wellbeing-ambassadors.html", label: "Wellbeing Ambassadors" },
       { href: "student-mentors.html", label: "Student Mentors and Faculty Team" }
     ] },
+    // the Flourishing Hub also has its own top-level link (user asked, 2026-12-09)
+    { href: "flourishing-hub.html", label: "Flourishing Hub", cls: "nav-fh" },
     { href: "get-help.html", label: "Get Help", sub: [
       // filled by script.js: the booking link from WELLNESS_DATA.links, the number from helplines
       { html: '<span data-link="careBooking" data-label="Book a Counselling Session" data-class="sub-link">Book a Counselling Session</span>', note: "Talk to a CARE counsellor, in person or online" },
@@ -44,10 +46,12 @@
   }
 
   var links = NAV.map(function (item, n) {
-    var inSection = item.sub && item.sub.some(function (s) { return s.href === page; });
+    // a page with its own top-level link marks only that link, not its section as well
+    var ownLink = NAV.some(function (t) { return t.href === page; });
+    var inSection = !ownLink && item.sub && item.sub.some(function (s) { return s.href === page; });
     var current = item.href === page ? ' aria-current="page"' : inSection ? ' aria-current="true"' : "";
     var top = '<a href="' + item.href + '"' + current + ">" + item.label + "</a>";
-    if (!item.sub) return "<li>" + top + "</li>";
+    if (!item.sub) return "<li" + (item.cls ? ' class="' + item.cls + '"' : "") + ">" + top + "</li>";
     var id = "sub-" + n;
     var rows = item.sub.map(function (s) {
       var link = s.html || '<a class="sub-link" href="' + s.href + '">' + s.label + "</a>";
@@ -56,7 +60,7 @@
     return '<li class="has-sub">' + top +
       '<button class="sub-toggle" type="button" aria-expanded="false" aria-controls="' + id + '" aria-label="Show ' + item.label + ' links">' + icon("right") + "</button>" +
       '<ul class="sub' + (item.wide ? " wide" : "") + '" id="' + id + '">' + rows + "</ul></li>";
-  }).join("") + '<li><a href="#contact">Contact</a></li>';
+  }).join("") + '<li class="nav-contact"><a href="#contact">Contact</a></li>';
 
   var header =
     '<header class="site-header">' +
