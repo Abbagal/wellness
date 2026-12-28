@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="plain">
 <a class="skip" href="#main">Skip to main content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -50,14 +50,14 @@
 <!-- Block 7: Our People -->
 <section class="band page-top" id="people" aria-labelledby="peopleTitle">
   <div class="wrap">
-    <h1 id="peopleTitle" class="page-title center">The people behind <em>the care.</em></h1>
-    <p class="center section-sub reveal">Leadership, counsellors, advisors and students, working as one team so that there is always someone to turn to.</p>
+    <h1 id="peopleTitle" class="page-title center">The people behind the care.</h1>
+    <p class="center section-sub">Leadership, counsellors, advisors and students, working as one team so that there is always someone to turn to.</p>
 
-    <div class="section-head reveal">
-      <div><p class="folio"><span>01</span>Leadership</p><h2 id="leadTitle">Our <em>leadership</em></h2></div>
+    <div class="section-head">
+      <div><h2 id="leadTitle">Our leadership</h2></div>
       <p class="section-intro">Student Wellness at IIT Bombay is led by the Associate Dean, with the Chief Wellness Officer and the Deputy Wellness Officer.</p>
     </div>
-    <div class="leads reveal">
+    <div class="leads">
       <div class="lead-card">
         <img class="lead-photo" src="images/deepak-marla-portrait.webp" alt="Prof. Deepak Marla" width="200" height="200" loading="lazy">
         <div class="lead-text">
@@ -71,26 +71,26 @@
         <div class="side-card"><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><div><p class="lead-tag">Student Wellness</p><p class="side-name tba">To be announced</p><p class="lead-role">Deputy Wellness Officer</p></div></div>
       </div>
     </div>
-    <div class="rule-head reveal"><h3>Core <em>team</em></h3><span aria-hidden="true"></span></div>
-    <ul class="people core-grid reveal">
+    <div class="rule-head"><h3>Core team</h3><span aria-hidden="true"></span></div>
+    <ul class="people core-grid">
       <li><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><b class="tba">To be announced</b><span>Flourishing Wellness Officer</span></li>
       <li><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><b class="tba">To be announced</b><span>Head Counsellor</span></li>
       <li><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><b class="tba">To be announced</b><span>SWC Lead</span></li>
       <li><span class="avatar" role="img" aria-label="Photograph to be supplied"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span><b class="tba">To be announced</b><span>Flourishing Hub Lead</span></li>
     </ul>
 
-    <div class="section-head people-next reveal">
-      <div><p class="folio"><span>02</span>Advisors and counsellors</p><h2 id="teamsTitle">Advisory Board and <em>counselling teams</em></h2></div>
+    <div class="section-head people-next">
+      <div><h2 id="teamsTitle">Advisory Board and counselling teams</h2></div>
       <p class="section-intro">The advisors who guide our work, and the two counselling teams students meet every day. The teams are kept separate, as each has its own work.</p>
     </div>
-    <div class="rule-head reveal"><h3>Advisory <em>Board</em></h3><span aria-hidden="true"></span></div>
-    <ul class="people board reveal" id="board"></ul>
+    <div class="rule-head"><h3>Advisory Board</h3><span aria-hidden="true"></span></div>
+    <ul class="people board" id="board"></ul>
     <p class="center"><button class="btn outline" id="boardToggle" type="button" aria-expanded="false" aria-controls="board" hidden>View all</button></p>
-    <div class="rule-head reveal"><h3>Wellness Counselling <em>Team</em></h3><span aria-hidden="true"></span><p>Professional counsellors at CARE, for one-to-one sessions in person or online.</p></div>
-    <ul class="people reveal" id="wellnessCounsellors"></ul>
+    <div class="rule-head"><h3>Wellness Counselling Team</h3><span aria-hidden="true"></span><p>Professional counsellors at CARE, for one-to-one sessions in person or online.</p></div>
+    <ul class="people" id="wellnessCounsellors"></ul>
     <p class="center"><button class="btn outline view-all" id="wellnessCounsellorsToggle" type="button" aria-expanded="false" aria-controls="wellnessCounsellors" hidden>View all</button></p>
-    <div class="rule-head reveal"><h3>Flourishing Counselling <em>Team</em></h3><span aria-hidden="true"></span><p>Counsellors at the Flourishing Hub, helping students build strengths and thrive.</p></div>
-    <ul class="people reveal" id="flourishingCounsellors"></ul>
+    <div class="rule-head"><h3>Flourishing Counselling Team</h3><span aria-hidden="true"></span><p>Counsellors at the Flourishing Hub, helping students build strengths and thrive.</p></div>
+    <ul class="people" id="flourishingCounsellors"></ul>
     <p class="center"><button class="btn outline view-all" id="flourishingCounsellorsToggle" type="button" aria-expanded="false" aria-controls="flourishingCounsellors" hidden>View all</button></p>
   </div>
 </section>
@@ -98,18 +98,18 @@
 <!-- Student Body: Wellbeing Ambassadors at institute, hostel and department level -->
 <section class="band soft" id="student-body" aria-labelledby="studentBodyTitle">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div><p class="folio"><span>03</span>Students</p><h2 id="studentBodyTitle">Student <em>Body</em></h2></div>
+    <div class="section-head">
+      <div><h2 id="studentBodyTitle">Student Body</h2></div>
       <p class="section-intro">Wellbeing Ambassadors are trained student volunteers. They are often the first friendly face a student turns to, and the bridge to professional help when it is needed.</p>
     </div>
-    <div class="rule-head reveal"><h3>Institute Wellbeing <em>Ambassadors</em></h3><span aria-hidden="true"></span><p>Lead wellbeing work across the campus and support the hostel and department teams.</p></div>
-    <ul class="people reveal" id="ambInstitute"></ul>
+    <div class="rule-head"><h3>Institute Wellbeing Ambassadors</h3><span aria-hidden="true"></span><p>Lead wellbeing work across the campus and support the hostel and department teams.</p></div>
+    <ul class="people" id="ambInstitute"></ul>
     <p class="center"><button class="btn outline view-all" id="ambInstituteToggle" type="button" aria-expanded="false" aria-controls="ambInstitute" hidden>View all</button></p>
-    <div class="rule-head reveal"><h3>Hostel Wellbeing <em>Ambassadors</em></h3><span aria-hidden="true"></span><p>Your first point of contact where you live, in every hostel.</p></div>
-    <ul class="people reveal" id="ambHostel"></ul>
+    <div class="rule-head"><h3>Hostel Wellbeing Ambassadors</h3><span aria-hidden="true"></span><p>Your first point of contact where you live, in every hostel.</p></div>
+    <ul class="people" id="ambHostel"></ul>
     <p class="center"><button class="btn outline view-all" id="ambHostelToggle" type="button" aria-expanded="false" aria-controls="ambHostel" hidden>View all</button></p>
-    <div class="rule-head reveal"><h3>Department Wellbeing <em>Ambassadors</em></h3><span aria-hidden="true"></span><p>A friendly ear in your own department, for academic and personal worries alike.</p></div>
-    <ul class="people reveal" id="ambDepartment"></ul>
+    <div class="rule-head"><h3>Department Wellbeing Ambassadors</h3><span aria-hidden="true"></span><p>A friendly ear in your own department, for academic and personal worries alike.</p></div>
+    <ul class="people" id="ambDepartment"></ul>
     <p class="center"><button class="btn outline view-all" id="ambDepartmentToggle" type="button" aria-expanded="false" aria-controls="ambDepartment" hidden>View all</button></p>
   </div>
 </section>
@@ -117,7 +117,7 @@
 <!-- Block 10: Closing call to action -->
 <section class="closing" aria-labelledby="closingTitle">
   <div class="wrap center">
-    <h2 id="closingTitle">You belong here. <em>And help is always one step away.</em></h2>
+    <h2 id="closingTitle">You belong here. And help is always one step away.</h2>
     <div class="btn-row">
       <span data-link="careBooking" data-label="Book a Counselling Session" data-class="btn white">Book a Counselling Session</span>
       <a class="btn white-outline" href="tel:+918356810252" data-tel>Call the 24x7 Helpline</a>
