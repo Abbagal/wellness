@@ -130,7 +130,7 @@ main { overflow-x: clip; }
 /* get help */
 .urgent { border-radius: 32px; padding: clamp(28px, 5vw, 64px); background: var(--deep); color: #DDE9DC; }
 .urgent h2 { color: #fff; }
-.urgent .number { display: inline-block; margin: 22px 0 6px; color: #fff; font: 400 clamp(1.6rem, .6rem + 5.6vw, 5rem)/1.2 var(--head); text-decoration: none; white-space: nowrap; }
+.urgent .number { display: inline-block; margin: 16px 0 0; padding-block: 6px; color: #fff; font: 400 clamp(1.6rem, .6rem + 5.6vw, 5rem)/1.2 var(--head); text-decoration: none; white-space: nowrap; }
 .urgent .btn { background: #fff; border-color: #fff; color: var(--deep); }
 .urgent .btn.line { background: transparent; color: #fff; }
 .urgent .btn:hover { background: var(--sun); border-color: var(--sun); color: var(--deep); }
@@ -355,6 +355,16 @@ details > :not(summary) { padding-bottom: 20px; }
 .ring a { box-shadow: 0 24px 40px -22px rgba(29, 59, 44, .5); }
 .ring-bar { justify-content: center; margin-top: 10px; }
 .after-ring { margin-inline: auto; text-align: center; }
+
+/* phones: two people to a row, and tiles with the icon at the side */
+@media (max-width: 559px) {
+  .faces { grid-template-columns: 1fr 1fr; gap: 28px 18px; margin-top: 32px; }
+  .faces span { font-size: 1rem; }
+  .tiles { gap: 10px; margin-top: 30px; }
+  .tiles li { display: grid; grid-template-columns: 36px 1fr; column-gap: 18px; padding: 18px 20px; border-radius: 24px; }
+  .tiles .ic { grid-row: 1 / span 4; margin: 0; }
+  .tiles li > :not(.ic) { grid-column: 2; }
+}
 
 /* footer */
 .foot { padding-block: 44px; border-top: 1px solid var(--stem); }

@@ -44,13 +44,14 @@
     const title = el("h2", "", body ? "Book by email" : "Write an email");
     title.id = "mailTitle";
     const line = (name, value) => { const p = el("p", "mail-line", name + ": "); p.appendChild(el("b", "", value)); return p; };
-    const gmail = el("a", "btn", "Open in Gmail");
+    const phone = matchMedia("(pointer: coarse)").matches; // on phones the mail app comes first
+    const gmail = el("a", phone ? "btn line" : "btn", "Open in Gmail");
     gmail.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + (subject ? "&su=" + encodeURIComponent(subject) : "") + (body ? "&body=" + encodeURIComponent(body) : "");
     gmail.target = "_blank"; gmail.rel = "noopener";
-    const app = el("a", "btn line", "Open my mail app");
+    const app = el("a", phone ? "btn" : "btn line", "Open my mail app");
     app.href = href; app.dataset.direct = "";
     const acts = el("div", "acts");
-    acts.append(...(matchMedia("(pointer: coarse)").matches ? [app, gmail] : [gmail, app]), copy("Copy address", to));
+    acts.append(...(phone ? [app, gmail] : [gmail, app]), copy("Copy address", to));
     if (body) acts.appendChild(copy("Copy message", body));
     const said = el("p", "mail-said"); said.setAttribute("role", "status");
     box.replaceChildren(closer(box), title, line("To", to));
