@@ -1388,3 +1388,15 @@ img.portrait { object-fit: cover; object-position: center 18%; }
 .crs-course .learn .ic { width: 15px; height: 15px; }
 .center-folio { justify-content: center; }
 .center-folio::after { display: none; }
+
+/* ---- Email box: Gmail, mail app or copy ---- */
+.mail-box { width: min(480px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 22px; overflow-y: auto; border: 0; border-radius: var(--r-lg); background: var(--white); color: var(--text); box-shadow: 0 40px 80px -30px rgba(27, 58, 107, .55); }
+.mail-box::backdrop { background: rgba(27, 58, 107, .35); }
+.mail-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.mail-top h2 { font-size: 1.6rem; }
+.mail-to { overflow-wrap: anywhere; }
+.mail-draft { margin: 12px 0 0; padding: 14px 16px; border-radius: 16px; background: var(--soft); font: inherit; font-size: .95rem; line-height: 1.5; white-space: pre-wrap; }
+.mail-actions { display: grid; gap: 10px; margin-top: 16px; }
+@media (min-width: 480px) { .mail-actions { grid-template-columns: 1fr 1fr; } .mail-actions .btn { padding-inline: 12px; } }
+.mail-tip { margin-top: 14px; font-size: .92rem; color: var(--muted); }
+.mail-said { min-height: 1.5em; margin-top: 4px; font-weight: 600; color: var(--mid-dark); }

@@ -402,6 +402,74 @@ const HIGHLIGHTS = [
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
+  /* Email links open a small box with choices, because a plain mailto: does nothing on a
+     computer with no mail app set up. Nothing typed or copied here is sent or stored by the site. */
+  const mailBox = el("dialog", "mail-box");
+  if (mailBox.showModal) {
+    mailBox.setAttribute("aria-labelledby", "mailBoxTitle");
+    document.body.appendChild(mailBox);
+    const touch = matchMedia("(pointer: coarse)").matches;
+
+    const copyButton = (label, text) => {
+      const b = el("button", "btn outline", label);
+      b.type = "button";
+      b.addEventListener("click", async () => {
+        let done = false;
+        try { await navigator.clipboard.writeText(text); done = true; } catch (e) { /* not allowed: use the older way */ }
+        if (!done) {
+          const t = el("textarea"); t.value = text; mailBox.appendChild(t); t.select();
+          done = document.execCommand("copy"); t.remove(); b.focus();
+        }
+        $(".mail-said", mailBox).textContent = done ? "Copied. Paste it into your email." : "Could not copy. Please select the text above.";
+      });
+      return b;
+    };
+
+    const openMailBox = (href) => {
+      const url = new URL(href), to = decodeURIComponent(url.pathname);
+      const subject = url.searchParams.get("subject") || "", body = url.searchParams.get("body") || "";
+
+      const top = el("div", "mail-top");
+      const title = el("h2", "", body ? "Book by email" : "Write to us");
+      title.id = "mailBoxTitle";
+      const close = el("button", "round");
+      close.type = "button"; close.setAttribute("aria-label", "Close"); close.appendChild(icon("close"));
+      close.addEventListener("click", () => mailBox.close());
+      top.append(title, close);
+
+      const address = el("p", "mail-to", "To: ");
+      address.appendChild(el("b", "", to));
+
+      const gmail = el("a", "btn" + (touch ? " outline" : ""), "Open in Gmail");
+      gmail.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) +
+        (subject ? "&su=" + encodeURIComponent(subject) : "") + (body ? "&body=" + encodeURIComponent(body) : "");
+      gmail.target = "_blank"; gmail.rel = "noopener";
+      const app = el("a", "btn" + (touch ? "" : " outline"), "Open my mail app");
+      app.href = href; app.dataset.direct = "";
+
+      const actions = el("div", "mail-actions");
+      actions.append(...(touch ? [app, gmail] : [gmail, app]), copyButton("Copy email address", to));
+      if (body) actions.appendChild(copyButton("Copy message", body));
+
+      const said = el("p", "mail-said"); said.setAttribute("role", "status");
+      mailBox.replaceChildren(top, address);
+      if (subject) { const p = el("p", "mail-to", "Subject: "); p.appendChild(el("b", "", subject)); mailBox.appendChild(p); }
+      if (body) mailBox.appendChild(el("pre", "mail-draft", body.replace(/\r/g, "")));
+      mailBox.append(actions, el("p", "mail-tip", "Using IITB webmail? Copy the address" + (body ? " and message" : "") + ", then paste into a new email."), said);
+      mailBox.showModal();
+    };
+
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="mailto:"]');
+      if (!a || "direct" in a.dataset) return;
+      e.preventDefault();
+      openMailBox(a.href);
+    });
+    mailBox.addEventListener("click", (e) => { if (e.target === mailBox) mailBox.close(); });
+    // Escape and Tab belong to this box while it is open, not to the help panel behind it
+    mailBox.addEventListener("keydown", (e) => e.stopPropagation());
+  }
+
   /* messages expand in place */
   $$("[data-expand]").forEach((b) => {
     b.addEventListener("click", () => {
