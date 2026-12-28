@@ -1,4 +1,13 @@
 /* ---- Update the site here. Values stay null until the SWC office confirms them. ---- */
+// Counselling is booked by email (sir, 28 Dec 2026). The button opens a draft; the site stores nothing.
+const BOOKING_EMAIL = "wellness@iitb.ac.in";
+const BOOKING_DRAFT = [
+  "Dear Student Wellness team,", "",
+  "I would like to book a counselling session.", "",
+  "Name: ", "Roll number: ", "Contact number: ", "Preferred days and times: ", "",
+  "Thank you."
+].join("\r\n");
+
 const WELLNESS_DATA = {
   counsellors: null,
   instructors: null,
@@ -16,7 +25,7 @@ const WELLNESS_DATA = {
     emergency: "112"                     // all-India police, fire and ambulance
   },
   links: {
-    careBooking: "https://app.swc.iitb.ac.in/", // SWC appointment portal (from swc.iitb.ac.in/in-person); works on the IITB network only
+    careBooking: "mailto:" + BOOKING_EMAIL + "?subject=" + encodeURIComponent("Counselling session request") + "&body=" + encodeURIComponent(BOOKING_DRAFT),
     guidance: null
   },
   asOf: "2026-10",
@@ -62,7 +71,7 @@ const CALL_LIST = [
 const SERVICES = [
   { name: "CARE: Counselling", what: "One-to-one sessions with a professional counsellor.",
     when: "Booked: Mon–Fri, 10 am – 5 pm. Walk in: every day, 10 am – 4 pm", how: "Walk in or book ahead",
-    where: "Student Wellness Centre, 3rd floor, Nandan Nilekani Main Building", link: "careBooking", linkLabel: "Book a slot", page: "care.html" },
+    where: "Student Wellness Centre, 3rd floor, Nandan Nilekani Main Building", link: "careBooking", linkLabel: "Book by email", page: "care.html" },
   { name: "Online Counselling", what: "Free, private audio or video sessions through TalktoAngel, for when you are off campus, on internship, or simply prefer it.",
     when: "24x7", how: "Sign in with your IITB email", where: "Online, from anywhere", url: "https://www.talktoangel.com/iit-bombay/login", linkLabel: "Start online", page: "online-counselling.html" },
   { name: "24x7 Wellness Response Team", what: "A trained team that comes to you anywhere on campus when it cannot wait.",
@@ -190,7 +199,7 @@ const HIGHLIGHTS = [
         if (v) { const a = el("a", "learn", "Call " + v); a.href = "tel:" + digits(v); card.appendChild(a); }
       } else if (sv.link || sv.url) {
         const url = sv.url || WELLNESS_DATA.links[sv.link];
-        if (url) { const a = el("a", "learn", sv.linkLabel); a.href = url; a.target = "_blank"; a.rel = "noopener"; card.appendChild(a); }
+        if (url) { const a = el("a", "learn", sv.linkLabel); a.href = url; if (!url.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noopener"; } card.appendChild(a); }
       }
       if (sv.page) { const a = el("a", "learn more-about", "More about " + sv.name.replace(/^24x7 |:.*$/g, "")); a.href = sv.page; card.appendChild(a); }
       services.appendChild(card);
@@ -240,8 +249,7 @@ const HIGHLIGHTS = [
     if (!url) return;
     const a = el("a", n.dataset.class || "", n.dataset.label);
     a.href = url;
-    a.target = "_blank";
-    a.rel = "noopener";
+    if (!url.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noopener"; }
     n.replaceWith(a);
   });
 
