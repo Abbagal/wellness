@@ -80,7 +80,7 @@
   /* Blocks below the fold arrive softly, once */
   if (!reduced && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("here"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
-    $$(".row, .bed, .say, .shots li, .faces li, .soft").forEach((node) => {
+    $$(".row, .bed, .soft, .says, .msgs, .panels, .part .faces").forEach((node) => {
       if (node.getBoundingClientRect().top < innerHeight) return;
       node.classList.add("arrive");
       io.observe(node);
