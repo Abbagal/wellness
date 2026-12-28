@@ -782,63 +782,17 @@ const HIGHLIGHTS = [
   progress();
 })();
 
-/* ==== Calm scroll: the lakeside scene on the home page, and soft arrivals below it ====
-   s is the scroll distance through the scene in screens, eased each frame. Every part reads the same s,
-   so scrolling back plays it in reverse. The loop stops as soon as the scene has settled. */
+/* ==== Soft arrivals: blocks further down the page fade in once ==== */
 (function () {
   "use strict";
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  const calm = document.querySelector(".calm");
-  if (calm) {
-    const part = {};
-    calm.querySelectorAll("[data-c]").forEach((n) => { part[n.dataset.c] = n; });
-    const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-    const show = (n, o, y) => { n.style.opacity = o; n.style.translate = "0 " + y + "px"; };
-    const move = (name, x, y) => { part[name].setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")"); };
-    calm.classList.add("on");
-    let s = 0, last = 0, running = false;
-    const goal = () => Math.min(2, Math.max(0, -calm.getBoundingClientRect().top / innerHeight));
-
-    function draw() {
-      const rise = smooth(0, 1.9, s), join = smooth(1.02, 1.55, s), out = smooth(.18, .5, s);
-      part.day.setAttribute("opacity", rise.toFixed(3));
-      move("sun", 0, -150 * rise);
-      move("far", 0, 26 * rise);
-      move("mid", 0, 14 * rise);
-      move("birds", 800 + 400 * (s / 2), 80 - 60 * rise);
-      part.birds.setAttribute("opacity", smooth(.25, .55, s).toFixed(3));
-      move("tree", 60 * rise, -46 * rise);
-      move("head", 0, 9 * (1 - join));
-      move("two", 90 * (1 - join), 0);
-      part.two.setAttribute("opacity", smooth(1.02, 1.35, s).toFixed(3));
-      show(part.copy, 1 - out, -40 * out);
-      part.copy.style.visibility = out === 1 ? "hidden" : "";
-      show(part.line1, smooth(.5, .74, s) * (1 - smooth(.98, 1.18, s)), 26 * (1 - smooth(.5, .8, s)) - 26 * smooth(.98, 1.2, s));
-      show(part.line2, smooth(1.24, 1.5, s), 26 * (1 - smooth(1.24, 1.56, s)));
-    }
-    function frame(now) {
-      const g = goal(), dt = Math.min(60, now - last || 16);
-      last = now;
-      s += (g - s) * (1 - Math.exp(-dt / 160));
-      if (Math.abs(g - s) < .0008) s = g;
-      draw();
-      if (s !== g) requestAnimationFrame(frame); else running = false;
-    }
-    const wake = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
-    s = goal();
-    draw();
-    addEventListener("scroll", wake, { passive: true });
-    addEventListener("resize", wake);
-    new IntersectionObserver(([e]) => calm.classList.toggle("still", !e.isIntersecting)).observe(calm);
-  }
 
   // Blocks further down arrive softly, once. Anything already on screen is left alone.
   if (!document.body.classList.contains("plain")) return;
   const seen = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("here"); seen.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -7% 0px" });
-  document.querySelectorAll("main > section:not(.calm) > .wrap > *, .h-says > li, .h-group, .cards.init > .card, .ladder > .step").forEach((n) => {
+  document.querySelectorAll("main > section:not(.calm) > .wrap > *, .h-says > li, .cards.init > .card, .ladder > .step").forEach((n) => {
     if (n.matches(".h-says, .cards.init, .ladder, dialog, [hidden]") || n.getBoundingClientRect().top < innerHeight) return;
     n.classList.add("soft-in");
     seen.observe(n);

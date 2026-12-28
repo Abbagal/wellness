@@ -4,5 +4,6 @@
 !*.html
 !styles.css
 !script.js
+!scene.js
 !site-chrome.js
 !images/

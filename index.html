@@ -49,8 +49,8 @@
 
 <main id="main">
 
-<!-- Opening scene: a lakeside morning that moves with the scroll (script.js "calm scroll", styles.css "Calm motion").
-     Without JavaScript, or when the visitor prefers less motion, it is a still picture with all the words shown. -->
+<!-- Opening scene: a lakeside morning (styles.css "Calm motion"). scene.js draws moving water over it.
+     Without JavaScript or WebGL, or when the visitor prefers less motion, this drawing is what they see. -->
 <section class="calm" id="top" aria-labelledby="heroTitle">
   <div class="calm-stage">
   <svg class="calm-art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
@@ -135,37 +135,35 @@
   </picture>
 </figure>
 
-<!-- Our Work and the nine initiatives -->
+<!-- Our Work and the nine initiatives: a ring that turns (scene.js), or a plain list without it -->
 <section class="h-work" aria-labelledby="workTitle">
   <div class="wrap">
     <div class="h-work-top">
       <h2 id="workTitle">No student at IIT Bombay should have to face a hard time alone.</h2>
       <p>Counselling, a 24x7 response team, psychiatry, peer support and flourishing programmes work together as one system, so that there is always a next step and someone to take it with you.</p>
     </div>
-    <div class="h-group">
-      <div><h3>Respond</h3><p>Help when you need it, at any hour</p></div>
-      <ul>
-        <li><a href="wellness-response-team.html">24x7 Wellness Response Team</a><p>When it cannot wait, we are already on our way.</p></li>
-        <li><a href="psychiatry.html">24x7 Psychiatry Support</a><p>Clinical care, with a psychiatrist always on call.</p></li>
-        <li><a href="care.html">CARE: Counselling</a><p>Talk to someone who listens.</p></li>
-        <li><a href="online-counselling.html">Online Counselling</a><p>Support, wherever you are.</p></li>
-      </ul>
+    <div class="ring-groups" role="group" aria-label="Turn to a kind of support">
+      <button type="button" data-group="respond" aria-pressed="true"><b>Respond</b><span>Help when you need it, at any hour</span></button>
+      <button type="button" data-group="prevent" aria-pressed="false"><b>Prevent</b><span>Support close by, before it gets heavy</span></button>
+      <button type="button" data-group="flourish" aria-pressed="false"><b>Flourish</b><span>Grow and thrive, not just cope</span></button>
     </div>
-    <div class="h-group">
-      <div><h3>Prevent</h3><p>Support close by, before it gets heavy</p></div>
-      <ul>
-        <li><a href="wellbeing-ambassadors.html">Wellbeing Ambassadors</a><p>Care that starts with a friend, in your hostel and department.</p></li>
-        <li><a href="student-mentors.html">Student Mentors and Faculty Team</a><p>Guidance that walks with you from your first week.</p></li>
-        <li><a href="shine.html">SHINE</a><p>Support before struggle becomes crisis. Launching soon.</p></li>
-      </ul>
-    </div>
-    <div class="h-group">
-      <div><h3>Flourish</h3><p>Grow and thrive, not just cope</p></div>
-      <ul>
-        <li><a href="flourishing-hub.html">Flourishing Hub</a><p>Beyond coping. Toward thriving. Open to every student.</p></li>
-        <li><a href="rise.html">RISE IITB</a><p>Wellness in your pocket. Coming soon.</p></li>
-      </ul>
-    </div>
+  </div>
+  <div class="ring-stage">
+    <ul class="ring">
+        <li data-group="respond"><a href="wellness-response-team.html" draggable="false"><b>24x7 Wellness Response Team</b><span>When it cannot wait, we are already on our way.</span></a></li>
+        <li data-group="respond"><a href="care.html" draggable="false"><b>CARE: Counselling</b><span>Talk to someone who listens.</span></a></li>
+        <li data-group="respond"><a href="psychiatry.html" draggable="false"><b>24x7 Psychiatry Support</b><span>Clinical care, with a psychiatrist always on call.</span></a></li>
+        <li data-group="respond"><a href="online-counselling.html" draggable="false"><b>Online Counselling</b><span>Support, wherever you are.</span></a></li>
+        <li data-group="prevent"><a href="wellbeing-ambassadors.html" draggable="false"><b>Wellbeing Ambassadors</b><span>Care that starts with a friend, in your hostel and department.</span></a></li>
+        <li data-group="prevent"><a href="student-mentors.html" draggable="false"><b>Student Mentors and Faculty Team</b><span>Guidance that walks with you from your first week.</span></a></li>
+        <li data-group="prevent"><a href="shine.html" draggable="false"><b>SHINE</b><span>Support before struggle becomes crisis. Launching soon.</span></a></li>
+        <li data-group="flourish"><a href="flourishing-hub.html" draggable="false"><b>Flourishing Hub</b><span>Beyond coping. Toward thriving. Open to every student.</span></a></li>
+        <li data-group="flourish"><a href="rise.html" draggable="false"><b>RISE IITB</b><span>Wellness in your pocket. Coming soon.</span></a></li>
+    </ul>
+  </div>
+  <div class="ring-turn">
+    <button type="button" data-turn="-1" aria-label="Previous initiative"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+    <button type="button" data-turn="1" aria-label="Next initiative"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
   </div>
 </section>
 
@@ -282,5 +280,6 @@
 <div data-site-footer></div>
 
 <script src="script.js"></script>
+<script src="scene.js" defer></script>
 </body>
 </html>
