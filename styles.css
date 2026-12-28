@@ -54,9 +54,13 @@ main { overflow-x: clip; }
 .top nav a { display: flex; align-items: center; min-height: 42px; padding: 0 17px; border-radius: 999px; color: var(--deep); font-size: 1.04rem; text-decoration: none; transition: background .3s; }
 .top nav a:hover { background: var(--mist); }
 .top nav a[aria-current] { background: var(--deep); color: #fff; }
-.help { justify-self: end; min-height: 46px; }
+.help { justify-self: end; min-height: 46px; white-space: nowrap; }
+.top nav a { white-space: nowrap; }
 .menu { display: none; }
-@media (max-width: 939px) {
+@media (max-width: 1039px) {
+  .help { padding-inline: 20px; }
+  .top.open { background: var(--paper); }
+  .open .top-in { padding-top: 15px; }
   .top-in { grid-template-columns: 1fr auto auto; gap: 10px; }
   .menu { display: grid; place-content: center; gap: 7px; order: 3; width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .8); cursor: pointer; }
   .menu span { width: 20px; height: 2px; border-radius: 2px; background: var(--deep); transition: transform .3s; }

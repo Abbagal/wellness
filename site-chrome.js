@@ -4,6 +4,7 @@
 (function () {
   "use strict";
   var NAV = [
+    ["index.html", "Home"],
     ["flourishing-hub.html", "Flourishing Hub"],
     ["community.html", "Community"],
     ["people.html", "People"],
@@ -18,7 +19,7 @@
 
   document.currentScript.insertAdjacentHTML("afterend",
     '<header class="top"><div class="top-in">' +
-      '<a class="logo" href="index.html" aria-label="Wellness at IIT Bombay, home"' + here("index.html") + ">" +
+      '<a class="logo" href="index.html" aria-label="Wellness at IIT Bombay, home">' +
         '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#E98BA0">' +
           [0, 60, 120, 180, 240, 300].map(function (a) { return '<ellipse cx="20" cy="10.5" rx="5.6" ry="9" transform="rotate(' + a + ' 20 20)"/>'; }).join("") +
         '</g><circle cx="20" cy="20" r="4.6" fill="#F6B73C"/></svg>' +
