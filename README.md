@@ -31,3 +31,12 @@ Edit the data at the top of `script.js`. A value of `null` shows as a placeholde
 Confirm the WRT number, email and booking link. Block 9 (Voices) stays out until real, consented, anonymised testimonials are supplied.
 
 The hero is a Wikimedia Commons photo (CC BY-SA 4.0), credited in the footer. Keep the credit until it is replaced with the Institute's own photo.
+
+## Running on the IIT Bombay server
+- `Dockerfile`: packs the website files with Nginx. The container listens on port **8080** and runs without root.
+- `nginx.conf`: security headers, compression and caching.
+- `.dockerignore`: lets only the website files into the container.
+
+Try it locally: `docker build -t wellness .` then `docker run --rm -p 8080:8080 wellness`, and open http://localhost:8080.
+
+Once a month, compare the version in `Dockerfile` with the stable version on https://nginx.org/en/download.html. If it is newer, change it, test, push, and ask WMC to redeploy.
