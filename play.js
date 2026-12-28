@@ -65,7 +65,7 @@
       const H = innerHeight;
       reads.forEach(({ n, words }) => {
         const b = n.getBoundingClientRect(), t = clamp((H * .92 - b.top) / (H * .42 + b.height * .5), 0, 1) * (words.length + 2);
-        words.forEach((w, i) => { w.style.opacity = clamp(t - i, .22, 1); });
+        words.forEach((w, i) => { w.style.opacity = clamp(t - i, .35, 1); });
       });
       grows.forEach((g) => {
         const b = g.getBoundingClientRect(), y = clamp(H * .72 - b.top, 0, b.height);
@@ -206,7 +206,10 @@
       card.replaceChildren(...[...all[i].children].slice(1).map((n) => n.cloneNode(true)));
       if (!reduced) { card.classList.remove("in"); void card.offsetWidth; card.classList.add("in"); }
     }
-    box.append(chips, card);
+    const frame = el("div", "feel-frame"), art = el("canvas", "garden");
+    art.dataset.flowers = "cosmos daisy"; art.setAttribute("aria-hidden", "true");
+    frame.append(card, art);
+    box.append(chips, frame);
     list.replaceWith(box);
     pick(document.documentElement.classList.contains("late") ? 0 : 3);
   });
@@ -219,7 +222,7 @@
     bar.setAttribute("aria-hidden", "true");
     say.setAttribute("role", "status"); say.textContent = "Whenever you are ready.";
     go.type = "button"; acts.append(go);
-    breath.after(say, bar, acts);
+    $(".breathe-text").append(say, bar, acts);
     let timer = 0, running = false;
     const pose = (state, text) => { breath.className = "breath " + state; say.textContent = text; };
     const end = (text, label) => { clearTimeout(timer); running = false; pose("", text); go.textContent = label; };
@@ -245,8 +248,6 @@
     strip.append(copy);
     strip.classList.add("moving");
     onScreen(strip, (s) => strip.classList.toggle("off", !s));
-    const wrap = el("div", "wrap acts");
-    wrap.append(pauseButton(() => strip.classList.toggle("paused")));
-    strip.after(wrap);
+    $(".team-top .acts").append(pauseButton(() => strip.classList.toggle("paused")));
   }
 })();

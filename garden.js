@@ -103,7 +103,7 @@
             row, size, haze, kind, colour: set[Math.floor(r() * set.length)],
             x: (i + .5 + (r() - .5) * .9) / n * W, h: H * tall * mix(.5, 1, r()), r: mix(20, 31, r()) * size * (big ? Math.min(1, .62 + W / 2600) : 1),
             lean: (r() - .5) * 30 * size, phase: r() * TAU, turn: r() * TAU, tilt: (r() - .5) * .5, leaf: r(),
-            bloom: 0, want: still ? (r() < .82 ? 1 : 0) : 0
+            bloom: 0, want: r() < (still ? .82 : .4) ? 1 : 0
           });
           if (still) plants[plants.length - 1].bloom = plants[plants.length - 1].want;
         }

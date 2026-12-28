@@ -46,26 +46,27 @@
 
 <!-- One minute of breathing: 4 seconds in, 6 seconds out, six times (play.js) -->
 <section class="part breathe" id="breathe">
-  <div class="wrap">
-    <h2>One quiet minute</h2>
-    <p class="lead">Breathe in as the flower opens. Breathe out as it closes.</p>
+  <div class="wrap breathe-in">
     <div class="breath" aria-hidden="true"><i style="--a:0deg"></i><i style="--a:45deg"></i><i style="--a:90deg"></i><i style="--a:135deg"></i><i style="--a:180deg"></i><i style="--a:225deg"></i><i style="--a:270deg"></i><i style="--a:315deg"></i><b></b></div>
+    <div class="breathe-text">
+      <h2>One quiet minute</h2>
+      <p class="lead">Breathe in as the flower opens. Breathe out as it closes.</p>
+    </div>
   </div>
 </section>
 
-<section class="part">
+<section class="part tint">
   <div class="wrap belief soft">
-    <h2 class="read">Wellness is not a service we offer. It is a culture we build.</h2>
-    <p>With you from the first day to graduation day.</p>
+    <picture>
+      <source srcset="images/session.webp" type="image/webp">
+      <img src="images/session.jpg" width="1040" height="570" alt="A Student Wellness session: a speaker talks with students in an IIT Bombay lecture hall" loading="lazy">
+    </picture>
+    <div>
+      <h2 class="read">Wellness is not a service we offer. It is a culture we build.</h2>
+      <p>With you from the first day to graduation day.</p>
+    </div>
   </div>
 </section>
-
-<figure class="photo">
-  <picture>
-    <source srcset="images/hero-session.webp" type="image/webp">
-    <img src="images/hero-session.jpg" width="1600" height="900" alt="Students in an IIT Bombay lecture hall, listening and smiling as a speaker talks with them" loading="lazy">
-  </picture>
-</figure>
 
 <section class="part">
   <div class="wrap">
@@ -88,7 +89,7 @@
 <section class="part tint team">
   <div class="wrap team-top">
     <h2>The team beside you</h2>
-    <a class="btn" href="people.html">Meet everyone</a>
+    <div class="acts"><a class="btn" href="people.html">Meet everyone</a></div>
   </div>
   <div class="strip">
     <ul class="faces">
@@ -110,7 +111,7 @@
 </section>
 </main>
 <script src="script.js"></script>
-<script src="garden.js"></script>
 <script src="play.js"></script>
+<script src="garden.js"></script>
 </body>
 </html>
