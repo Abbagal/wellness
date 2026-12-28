@@ -523,7 +523,7 @@ h2.center::after, .center > h2::after, .page-title.center::after, .init-home-tit
 /* hero: aurora light, big type, the photo in a rounded frame */
 .hero { background: radial-gradient(55% 60% at 0% 0%, rgba(227, 239, 251, .95), transparent 70%), radial-gradient(40% 50% at 100% 100%, rgba(227, 239, 251, .7), transparent 70%), var(--white); }
 .hero-copy { order: 1; }
-.hero-photo { order: 2; margin: 0 var(--gutter); border-radius: 24px; overflow: hidden; min-height: 280px; box-shadow: 0 30px 60px -36px rgba(27, 58, 107, .7); }
+.hero-photo { order: 2; margin: 0 var(--gutter) 26px; border-radius: 24px; overflow: hidden; min-height: 280px; box-shadow: 0 30px 60px -36px rgba(27, 58, 107, .7); }
 .hero-photo::after { background: linear-gradient(180deg, rgba(27, 58, 107, 0) 55%, rgba(27, 58, 107, .3)); }
 .hero-card { order: 3; margin: -46px calc(var(--gutter) + 10px) 26px; border-radius: 22px; }
 .hero h1 { line-height: .98; letter-spacing: -.05em; }
