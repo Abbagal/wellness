@@ -8,6 +8,9 @@
 
   $("main").insertAdjacentHTML("afterend", window.SITE_FOOTER);
 
+  const greet = $(".hero p");
+  if (greet && document.documentElement.classList.contains("late")) greet.textContent = "Still awake? So are we. Someone is here all night.";
+
   /* Header: solid once the page moves; the menu on phones */
   const top = $(".top"), menu = $(".menu");
   const solid = () => top.classList.toggle("solid", scrollY > 24);
@@ -80,7 +83,7 @@
   /* Blocks below the fold arrive softly, once */
   if (!reduced && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("here"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
-    $$(".row, .bed, .soft, .says, .msgs, .panels, .cards, .tiles, .part .faces").forEach((node) => {
+    $$(".row, .feel, .soft, .says, .msgs, .panels, .cards, .tiles, .part .faces").forEach((node) => {
       if (node.getBoundingClientRect().top < innerHeight) return;
       node.classList.add("arrive");
       io.observe(node);

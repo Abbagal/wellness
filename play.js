@@ -1,7 +1,8 @@
 /* Text and pictures that answer the visitor. Everything here is an extra: without it, or with reduced
    motion, every page still shows all its words and photos.
    1 headings whose letters lift   2 sentences that light up while scrolling   3 panels that open
-   4 the workshop flower   5 the growing timeline   6 cards that lean   7 the photo ring   8 the team strip */
+   4 the workshop flower   5 the growing timeline   6 cards that lean   7 the photo ring   8 the team strip
+   9 the feelings   10 the breathing flower */
 (function () {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -52,8 +53,6 @@
     }, { passive: true });
     area.addEventListener("pointerleave", () => { wait = setTimeout(rest, 60); });
     addEventListener("resize", () => { at = []; });
-    // one gentle wave after the letters have arrived, so phones see it too
-    setTimeout(() => letters.forEach((l, i) => setTimeout(() => { l.style.setProperty("--p", .8); setTimeout(() => l.style.setProperty("--p", 0), 420); }, i * 55)), 1900);
   }
 
   /* 2 and 5: both follow the scroll */
@@ -189,6 +188,53 @@
     new ResizeObserver(size).observe(stage);
     size(); place();
     onScreen(stage, (s) => { seen = s; if (s && !raf) { last = performance.now(); raf = requestAnimationFrame(step); } });
+  }
+
+  /* 9: feelings, one answer at a time; nothing is remembered */
+  $$(".feels").forEach((list) => {
+    const all = $$("li", list), box = el("div", "feel"), chips = el("div", "feel-chips"), card = el("div", "feel-card");
+    card.setAttribute("role", "status");
+    const buttons = all.map((li, i) => {
+      const b = el("button", "chip", $("h3", li).textContent);
+      b.type = "button";
+      b.addEventListener("click", () => pick(i));
+      chips.append(b);
+      return b;
+    });
+    function pick(i) {
+      buttons.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+      card.replaceChildren(...[...all[i].children].slice(1).map((n) => n.cloneNode(true)));
+      if (!reduced) { card.classList.remove("in"); void card.offsetWidth; card.classList.add("in"); }
+    }
+    box.append(chips, card);
+    list.replaceWith(box);
+    pick(document.documentElement.classList.contains("late") ? 0 : 3);
+  });
+
+  /* 10: one minute of breathing */
+  const breath = $(".breath");
+  if (breath) {
+    const say = el("p", "breath-say"), bar = el("div", "breath-dots"), go = el("button", "btn", "Begin"), acts = el("div", "acts");
+    const dots = Array.from({ length: 6 }, () => { const d = el("i"); bar.append(d); return d; });
+    bar.setAttribute("aria-hidden", "true");
+    say.setAttribute("role", "status"); say.textContent = "Whenever you are ready.";
+    go.type = "button"; acts.append(go);
+    breath.after(say, bar, acts);
+    let timer = 0, running = false;
+    const pose = (state, text) => { breath.className = "breath " + state; say.textContent = text; };
+    const end = (text, label) => { clearTimeout(timer); running = false; pose("", text); go.textContent = label; };
+    const round = (n) => {
+      if (n === dots.length) { dots[n - 1].className = "on"; return end("That minute was yours.", "Once more"); }
+      if (n) dots[n - 1].className = "on";
+      pose("in", "Breathe in");
+      timer = setTimeout(() => { pose("out", "Breathe out"); timer = setTimeout(() => round(n + 1), 6000); }, 4000);
+    };
+    go.addEventListener("click", () => {
+      if (running) return end("Come back any time.", "Begin");
+      running = true; go.textContent = "Stop";
+      dots.forEach((d) => { d.className = ""; });
+      round(0);
+    });
   }
 
   /* 8 */

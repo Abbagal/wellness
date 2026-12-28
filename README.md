@@ -18,6 +18,11 @@ A static website. No framework, no database, no build step.
 - `play.js`: lively headings, opening panels, the workshop flower, the timeline, the photo ring and the team strip.
 - `styles.css`: colours are at the top. Greens, with rose, marigold and lilac as accents. No blue.
 
+## The sky and the page colours
+The sky follows the visitor's clock. To preview it, add `?time=morning`, `day`, `evening`, `night` or `late` to any address.
+Each page has one flower colour, set by the class on `<body>`: `rose`, `sun`, `lilac` or `sage`.
+The feelings on the home page are a plain list in `index.html`. Nothing a visitor picks is saved or sent.
+
 ## Two rules
 1. Every fact is written once. Contact details go on `get-help.html` only; other pages link to it.
 2. Nothing is published with a placeholder such as `[XX]`. Leave it out until it is confirmed.

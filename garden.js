@@ -67,6 +67,9 @@
     const c = canvas.getContext("2d");
     const kinds = (canvas.dataset.flowers || "cosmos daisy marigold violet").split(" ");
     const big = canvas.hasAttribute("data-big");
+    const night = document.documentElement.classList.contains("night") && canvas.parentElement.matches(".hero, .head");
+    const mist = night ? [44, 68, 56] : [214, 228, 204], shade = night ? .62 : 1;
+    let flies = [];
     let W, H, k, plants, grass, petals = [], raf = 0, seen = false, active = 0, skip = 0;
     const hand = { x: -999, y: 0, on: false }, breeze = { x: 0 };
 
@@ -85,7 +88,7 @@
       ROWS.forEach(([size, haze, count, tall], row) => {
         const g = document.createElement("canvas"), x = g.getContext("2d");
         g.width = W * k; g.height = H * k; x.scale(k, k);
-        const green = (t) => "rgb(" + [mix(mix(74, 128, t), 214, haze), mix(mix(122, 168, t), 228, haze), mix(mix(78, 104, t), 204, haze)].map(Math.round) + ")";
+        const green = (t) => "rgb(" + [mix(mix(74, 128, t) * shade, mist[0], haze), mix(mix(122, 168, t) * shade, mist[1], haze), mix(mix(78, 104, t) * shade, mist[2], haze)].map(Math.round) + ")";
         for (let i = 0, n = W / (3.6 + size * 2.4); i < n; i++) {
           const bx = r() * W, bh = H * mix(.10, .32, r()) * mix(.8, 1.1, size), lean = (r() - .5) * 34 * size;
           x.fillStyle = green(r());
@@ -105,6 +108,7 @@
           if (still) plants[plants.length - 1].bloom = plants[plants.length - 1].want;
         }
       });
+      flies = night ? Array.from({ length: Math.round(W / 60) }, () => ({ x: r() * W, y: H * mix(.04, .75, r()), p: r() * TAU, s: mix(.3, .8, r()) })) : [];
       if (old && !still) { const share = old.filter((p) => p.want).length / old.length; plants.forEach((p) => { if (r() < share) p.bloom = p.want = 1; }); }
       draw(0);
     }
@@ -120,7 +124,7 @@
         const sway = (Math.sin(t * .7 + p.phase + p.x * .006) * 6 + Math.sin(t * .31 + p.x * .003) * 5) * p.size + p.push;
         const x = p.x + p.lean + sway, y = H - p.h;
         c.globalAlpha = 1 - p.haze * .62;
-        c.strokeStyle = c.fillStyle = "#5B8A58";
+        c.strokeStyle = c.fillStyle = night ? "#3F6B4A" : "#5B8A58";
         c.lineWidth = 2.6 * p.size;
         c.beginPath(); c.moveTo(p.x, H); c.quadraticCurveTo(p.x + p.lean * .1, H - p.h * .55, x, y); c.stroke();
         for (const s of [1, -1]) {
@@ -134,6 +138,12 @@
           c.drawImage(p.open, -m, -m, m * 2, m * 2);
         } else head(c, p, p.r);
         c.restore();
+      }
+      for (const f of flies) { // fireflies, at night only
+        const x = f.x + Math.sin(t * f.s * .5 + f.p) * 26, y = f.y + Math.cos(t * f.s * .7 + f.p) * 14, glow = still ? .7 : .5 + .5 * Math.sin(t * f.s * 1.6 + f.p);
+        c.fillStyle = "#FBE08A";
+        c.globalAlpha = glow * .16; c.beginPath(); c.arc(x, y, 9, 0, TAU); c.fill();
+        c.globalAlpha = glow; c.beginPath(); c.arc(x, y, 2.2, 0, TAU); c.fill();
       }
       c.globalAlpha = 1;
       for (const q of petals) {
