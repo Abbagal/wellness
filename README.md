@@ -1,36 +1,31 @@
 # Wellness at IIT Bombay
 
-A static website built from the web team brief, split into pages. No framework, no database, no build step.
+A static website. No framework, no database, no build step.
 
-- `index.html`: Home, a short summary (hero, Wellness at a Glance, Our Work, the Director's and Associate Dean's messages, Our Team, links to every page)
-- `about.html`: Our Work and the leadership messages
-- `initiatives.html`: Our Initiatives, all nine side by side
-- One page per initiative: `care.html`, `online-counselling.html`, `wellness-response-team.html`, `psychiatry.html`, `flourishing-hub.html`, `shine.html`, `rise.html`, `wellbeing-ambassadors.html`, `student-mentors.html`. They share one layout (hero with "At a glance", sections, previous/next and all initiatives), so change them together. Facts come from swc.iitb.ac.in and flourishing-iitb.org; anything unconfirmed shows as a placeholder.
-- `get-help.html`: How to Get Help
-- `people.html`: core team, Advisory Board, Wellness and Flourishing Counselling Teams (`COUNSELLING_TEAMS` in script.js) and Student Body (Wellbeing Ambassadors)
-- `reports.html`: reports and Activity Highlights
-- `events.html`: Events, featuring the 2nd National Wellbeing Conclave 2025 (content and photos from swc.iitb.ac.in/NWC2025; photos in `images/events/`). The home page shows it under "Recent Events".
-- `styles.css`: all styling
-- `script.js`: page behaviour and all editable data
-- `images/`: photographs
+## Pages
+- `index.html`: Home. The garden, then three ways in.
+- `get-help.html`: the only page with phone numbers, emails, timings and booking.
+- `flourishing-hub.html`: workshops, the Wellness Course, other courses, RISE IITB.
+- `community.html`: ambassadors, mentors, Faculty Team, SHINE, quiet places on campus.
+- `people.html`: leadership and teams.
+- `events.html`: the 2nd National Wellbeing Conclave and the calendar link.
+- `about.html`: how we work, how it grew, reports.
 
-- `site-chrome.js`: the header, footer and "Get help now" panel, shared by every page, including the Initiatives and Get Help dropdown menus. Change them here once.
+## Shared files
+- `site-chrome.js`: header menu and footer for every page.
+- `script.js`: phone menu, email box, photo viewer, soft arrivals.
+- `garden.js`: the flowers that open under the pointer or finger.
+- `styles.css`: colours are at the top. Greens, with rose, marigold and lilac as accents. No blue.
 
-## Updating numbers and links
-Edit the data at the top of `script.js`. A value of `null` shows as a placeholder such as `[XX]`. Do not publish with placeholders.
+## Two rules
+1. Every fact is written once. Contact details go on `get-help.html` only; other pages link to it.
+2. Nothing is published with a placeholder such as `[XX]`. Leave it out until it is confirmed.
 
-- `WELLNESS_DATA`: counts, helplines, booking links and the "as of" month
-- `REPORTS`: reports and calendars, added in one place
-- `ADVISORY_BOARD`: names, designations, affiliations and photographs
-- `HIGHLIGHTS`: Activity Highlights captions and photographs
-- `STUDENT_BODY`: Institute, Hostel and Department Wellbeing Ambassadors
-- `CALL_LIST`: the tap-to-dial numbers in the help panel and on the Get Help page
-- `SERVICES`: hours, how to reach and location for each service on the Get Help page
+Text is edited directly in the HTML pages. Comments there show where to add a person or a report.
 
-## Before launch
-Confirm the WRT number, email and booking link. Block 9 (Voices) stays out until real, consented, anonymised testimonials are supplied.
+Pages that were merged redirect to their new place. The list is in both `nginx.conf` (IITB server) and `vercel.json` (preview site).
 
-The hero is a Wikimedia Commons photo (CC BY-SA 4.0), credited in the footer. Keep the credit until it is replaced with the Institute's own photo.
+The share image `images/hero.jpg` is a Wikimedia Commons photo (CC BY-SA 4.0), credited in the footer. Keep the credit while it is used.
 
 ## Running on the IIT Bombay server
 - `Dockerfile`: packs the website files with Nginx. The container listens on port **8080** and runs without root.

@@ -7,7 +7,7 @@ COPY nginx.conf /etc/nginx/nginx.conf
 
 # Only the website itself. A new kind of file has to be added here to go live.
 RUN rm -rf /usr/share/nginx/html/*
-COPY *.html styles.css script.js scene.js site-chrome.js /usr/share/nginx/html/
+COPY *.html styles.css script.js garden.js site-chrome.js /usr/share/nginx/html/
 COPY images/ /usr/share/nginx/html/images/
 
 # Runs without root, so it listens on 8080 instead of 80
