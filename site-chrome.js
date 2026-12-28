@@ -22,8 +22,6 @@
       { href: "wellbeing-ambassadors.html", label: "Wellbeing Ambassadors" },
       { href: "student-mentors.html", label: "Student Mentors and Faculty Team" }
     ] },
-    // the Flourishing Hub also has its own top-level link (user asked, 2026-12-09)
-    { href: "flourishing-hub.html", label: "Flourishing Hub", cls: "nav-fh" },
     { href: "get-help.html", label: "Get Help", sub: [
       // filled by script.js: the booking link from WELLNESS_DATA.links, the number from helplines
       { html: '<span data-link="careBooking" data-label="Book a Counselling Session" data-class="sub-link">Book a Counselling Session</span>', note: "Talk to a CARE counsellor, in person or online" },
