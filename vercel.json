@@ -50,5 +50,11 @@
       "destination": "/about.html",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/flourishing",
+      "destination": "/flourishing.html"
+    }
   ]
 }
