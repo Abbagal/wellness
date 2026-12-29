@@ -26,9 +26,7 @@
   document.currentScript.insertAdjacentHTML("afterend",
     '<header class="top"><div class="top-in">' +
       '<a class="logo" href="index.html" aria-label="Wellness at IIT Bombay, home">' +
-        '<svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#E98BA0">' +
-          [0, 60, 120, 180, 240, 300].map(function (a) { return '<ellipse cx="20" cy="10.5" rx="5.6" ry="9" transform="rotate(' + a + ' 20 20)"/>'; }).join("") +
-        '</g><circle cx="20" cy="20" r="4.6" fill="#F6B73C"/></svg>' +
+        '<img src="images/iitb-logo.webp" width="224" height="218" alt="">' +
         "<span>Wellness<small>IIT Bombay</small></span></a>" +
       '<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><b class="sr">Menu</b></button>' +
       '<nav id="nav" aria-label="Main"><ul>' + links + "</ul></nav>" +
