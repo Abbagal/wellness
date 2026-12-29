@@ -5,11 +5,11 @@
   "use strict";
   var NAV = [
     ["index.html", "Home"],
+    ["about.html", "About"],
     ["flourishing-hub.html", "Flourishing Hub"],
     ["community.html", "Community"],
     ["people.html", "People"],
-    ["events.html", "Events"],
-    ["about.html", "About"]
+    ["events.html", "Events"]
   ];
   var page = (location.pathname.split("/").pop() || "index.html").toLowerCase();
   if (page.indexOf(".") < 0) page += ".html";
