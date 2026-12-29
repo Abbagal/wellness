@@ -1,4 +1,4 @@
-/* Behaviour shared by every page: footer, phone menu, email box, soft arrivals, photo viewer.
+/* Behaviour shared by every page: footer, phone menu, email links, soft arrivals, photo viewer.
    There is no content to edit here. Text lives in the HTML pages; the menu and footer in site-chrome.js. */
 (function () {
   "use strict";
@@ -21,49 +21,24 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && top.classList.contains("open")) { setMenu(false); menu.focus(); } });
   document.addEventListener("click", (e) => { if (!top.contains(e.target)) setMenu(false); });
 
-  /* Email links open a box with choices, because a plain mailto: link does nothing on a computer
-     with no mail app. Nothing typed or copied here is sent or stored by the site. */
-  const box = el("dialog", "mail");
-  box.setAttribute("aria-labelledby", "mailTitle");
-  document.body.appendChild(box);
-  const copy = (label, text) => {
-    const b = el("button", "btn line", label);
-    b.type = "button";
-    b.addEventListener("click", async () => {
-      let done = false;
-      try { await navigator.clipboard.writeText(text); done = true; } catch (e) { /* not allowed: use the older way */ }
-      if (!done) { const t = el("textarea"); t.value = text; box.appendChild(t); t.select(); done = document.execCommand("copy"); t.remove(); b.focus(); }
-      $(".mail-said", box).textContent = done ? "Copied. Paste it into your email." : "Could not copy. Please select the text above.";
-    });
-    return b;
-  };
-  const closer = (dialog) => { const b = el("button", "close"); b.type = "button"; b.setAttribute("aria-label", "Close"); b.addEventListener("click", () => dialog.close()); return b; };
-  const openMail = (href) => {
-    const url = new URL(href), to = decodeURIComponent(url.pathname);
-    const subject = url.searchParams.get("subject") || "", body = url.searchParams.get("body") || "";
-    const title = el("h2", "", body ? "Book by email" : "Write an email");
-    title.id = "mailTitle";
-    const line = (name, value) => { const p = el("p", "mail-line", name + ": "); p.appendChild(el("b", "", value)); return p; };
-    const phone = matchMedia("(pointer: coarse)").matches; // on phones the mail app comes first
-    const gmail = el("a", phone ? "btn line" : "btn", "Open in Gmail");
-    gmail.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + (subject ? "&su=" + encodeURIComponent(subject) : "") + (body ? "&body=" + encodeURIComponent(body) : "");
-    gmail.target = "_blank"; gmail.rel = "noopener";
-    const app = el("a", phone ? "btn" : "btn line", "Open my mail app");
-    app.href = href; app.dataset.direct = "";
-    const acts = el("div", "acts");
-    acts.append(...(phone ? [app, gmail] : [gmail, app]), copy("Copy address", to));
-    if (body) acts.appendChild(copy("Copy message", body));
-    const said = el("p", "mail-said"); said.setAttribute("role", "status");
-    box.replaceChildren(closer(box), title, line("To", to));
-    if (subject) box.appendChild(line("Subject", subject));
-    if (body) box.appendChild(el("pre", "", body.replace(/\r/g, "")));
-    box.append(acts, el("p", "mail-tip", "Using IITB webmail? Copy the address" + (body ? " and message" : "") + " and paste it into a new email."), said);
-    box.showModal();
-  };
-  document.addEventListener("click", (e) => {
+  /* Email links open the mail app. On a computer the address is copied too, because a mailto: link
+     does nothing there when no mail app is set up. */
+  const said = el("p", "said"); said.setAttribute("role", "status");
+  document.body.appendChild(said);
+  let saidTimer = 0;
+  document.addEventListener("click", async (e) => {
     const a = e.target.closest('a[href^="mailto:"]');
-    if (a && !("direct" in a.dataset)) { e.preventDefault(); openMail(a.href); }
+    if (!a || matchMedia("(pointer: coarse)").matches) return;
+    const to = decodeURIComponent(new URL(a.href).pathname);
+    let done = false;
+    try { await navigator.clipboard.writeText(to); done = true; } catch (err) { /* not allowed: use the older way */ }
+    if (!done) { const t = el("textarea"); t.value = to; document.body.appendChild(t); t.select(); done = document.execCommand("copy"); t.remove(); a.focus({ preventScroll: true }); }
+    if (!done) return;
+    said.textContent = "Email address copied"; said.classList.add("on");
+    clearTimeout(saidTimer); saidTimer = setTimeout(() => said.classList.remove("on"), 2500);
   });
+
+  const closer = (dialog) => { const b = el("button", "close"); b.type = "button"; b.setAttribute("aria-label", "Close"); b.addEventListener("click", () => dialog.close()); return b; };
 
   /* Photos open larger, with arrows */
   const shots = $$(".shots a");

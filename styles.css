@@ -368,13 +368,11 @@ details > :not(summary) { padding-bottom: 20px; }
 /* dialogs */
 dialog { width: min(560px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); padding: 30px; border: 0; border-radius: 28px; background: var(--paper); color: var(--text); overflow: auto; }
 dialog::backdrop { background: rgba(29, 59, 44, .55); }
-dialog h2 { font-size: 2rem; padding-right: 48px; }
 .close { position: absolute; top: 18px; right: 18px; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--mist); cursor: pointer; }
 .close::before, .close::after { content: ""; position: absolute; left: 14px; top: 22px; width: 18px; height: 2px; background: var(--deep); transform: rotate(45deg); }
 .close::after { transform: rotate(-45deg); }
-.mail-line { margin-top: 12px; } .mail-line b { color: var(--deep); font-weight: 600; overflow-wrap: anywhere; }
-.mail pre { margin: 16px 0 0; padding: 16px; border-radius: 16px; background: var(--mist); font: inherit; font-size: 1rem; white-space: pre-wrap; }
-.mail-tip { margin-top: 18px; color: var(--quiet); font-size: 1rem; } .mail-said { min-height: 1.6em; margin-top: 6px; color: var(--leaf); font-weight: 600; }
+.said { position: fixed; z-index: 60; box-shadow: 0 0 0 2px var(--paper), 0 14px 34px -12px rgba(29, 59, 44, .6); left: 50%; bottom: 28px; margin: 0; padding: 14px 24px; border-radius: 999px; background: var(--deep); color: #fff; font-weight: 500; opacity: 0; visibility: hidden; transform: translate(-50%, 12px); transition: opacity .3s, transform .3s, visibility .3s; }
+.said.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 .view { width: min(1100px, calc(100vw - 28px)); padding-top: 78px; }
 .view img { max-height: 66dvh; margin-inline: auto; border-radius: 14px; } .view p { margin-top: 14px; }
 

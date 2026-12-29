@@ -13,7 +13,7 @@ A static website. No framework, no database, no build step.
 
 ## Shared files
 - `site-chrome.js`: header menu and footer for every page.
-- `script.js`: phone menu, email box, photo viewer, soft arrivals.
+- `script.js`: phone menu, email links, photo viewer, soft arrivals.
 - `garden.js`: the flowers that open under the pointer or finger.
 - `play.js`: lively headings, opening panels, the workshop flower, the timeline, the photo ring and the team strip.
 - `styles.css`: colours are at the top. Greens, with rose, marigold and lilac as accents. No blue.
