@@ -60,7 +60,7 @@ main { overflow-x: clip; }
 .help { justify-self: end; min-height: 46px; white-space: nowrap; }
 .top nav a { white-space: nowrap; }
 .menu { display: none; }
-@media (max-width: 1039px) {
+@media (max-width: 1179px) {
   .help { padding-inline: 20px; }
   .top.open { background: var(--paper); }
   .open .top-in { padding-top: 15px; }
@@ -364,6 +364,19 @@ details > :not(summary) { padding-bottom: 20px; }
 .foot li a { display: inline-flex; align-items: center; min-height: 44px; }
 .foot-small { max-width: 80ch; color: var(--quiet); font-size: 1rem; }
 @media (min-width: 900px) { .foot-in { grid-template-columns: 1fr auto; align-items: center; } .foot-small { grid-column: 1 / -1; } }
+
+/* the work in numbers, and the initiatives */
+.nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; }
+.nums li { padding: 26px 24px; border-radius: 28px; background: var(--paper); }
+.nums b { display: block; font: 400 clamp(2.5rem, 4.4vw, 4.2rem)/1.1 var(--head); color: var(--deep); }
+.nums span { color: var(--quiet); line-height: 1.35; }
+.state { width: fit-content; margin: 0 0 14px; padding: 5px 16px; border-radius: 999px; background: var(--tone); color: var(--deep); font-size: 1rem; font-weight: 600; }
+.card .state { background: var(--paper); font-size: 1rem; }
+.ini { display: grid; gap: 30px 72px; align-items: center; }
+.ini .bits { margin: 0; gap: 22px; font-size: 1.15rem; }
+.part:not(.tint) .ini .ic { background: var(--mist); }
+@media (min-width: 900px) { .ini { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 899px) { .nums { grid-template-columns: 1fr 1fr; gap: 10px; } .nums li { padding: 20px 18px; } }
 
 /* dialogs */
 dialog { width: min(560px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); padding: 30px; border: 0; border-radius: 28px; background: var(--paper); color: var(--text); overflow: auto; }

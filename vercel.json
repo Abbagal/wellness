@@ -1,33 +1,28 @@
 {
   "redirects": [
     {
-      "source": "/initiatives.html",
-      "destination": "/",
-      "permanent": false
-    },
-    {
       "source": "/care.html",
-      "destination": "/get-help.html",
+      "destination": "/initiatives.html#care",
       "permanent": false
     },
     {
       "source": "/online-counselling.html",
-      "destination": "/get-help.html",
+      "destination": "/support.html",
       "permanent": false
     },
     {
       "source": "/wellness-response-team.html",
-      "destination": "/get-help.html",
+      "destination": "/support.html",
       "permanent": false
     },
     {
       "source": "/psychiatry.html",
-      "destination": "/get-help.html",
+      "destination": "/support.html",
       "permanent": false
     },
     {
       "source": "/shine.html",
-      "destination": "/community.html",
+      "destination": "/initiatives.html#shine",
       "permanent": false
     },
     {
@@ -42,12 +37,17 @@
     },
     {
       "source": "/rise.html",
-      "destination": "/flourishing-hub.html",
+      "destination": "/initiatives.html#rise",
       "permanent": false
     },
     {
       "source": "/reports.html",
       "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/get-help.html",
+      "destination": "/support.html",
       "permanent": false
     }
   ],

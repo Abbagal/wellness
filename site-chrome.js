@@ -1,11 +1,12 @@
 /* The header and footer of every page. Change them here and every page follows.
-   Phone numbers, emails and booking live on ONE page only, get-help.html. Please keep it that way:
+   Phone numbers, emails and booking live on ONE page only, support.html. Please keep it that way:
    other pages link there instead of repeating them. */
 (function () {
   "use strict";
   var NAV = [
     ["index.html", "Home"],
     ["about.html", "About"],
+    ["initiatives.html", "Initiatives"],
     ["flourishing-hub.html", "Flourishing Hub"],
     ["community.html", "Community"],
     ["people.html", "People"],
@@ -30,7 +31,7 @@
         "<span>Wellness<small>IIT Bombay</small></span></a>" +
       '<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><b class="sr">Menu</b></button>' +
       '<nav id="nav" aria-label="Main"><ul>' + links + "</ul></nav>" +
-      '<a class="btn help" href="get-help.html"' + here("get-help.html") + ">Get help</a>" +
+      '<a class="btn help" href="support.html"' + here("support.html") + ">Support</a>" +
     "</div></header>");
 
   window.SITE_FOOTER =
