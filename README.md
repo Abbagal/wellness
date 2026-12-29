@@ -29,15 +29,11 @@ The feelings on the home page are a plain list in `index.html`. Nothing a visito
 
 Text is edited directly in the HTML pages. Comments there show where to add a person or a report.
 
-Pages that were merged redirect to their new place. The list is in both `nginx.conf` (IITB server) and `vercel.json` (preview site).
+Pages that were merged redirect to their new place. The list is in `vercel.json`, which works on the preview site only.
 
 The share image `images/hero.jpg` is a Wikimedia Commons photo (CC BY-SA 4.0), credited in the footer. Keep the credit while it is used.
 
 ## Running on the IIT Bombay server
-- `Dockerfile`: packs the website files with Nginx. The container listens on port **8080** and runs without root.
-- `nginx.conf`: security headers, compression and caching.
-- `.dockerignore`: lets only the website files into the container.
+Plain static files: copy every `.html`, `.css` and `.js` file and the `images` folder to the web server. No build step.
 
-Try it locally: `docker build -t wellness .` then `docker run --rm -p 8080:8080 wellness`, and open http://localhost:8080.
-
-Once a month, compare the version in `Dockerfile` with the stable version on https://nginx.org/en/download.html. If it is newer, change it, test, push, and ask WMC to redeploy.
+The earlier container files and their security headers are in the git tag `site-before-docker-removed` on GitHub.
