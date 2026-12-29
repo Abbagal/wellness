@@ -4,10 +4,9 @@ A static website. No framework, no database, no build step.
 
 ## Pages
 - `index.html`: Home. The garden, then three ways in.
-- `initiatives.html`: CARE, SHINE and RISE.
-- `support.html`: phone numbers, emails, timings and booking.
+- `get-help.html`: phone numbers, emails, timings and booking.
 - `flourishing-hub.html`: workshops, the Wellness Course, other courses, RISE IITB.
-- `community.html`: ambassadors, mentors, Faculty Team, quiet places on campus.
+- `community.html`: ambassadors, mentors, Faculty Team, SHINE, quiet places on campus.
 - `people.html`: leadership and teams.
 - `events.html`: the 2nd National Wellbeing Conclave and the calendar link.
 - `about.html`: how we work, how it grew, reports.
@@ -25,7 +24,7 @@ Each page has one flower colour, set by the class on `<body>`: `rose`, `sun`, `l
 The feelings on the home page are a plain list in `index.html`. Nothing a visitor picks is saved or sent.
 
 ## Two rules
-1. Every fact is written once. Contact details go on `support.html` only; other pages link to it. The two Flourishing Hub emails are on `flourishing-hub.html`.
+1. Every fact is written once. Contact details go on `get-help.html` only; other pages link to it. The two Flourishing Hub emails are on `flourishing-hub.html`.
 2. Nothing is published with a placeholder such as `[XX]`. Leave it out until it is confirmed.
 
 Text is edited directly in the HTML pages. Comments there show where to add a person or a report.
