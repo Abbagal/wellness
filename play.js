@@ -11,12 +11,6 @@
   const hover = matchMedia("(hover: hover)").matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const onScreen = (node, fn) => new IntersectionObserver(([e]) => fn(e.isIntersecting)).observe(node);
-  const pauseButton = (toggle) => {
-    const b = el("button", "btn line", "Pause");
-    b.type = "button";
-    b.addEventListener("click", () => { const p = toggle(); b.textContent = p ? "Play" : "Pause"; });
-    return b;
-  };
 
   // splits a node's text into words (and letters); screen readers get the plain sentence
   function split(node, letters) {
@@ -167,7 +161,7 @@
     const turn = (d) => { goal = (Math.round((goal ?? angle) / slice) - d) * slice; };
     const arrow = (d, label) => { const b = el("button", "btn line", label); b.type = "button"; b.addEventListener("click", () => turn(d)); return b; };
     const bar = el("div", "acts ring-bar");
-    bar.append(arrow(-1, "Previous"), pauseButton(() => (paused = !paused)), arrow(1, "Next"));
+    bar.append(arrow(-1, "Previous"), arrow(1, "Next"));
     stage.after(bar);
     if (hover) { stage.addEventListener("pointerover", (e) => { over = !!e.target.closest("li"); }); stage.addEventListener("pointerleave", () => { over = false; }); }
     stage.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, a: angle, v: 0, px: e.clientX }; moved = 0; goal = null; });
@@ -180,6 +174,7 @@
     const drop = () => { if (drag) { speed = clamp(drag.v * .12, -2.5, 2.5); drag = null; } };
     addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
     stage.addEventListener("click", (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true); // a drag is not a tap
+    stage.addEventListener("click", (e) => { if (moved <= 6 && !e.target.closest("a")) paused = !paused; }); // a tap beside the photos stops or starts it
     items.forEach((li, i) => $("a", li).addEventListener("focus", (e) => {
       if (!e.target.matches(":focus-visible")) return;
       const want = -i * slice; goal = want + Math.round((angle - want) / 360) * 360;
@@ -214,7 +209,7 @@
     pick(document.documentElement.classList.contains("late") ? 0 : 3);
   });
 
-  /* 8 */
+  /* 8: drifts by itself; rests under the mouse, and a tap stops or starts it on a phone */
   const strip = $(".strip");
   if (strip && !reduced) {
     const ul = $("ul", strip), copy = ul.cloneNode(true);
@@ -222,6 +217,6 @@
     strip.append(copy);
     strip.classList.add("moving");
     onScreen(strip, (s) => strip.classList.toggle("off", !s));
-    $(".team-top .acts").append(pauseButton(() => strip.classList.toggle("paused")));
+    if (!hover) strip.addEventListener("click", () => strip.classList.toggle("paused")); // on a computer it rests under the mouse
   }
 })();

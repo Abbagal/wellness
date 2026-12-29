@@ -272,7 +272,8 @@ details > :not(summary) { padding-bottom: 20px; }
 .strip .faces img, .strip .faces i { width: 150px; height: 150px; }
 .strip.moving { overflow: hidden; }
 .moving .faces { animation: drift 110s linear infinite; }
-.moving:hover .faces, .moving.paused .faces, .moving.off .faces { animation-play-state: paused; }
+.moving.paused .faces, .moving.off .faces { animation-play-state: paused; }
+@media (hover: hover) { .moving:hover .faces { animation-play-state: paused; } }
 @keyframes drift { to { transform: translateX(-100%); } }
 .faces .fl { width: 64px; }
 
