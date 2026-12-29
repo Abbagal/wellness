@@ -21,6 +21,13 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && top.classList.contains("open")) { setMenu(false); menu.focus(); } });
   document.addEventListener("click", (e) => { if (!top.contains(e.target)) setMenu(false); });
 
+  /* Emails are written as "name [at] iitb [dot] ac [dot] in" in the pages, so that spam robots cannot
+     collect them (asked by WMC). They become working links here. */
+  $$("a.mail").forEach((a) => {
+    const to = a.textContent.replace(/\s*\[at\]\s*/g, "@").replace(/\s*\[dot\]\s*/g, ".").trim();
+    a.href = "mailto:" + to + (a.dataset.subject ? "?subject=" + encodeURIComponent(a.dataset.subject) : "");
+  });
+
   /* Email links open the mail app. On a computer the address is copied too, because a mailto: link
      does nothing there when no mail app is set up. */
   const said = el("p", "said"); said.setAttribute("role", "status");

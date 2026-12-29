@@ -23,9 +23,10 @@ The sky follows the visitor's clock. To preview it, add `?time=morning`, `day`, 
 Each page has one flower colour, set by the class on `<body>`: `rose`, `sun`, `lilac` or `sage`.
 The feelings on the home page are a plain list in `index.html`. Nothing a visitor picks is saved or sent.
 
-## Two rules
-1. Every fact is written once. Contact details go on `get-help.html` only; other pages link to it. The two Flourishing Hub emails are on `flourishing-hub.html`.
-2. Nothing is published with a placeholder such as `[XX]`. Leave it out until it is confirmed.
+## Three rules
+1. Emails are written as `<a class="mail">name [at] iitb [dot] ac [dot] in</a>`; `script.js` makes them clickable.
+2. Every fact is written once. Contact details go on `get-help.html` only; other pages link to it. The two Flourishing Hub emails are on `flourishing-hub.html`.
+3. Nothing is published with a placeholder such as `[XX]`. Leave it out until it is confirmed.
 
 Text is edited directly in the HTML pages. Comments there show where to add a person or a report.
 
