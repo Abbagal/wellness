@@ -26,7 +26,7 @@
   document.currentScript.insertAdjacentHTML("afterend",
     '<header class="top"><div class="top-in">' +
       '<a class="logo" href="index.html" aria-label="Wellness at IIT Bombay, home">' +
-        '<img src="images/iitb-logo.webp" width="224" height="218" alt="">' +
+        '<img src="images/iitb-logo.webp" width="240" height="234" alt="">' +
         "<span>Wellness<small>IIT Bombay</small></span></a>" +
       '<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><b class="sr">Menu</b></button>' +
       '<nav id="nav" aria-label="Main"><ul>' + links + "</ul></nav>" +
