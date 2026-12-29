@@ -2,7 +2,7 @@
    motion, every page still shows all its words and photos.
    1 headings whose letters lift   2 sentences that light up while scrolling   3 panels that open
    4 the workshop flower   5 the growing timeline   6 cards that lean   7 the photo ring   8 the team strip
-   9 the feelings   10 the breathing flower */
+   9 the feelings */
 (function () {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -213,32 +213,6 @@
     list.replaceWith(box);
     pick(document.documentElement.classList.contains("late") ? 0 : 3);
   });
-
-  /* 10: one minute of breathing */
-  const breath = $(".breath");
-  if (breath) {
-    const say = el("p", "breath-say"), bar = el("div", "breath-dots"), go = el("button", "btn", "Begin"), acts = el("div", "acts");
-    const dots = Array.from({ length: 6 }, () => { const d = el("i"); bar.append(d); return d; });
-    bar.setAttribute("aria-hidden", "true");
-    say.setAttribute("role", "status"); say.textContent = "Whenever you are ready.";
-    go.type = "button"; acts.append(go);
-    $(".breathe-text").append(say, bar, acts);
-    let timer = 0, running = false;
-    const pose = (state, text) => { breath.className = "breath " + state; say.textContent = text; };
-    const end = (text, label) => { clearTimeout(timer); running = false; pose("", text); go.textContent = label; };
-    const round = (n) => {
-      if (n === dots.length) { dots[n - 1].className = "on"; return end("That minute was yours.", "Once more"); }
-      if (n) dots[n - 1].className = "on";
-      pose("in", "Breathe in");
-      timer = setTimeout(() => { pose("out", "Breathe out"); timer = setTimeout(() => round(n + 1), 6000); }, 4000);
-    };
-    go.addEventListener("click", () => {
-      if (running) return end("Come back any time.", "Begin");
-      running = true; go.textContent = "Stop";
-      dots.forEach((d) => { d.className = ""; });
-      round(0);
-    });
-  }
 
   /* 8 */
   const strip = $(".strip");
