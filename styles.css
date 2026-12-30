@@ -185,7 +185,7 @@ details > :not(summary) { padding-bottom: 20px; }
 .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .tags li { padding: 9px 20px; border-radius: 999px; background: var(--tone); color: var(--deep); font-weight: 500; transition: transform .5s cubic-bezier(.2, .8, .3, 1.4); }
 @media (hover: hover) { .tags li:hover { transform: translateY(-3px); } }
-.tilt, .faces li { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.tilt { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 .lean { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)); }
 
 /* panels: one open at a time */
@@ -432,7 +432,7 @@ dialog::backdrop { background: rgba(29, 59, 44, .55); }
   /* blocks arrive when the page comes down to them (script.js adds .arrive and .here) */
   .arrive { --slow: cubic-bezier(.16, .7, .2, 1); opacity: 0; translate: 0 70px; transition: opacity 1.1s ease var(--wait, 0s), translate 1.5s var(--slow) var(--wait, 0s), rotate 1.5s var(--slow) var(--wait, 0s); }
   .arrive.from-left { translate: -90px 0; } .arrive.from-right { translate: 90px 0; }
-  .card.arrive, .faces .arrive { rotate: 4deg; transform-origin: 50% 0; } .faces .arrive:nth-child(even) { rotate: -4deg; }   /* like a petal settling */
+  .card.arrive:not(.here) { rotate: 4deg; } .card.arrive { transform-origin: 50% 0; }   /* like a petal settling; names of people always stay straight */
   .arrive.here { opacity: 1; translate: none; rotate: none; }
   /* pictures open like a petal: pointed at two corners, round at the other two */
   .shots a, .arrive > picture, picture.arrive, .poster.arrive { clip-path: inset(0 round 24px); transition: clip-path 1.7s cubic-bezier(.3, .6, .15, 1) var(--wait, 0s), opacity .8s ease var(--wait, 0s); }

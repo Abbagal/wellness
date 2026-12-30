@@ -126,7 +126,7 @@
   });
 
   /* 6 */
-  if (hover && !reduced) $$(".tilt, .faces li").forEach((card) => {
+  if (hover && !reduced) $$(".tilt").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
       card.classList.add("lean");
       const b = card.getBoundingClientRect();
