@@ -1,5 +1,5 @@
 /* The header and footer of every page. Change them here and every page follows.
-   Phone numbers, emails and booking live on ONE page only, connect.html (the crisis number is also on wrt.html). Please keep it that way:
+   Phone numbers, emails and booking live on ONE page only, get-help.html (the crisis number is also on wrt.html). Please keep it that way:
    other pages link there instead of repeating them. */
 (function () {
   "use strict";
@@ -34,7 +34,7 @@
         "<span>Wellness<small>IIT Bombay</small></span></a>" +
       '<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><b class="sr">Menu</b></button>' +
       '<nav id="nav" aria-label="Main"><ul>' + links + "</ul></nav>" +
-      '<a class="btn help" href="connect.html"' + here("connect.html") + ">Connect</a>" +
+      '<a class="btn help" href="get-help.html"' + here("get-help.html") + ">Connect</a>" +
     "</div></header>");
 
   window.SITE_FOOTER =
