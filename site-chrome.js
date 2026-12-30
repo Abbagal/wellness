@@ -11,7 +11,6 @@
     ["shine.html", "SHINE"],
     ["rise.html", "RISE"],
     ["wrt.html", "WRT"],
-    ["community.html", "Community"],
     ["team.html", "Team"],
     ["events.html", "Events"]
   ];

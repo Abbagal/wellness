@@ -2,7 +2,7 @@
    motion, every page still shows all its words and photos.
    1 headings whose letters lift   2 sentences that light up while scrolling   3 panels that open
    4 the flower with petals to touch   5 the growing timeline   6 cards that lean   8 the home page tree
-   9 the feelings   10 numbers that count up */
+   9 the two messages   10 numbers that count up */
 (function () {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -133,28 +133,16 @@
     card.addEventListener("pointerleave", () => card.classList.remove("lean"));
   });
 
-  /* 9: feelings, one answer at a time; nothing is remembered */
-  $$(".feels").forEach((list) => {
-    const all = $$("li", list), box = el("div", "feel"), chips = el("div", "feel-chips"), card = el("div", "feel-card");
-    card.setAttribute("role", "status");
-    const buttons = all.map((li, i) => {
-      const b = el("button", "chip", $("h3", li).textContent);
-      b.type = "button";
-      b.addEventListener("click", () => pick(i));
-      chips.append(b);
-      return b;
-    });
-    function pick(i) {
-      buttons.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
-      card.replaceChildren(...[...all[i].children].slice(1).map((n) => n.cloneNode(true)));
-      if (!reduced) { card.classList.remove("in"); void card.offsetWidth; card.classList.add("in"); }
-    }
-    const frame = el("div", "feel-frame"), art = el("canvas", "garden");
-    art.dataset.flowers = "cosmos daisy"; art.setAttribute("aria-hidden", "true");
-    frame.append(card, art);
-    box.append(chips, frame);
-    list.replaceWith(box);
-    pick(document.documentElement.classList.contains("late") ? 0 : 3);
+  /* 9: the messages turn by themselves until someone takes over */
+  $$(".quotes").forEach((track) => {
+    const all = $$(".quote", track), dots = el("div", "dots"); let at = 0, timer = 0, taken = reduced;
+    const mark = () => { at = clamp(Math.round(track.scrollLeft / track.clientWidth), 0, all.length - 1); buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === at))); };
+    const go = (i) => track.scrollTo({ left: (i % all.length) * track.clientWidth, behavior: reduced ? "auto" : "smooth" });
+    const stop = () => { taken = true; clearInterval(timer); };
+    const buttons = all.map((q, i) => { const b = el("button", "dot"); b.type = "button"; b.setAttribute("aria-label", "Message " + (i + 1) + ": " + $("b", q).textContent); b.addEventListener("click", () => { stop(); go(i); }); dots.append(b); return b; });
+    track.after(dots); track.addEventListener("scroll", mark, { passive: true }); mark();
+    ["pointerdown", "pointerenter", "focus", "wheel", "touchstart"].forEach((n) => track.addEventListener(n, stop, { passive: true }));
+    onScreen(track, (seen) => { clearInterval(timer); if (seen && !taken) timer = setInterval(() => go(at + 1), 7000); });
   });
 
   /* 8: the tree on the home page. Branches are drawn from box to box and follow the scroll, down and up */

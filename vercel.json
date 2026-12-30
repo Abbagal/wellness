@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/community.html",
+      "destination": "/about.html",
+      "permanent": false
+    },
+    {
       "source": "/initiatives.html",
       "destination": "/",
       "permanent": false
@@ -22,12 +27,12 @@
     },
     {
       "source": "/wellbeing-ambassadors.html",
-      "destination": "/community.html",
+      "destination": "/about.html",
       "permanent": false
     },
     {
       "source": "/student-mentors.html",
-      "destination": "/community.html",
+      "destination": "/about.html",
       "permanent": false
     },
     {

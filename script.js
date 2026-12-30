@@ -81,8 +81,11 @@
   /* Blocks below the fold arrive softly, each time the page comes down to them */
   if (!reduced && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) e.target.classList.add("here"); else if (e.boundingClientRect.top > innerHeight * .9) e.target.classList.remove("here"); }), { rootMargin: "0px 0px -6% 0px" });
-    $$(".row, .feel, .soft, .says, .msgs, .panels, .cards, .tiles, .shots li, .part .faces").forEach((node) => {
-      if (node.getBoundingClientRect().top < innerHeight) return;
+    $$(".part h2:not(.read), .part .lead, .part .acts, .two > *, .row, .soft, .say, .panels, .card, .tiles li, .shots li, .faces li, .flow > li, .days > *, .bloom, .quotes, .rasa h3, .sub").forEach((node) => {
+      if (node.getBoundingClientRect().top < innerHeight || node.parentNode.closest(".arrive, .tree, .panel")) return;
+      const near = [...node.parentNode.children].indexOf(node);
+      if (node.matches(".two > *, .days > *")) node.classList.add(near ? "from-right" : "from-left");
+      if (node.matches(".tiles li, .card, .faces li, .shots li, .flow > li")) node.style.setProperty("--wait", (near % 4) * .1 + "s");
       node.classList.add("arrive");
       io.observe(node);
     });
