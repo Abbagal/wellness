@@ -186,11 +186,11 @@
 
   /* 9: numbers count up when they come into view */
   if (!reduced) $$("[data-count]").forEach((n) => {
-    const to = +n.textContent; let raf = 0;
+    const to = parseInt(n.textContent, 10), plus = n.textContent.replace(/\d/g, ""); let raf = 0;
     onScreen(n, (seen) => {
       cancelAnimationFrame(raf);
       if (!seen) return;
-      const t0 = performance.now(), step = (t) => { const k = clamp((t - t0) / 1100, 0, 1); n.textContent = Math.max(1, Math.round(to * (1 - (1 - k) ** 3))); if (k < 1) raf = requestAnimationFrame(step); };
+      const t0 = performance.now(), step = (t) => { const k = clamp((t - t0) / 1100, 0, 1); n.textContent = Math.max(1, Math.round(to * (1 - (1 - k) ** 3))) + plus; if (k < 1) raf = requestAnimationFrame(step); };
       raf = requestAnimationFrame(step);
     });
   });

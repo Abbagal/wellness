@@ -7,7 +7,7 @@ A static website. No framework, no database, no build step.
 - `get-help.html`: phone numbers, emails, timings and booking.
 - `care.html`, `shine.html`, `rise.html`, `wrt.html`: one page for each initiative, from the November 2026 slides.
 - `flourishing-hub.html`: workshops, the Wellness Course and other courses.
-- `community.html`: ambassadors, mentors, faculty and quiet places.
+- `community.html`: ambassadors, mentors, faculty, peer circles, Yogastha and quiet places.
 - `team.html`: leadership and teams.
 - `events.html`: the 2nd National Wellbeing Conclave and the calendar link.
 - `about.html`: how we work, how it grew, reports.
