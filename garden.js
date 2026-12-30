@@ -67,8 +67,12 @@
     const c = canvas.getContext("2d");
     const kinds = (canvas.dataset.flowers || "cosmos daisy marigold violet").split(" ");
     const big = canvas.hasAttribute("data-big");
-    const night = document.documentElement.classList.contains("night") && canvas.parentElement.matches(".hero, .head");
-    const mist = night ? [44, 68, 56] : [214, 228, 204], shade = night ? .62 : 1;
+    let night, mist, shade;
+    const look = () => {
+      night = document.documentElement.classList.contains("night") && canvas.parentElement.matches(".hero, .head");
+      mist = night ? [44, 68, 56] : [214, 228, 204]; shade = night ? .62 : 1;
+    };
+    look();
     let flies = [];
     let W, H, k, plants, grass, petals = [], raf = 0, seen = false, active = 0, skip = 0;
     const hand = { x: -999, y: 0, on: false }, breeze = { x: 0 };
@@ -191,6 +195,14 @@
       }, { passive: true });
       new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf) raf = requestAnimationFrame(step); }).observe(canvas);
     }
+    // the sky button on the home page: same garden, same open flowers, new light
+    addEventListener("skychange", () => {
+      const before = night, was = plants; look();
+      if (night === before || !was) return;
+      W = 0; build();
+      plants.forEach((p, i) => { if (was[i]) { p.bloom = was[i].bloom; p.want = was[i].want; } });
+      draw(performance.now() / 1000);
+    });
     new ResizeObserver(build).observe(canvas);
     build();
   }

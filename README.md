@@ -16,6 +16,7 @@ A static website. No framework, no database, no build step.
 - `site-chrome.js`: header menu and footer for every page.
 - `script.js`: phone menu, email links, photo viewer, soft arrivals.
 - `garden.js`: the flowers that open under the pointer or finger.
+- `home.js`: the breathing flower and the sky button on the home page.
 - `scenes.js`: the five living pictures: plant, paths, lamps, sun and mandala. Chosen by `data-scene` on the list.
 - `play.js`: lively headings, opening panels, the timeline, and the home page tree.
 - `styles.css`: colours are at the top. Greens, with rose, marigold and lilac as accents. No blue.

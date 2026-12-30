@@ -308,6 +308,32 @@ details > :not(summary) { padding-bottom: 20px; }
 .nation h2 { color: #fff; } .nation p { color: #E3EDE0; font-size: 1.3rem; line-height: 1.5; } .nation .btn { background: #fff; color: var(--deep); }
 @media (min-width: 900px) { .nation { grid-template-columns: 5fr 6fr; } }
 
+/* home: the flower to breathe with (home.js) */
+.part.breath { background: var(--tone-soft); }
+.breath > .wrap { display: grid; gap: 36px 72px; align-items: center; }
+.breath-flower { --time: 4s; position: relative; width: min(100%, 460px); aspect-ratio: 1; margin-inline: auto; }
+.breath-flower svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.breath-word { position: absolute; inset: 0; display: grid; place-items: center; width: 104px; margin: auto; font: 400 1.35rem/1.2 var(--head); color: var(--deep); text-align: center; }
+.breath .ring { transform: scale(.5) rotate(-28deg); transition: transform var(--time) cubic-bezier(.45, .05, .4, 1); }
+.breath .ring.b { transform: scale(.52) rotate(20deg); } .breath .ring.c { transform: scale(.6) rotate(-14deg); }
+.breath-flower.open .ring { transform: none; }
+.minute { fill: none; stroke: #A93A5E; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.breath.on .minute { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset var(--minute, 60s) linear; }
+@media (min-width: 900px) { .breath > .wrap { grid-template-columns: 1fr 460px; } }
+@media (prefers-reduced-motion: no-preference) { .breath.near:not(.on) .breath-flower svg { animation: rest 5s ease-in-out infinite alternate; } }
+@media (prefers-reduced-motion: reduce) { .breath .ring, .breath .ring.b, .breath .ring.c { transform: scale(.8); transition: none; } }
+@keyframes rest { to { transform: scale(1.05); } }
+
+/* home: the sky button, and the sun it moves */
+.hero > .sky { position: absolute; right: clamp(16px, 3vw, 40px); bottom: 58px; z-index: 2; display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 8px 18px 8px 13px; border: 0; border-radius: 999px; background: rgba(251, 252, 248, .94); color: #1D3B2C; font: 500 1rem/1 var(--body); cursor: pointer; }
+.sky .ic { width: 24px; height: 24px; stroke: #1D3B2C; } .hero > .sky:hover { background: #FBE7BB; }
+.hero > .old-sky { position: absolute; inset: 0; z-index: 0; animation: sky-out 1.4s ease forwards !important; animation-timeline: auto !important; } @keyframes sky-out { to { opacity: 0; } }
+.hero::before { content: ""; position: absolute; right: 9%; top: calc(50% - 140px); width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(#FFF3C4, #FBD874); box-shadow: 0 0 60px 18px rgba(251, 216, 116, .45); }
+.morning .hero::before { right: 84%; top: calc(50% - 60px); background: radial-gradient(#FFE9D2, #F8B79A); box-shadow: 0 0 60px 18px rgba(248, 183, 154, .4); }
+.evening .hero::before { right: 13%; top: calc(50% - 20px); background: radial-gradient(#FFD08A, #EE8A3C); box-shadow: 0 0 70px 24px rgba(238, 138, 60, .38); }
+.night .hero::before { background: none; }
+@media (max-width: 939px) { :root:not(.night) .hero::before { right: 7%; top: 92px; width: 42px; height: 42px; box-shadow: 0 0 34px 10px rgba(251, 216, 116, .42); } .morning .hero::before { right: 82%; } }
+
 /* leadership messages */
 .msgs { display: grid; gap: 18px; margin-top: 44px; }
 .msg { display: grid; align-content: start; gap: 18px 28px; padding: clamp(26px, 3.4vw, 48px); border-radius: 32px; background: var(--mist); }
