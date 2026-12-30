@@ -63,16 +63,15 @@
   }
   $$("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
 
-  /* A fine line along the header follows the page; the home photo drifts behind the words */
+  /* A fine line along the header follows the page */
   if (!reduced) {
-    const stem = el("div", "stem"), pic = $(".hero-pic"), words = $(".hero-text");
+    const stem = el("div", "stem");
     stem.setAttribute("aria-hidden", "true"); stem.append(el("b")); top.append(stem);
     let queued = false;
     const move = () => {
       queued = false;
       const room = document.documentElement.scrollHeight - innerHeight, k = room > 0 ? Math.min(1, Math.max(0, scrollY / room)) : 0;
       stem.style.setProperty("--k", k.toFixed(4));
-      if (pic && scrollY < innerHeight * 1.1) { pic.style.transform = `translateY(${(scrollY * .22).toFixed(1)}px) scale(${(1 + scrollY / 6000).toFixed(4)})`; words.style.transform = `translateY(${(scrollY * -.1).toFixed(1)}px)`; }
     };
     addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
     addEventListener("resize", move); move();
