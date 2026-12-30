@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Design idea 5: Five strings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vesper+Libre:wght@400;500&family=Mukta:wght@400;500&display=swap">
+<link rel="stylesheet" href="/designs/base.css">
+<style>
+:root { --bg: #F6D98F; --ink: #4F1F2E; --head: "Vesper Libre", serif; --body: "Mukta", sans-serif; --btn: #4F1F2E; --btn-ink: #fff; --round: 8px; }
+.hero { position: relative; display: grid; min-height: max(700px, 100svh); padding-top: 104px; } .words { align-self: center; padding: 20px clamp(20px, 5vw, 64px) 30px; } .words h1 { margin-bottom: 20px; }
+.instrument { position: relative; min-height: 520px; overflow: hidden; touch-action: pan-y; } .instrument canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.names { position: absolute; inset: auto 0 26px; } .names button { position: absolute; bottom: 0; left: calc(var(--n) * 20% - 10%); translate: -50% 0; min-width: 62px; min-height: 48px; padding: 6px 4px; border: 0; border-radius: 8px; background: none; color: #4F1F2E; font: 500 1.05rem/1.15 var(--body); cursor: pointer; } .names button[aria-pressed="true"] { background: #4F1F2E; color: #fff; padding-inline: 12px; }
+.about { display: grid; gap: 8px 32px; align-items: center; padding-block: 26px; min-height: 118px; background: #4F1F2E; color: #FCEBC4; } .about .w { display: flex; flex-wrap: wrap; gap: 10px 32px; align-items: center; justify-content: space-between; } .about p { font-size: 1.25rem; } .about b { font: 400 1.6rem/1.2 var(--head); margin-right: 14px; } .about button { background: #F6D98F; color: #4F1F2E; }
+.nums { padding-block: clamp(50px, 7vw, 90px); } .nums li { display: flex; flex-wrap: wrap; gap: 0 28px; align-items: baseline; padding: 14px 0 10px; border-bottom: 2px solid #4F1F2E; } .nums li:nth-child(2) { border-width: 3px; } .nums li:nth-child(3) { border-width: 4px; } .nums li:nth-child(4) { border-width: 6px; } .nums b { min-width: 4.2ch; font: 400 clamp(2.9rem, 2rem + 4vw, 5.4rem)/1.1 var(--head); } .nums span { font-size: 1.2rem; }
+.nation { background: #FBEBC3; } .nation .w { display: grid; gap: 22px 60px; padding-block: clamp(60px, 8vw, 110px); } .nation p { margin-bottom: 22px; font-size: 1.25rem; } .end { padding-block: clamp(80px, 11vw, 160px); } .end h2 { max-width: 18ch; }
+@media (min-width: 900px) { .hero { grid-template-columns: 1fr 1fr; padding-top: 0; } .words { padding-top: 110px; } .instrument { margin-top: 96px; } .nation .w { grid-template-columns: 1fr 1.2fr; } }
+@media (max-width: 480px) { .names button { width: 19%; min-width: 0; font-size: .8rem; } .names button[aria-pressed="true"] { padding-inline: 4px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#main"><img src="/images/iitb-logo.webp" width="180" height="176" alt=""><span>Wellness<br>IIT Bombay</span></a>
+  <nav aria-label="Main"><a href="/about.html">About</a><a href="/care.html">CARE</a><a href="/flourishing-hub.html">Flourishing Hub</a><a href="/events.html">Events</a></nav>
+  <a class="btn" href="/get-help.html">Connect</a>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="words"><h1>Wellness at IIT&nbsp;Bombay</h1><p class="sub">Care that is always on. Support that is always near. A community that flourishes together.</p>
+<p class="what">We help every student at IIT Bombay stay well: counselling, a 24/7 crisis team, and workshops for life.</p></div>
+  <div class="instrument"><canvas aria-hidden="true"></canvas><div class="names"><button type="button" style="--n:1" data-say="Counselling, psychiatric care, and help with studies and careers." aria-pressed="true">CARE</button><button type="button" style="--n:2" data-say="Workshops and courses for a full and happy life." aria-pressed="false">Flourishing Hub</button><button type="button" style="--n:3" data-say="Early, quiet support inside every department. Being set up now." aria-pressed="false">SHINE</button><button type="button" style="--n:4" data-say="The wellbeing app. Coming soon." aria-pressed="false">RISE</button><button type="button" style="--n:5" data-say="The response team for any crisis, at any hour." aria-pressed="false">WRT</button></div></div>
+</section>
+<section class="about"><div class="w"><p role="status"><b>CARE</b><span>Counselling, psychiatric care, and help with studies and careers.</span></p><button class="btn sound" type="button" aria-pressed="false">Turn sound on</button></div></section>
+<div class="w"><ul class="nums"><li><b>1987</b><span>The year our work began</span></li><li><b>24/7</b><span>Crisis support, day and night</span></li><li><b>700+</b><span>Workshops in the Flourishing Hub’s first year</span></li><li><b>1,400+</b><span>Students reached by the Wellness Course</span></li></ul></div>
+<section class="nation"><div class="w"><h2>Part of a national effort</h2><div><p>In November 2025, IIT Bombay hosted the 2nd National Wellbeing Conclave with the Ministry of Education. About 80 institutions took part.</p><a class="btn" href="/events.html#conclave">See the conclave</a></div></div></section>
+<section class="end"><div class="w"><h2>Wellness is not a service we offer. It is a culture we build.</h2></div></section>
+</main>
+<footer class="foot"><div class="w"><span>Student Wellness, IIT Bombay</span><span>Design idea 5 of 5: Five strings. A sample, not the final site.</span></div></footer>
+<script>
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const box = document.querySelector(".instrument"), cv = document.querySelector("canvas"), c = cv.getContext("2d"), names = [...document.querySelectorAll(".names button")], out = document.querySelector(".about p"), sound = document.querySelector(".sound");
+const strings = [130.81, 196, 261.63, 329.63, 392].map((note, i) => ({ note, a: 0, t: 0, x: 0, w: 5.4 - i * .8 }));
+let W, H, seen = true, prev = null, audio = null, next = 1200, turn = 0, touched = -1e9;
+function size() { const k = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * k; cv.height = H * k; c.setTransform(k, 0, 0, k, 0, 0); strings.forEach((s, i) => { s.x = W * (.1 + i * .2); }); draw(performance.now()); }
+function pluck(i, force) {
+  const s = strings[i]; s.a = Math.min(26, Math.max(s.a, force)); s.t = performance.now();
+  if (audio) for (const [m, v] of [[1, .16], [2, .06], [3, .03]]) { const o = audio.createOscillator(), g = audio.createGain(), n = audio.currentTime; o.type = m === 1 ? "triangle" : "sine"; o.frequency.value = s.note * m; g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(v * Math.min(1, force / 16), n + .012); g.gain.exponentialRampToValueAtTime(.0001, n + 3.4 / m); o.connect(g).connect(audio.destination); o.start(n); o.stop(n + 3.5); }
+}
+function draw(now) {
+  c.clearRect(0, 0, W, H); const r = Math.min(W * .48, H * .5);
+  c.fillStyle = "#EDB34C"; c.beginPath(); c.arc(W / 2, H - r * .55, r, 0, 6.2832); c.fill(); // the gourd of the tanpura
+  c.fillStyle = "#F3C468"; c.beginPath(); c.arc(W / 2, H - r * .55, r * .72, 0, 6.2832); c.fill();
+  const top = 12, end = H - 104; c.fillStyle = "#4F1F2E"; c.beginPath(); c.roundRect(W * .05, end - 4, W * .9, 12, 6); c.roundRect(W * .05, 6, W * .9, 8, 4); c.fill();
+  strings.forEach((s) => {
+    const age = (now - s.t) / 1000, a = s.a * Math.exp(-age * 1.15), f = Math.cos(age * 34) * a, g = Math.sin(age * 57) * a * .3;
+    c.strokeStyle = "#4F1F2E"; c.lineCap = "round"; if (a > .8) { c.globalAlpha = .13; c.lineWidth = s.w; for (const e of [a, -a]) { c.beginPath(); for (let j = 0; j <= 40; j++) c.lineTo(s.x + Math.sin(Math.PI * j / 40) * e, top + (end - top) * j / 40); c.stroke(); } c.globalAlpha = 1; }
+    c.lineWidth = s.w; c.beginPath(); for (let j = 0; j <= 40; j++) { const u = j / 40; c.lineTo(s.x + Math.sin(Math.PI * u) * f + Math.sin(2 * Math.PI * u) * g, top + (end - top) * u); } c.stroke();
+  });
+}
+function step(now) { requestAnimationFrame(step); if (!seen) return; if (now > next && now - touched > 4000) { if (!audio) pluck(turn++ % 5, 11); next = now + 1500; } draw(now); }
+box.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (prev !== null && y < H - 104) strings.forEach((s, i) => { if ((prev - s.x) * (x - s.x) < 0) pluck(i, 9 + Math.min(17, Math.abs(x - prev) * .7)); }); prev = x; touched = performance.now(); }, { passive: true });
+box.addEventListener("pointerleave", () => { prev = null; });
+box.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; const x = e.clientX - cv.getBoundingClientRect().left; pick(Math.min(4, Math.max(0, Math.floor(x / W * 5)))); }, { passive: true });
+function pick(i) { names.forEach((n, j) => n.setAttribute("aria-pressed", i === j)); out.firstChild.textContent = names[i].textContent; out.lastChild.textContent = names[i].dataset.say; touched = performance.now(); pluck(i, 20); if (still) draw(1e12); }
+names.forEach((n, i) => n.addEventListener("click", () => pick(i)));
+sound.addEventListener("click", () => { if (audio) { audio.close(); audio = null; } else { audio = new AudioContext(); strings.forEach((_, i) => setTimeout(() => audio && pluck(i, 14), i * 420)); } sound.setAttribute("aria-pressed", !!audio); sound.textContent = audio ? "Turn sound off" : "Turn sound on"; });
+size(); addEventListener("resize", size); if (!still) requestAnimationFrame(step);
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(box);
+</script>
+</body>
+</html>

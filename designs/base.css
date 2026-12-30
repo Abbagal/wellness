@@ -1,0 +1,21 @@
+/* Shared by the five design ideas: reset, header, footer. Each idea has its own look in its own page. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.125rem/1.6 var(--body); overflow-x: hidden; }
+h1, h2, h3, p, ul, ol, blockquote { margin: 0; padding: 0; } ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--head); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 1.5rem + 5.4vw, 6.2rem); line-height: 1.06; }
+h2 { font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.6rem); line-height: 1.14; }
+a { color: inherit; } canvas, svg, img { display: block; }
+.w { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 64px); }
+.top { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; gap: 28px; padding: 16px clamp(20px, 4vw, 48px); }
+.logo { display: flex; align-items: center; gap: 12px; margin-right: auto; font: 400 1.35rem/1.1 var(--head); text-decoration: none; }
+.logo img { width: 54px; height: 54px; padding: 5px; border-radius: 50%; background: #fff; object-fit: contain; }
+.top nav { display: flex; gap: 26px; } .top nav a { padding: 10px 0; text-decoration: none; } .top nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 26px; border: 0; border-radius: var(--round, 999px); background: var(--btn); color: var(--btn-ink); font: 500 1.05rem/1.2 var(--body); text-decoration: none; cursor: pointer; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.sub, .what { text-wrap: balance; } .sub { max-width: 36ch; font-size: 1.3rem; line-height: 1.45; } .what { max-width: 44ch; margin-top: 12px; }
+.hint { font-size: 1rem; }
+.foot { padding-block: 34px; font-size: 1rem; } .foot .w { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
+@media (max-width: 820px) { .top nav { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }

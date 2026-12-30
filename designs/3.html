@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Design idea 3: Every phase of the moon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Forum&family=Figtree:wght@400;500&display=swap">
+<link rel="stylesheet" href="/designs/base.css">
+<style>
+:root { --bg: #2C2130; --ink: #F5EBDD; --head: "Forum", serif; --body: "Figtree", sans-serif; --btn: #F7E7C1; --btn-ink: #2C2130; }
+.hero { position: relative; min-height: max(700px, 100svh); display: grid; align-items: end; overflow: hidden; touch-action: pan-y; cursor: ew-resize; background: radial-gradient(circle at 72% 45%, #57405A, #2C2130 58%); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .hero .w { position: relative; padding-bottom: clamp(40px, 8svh, 90px); } .hero h1 { max-width: 11ch; margin-bottom: 22px; } .hero .hint { margin-top: 26px; color: #E3C9B8; } @media (max-width: 820px) { .hero { min-height: 850px; } }
+.nums { display: grid; gap: 26px; padding-block: clamp(60px, 8vw, 110px); } .nums li { border-left: 3px solid #E9B9A0; padding-left: 20px; } .nums b { display: block; font: 400 clamp(2.8rem, 2rem + 3vw, 4.6rem)/1.05 var(--head); color: #F7E7C1; }
+.moons { display: grid; gap: 30px; margin-top: 54px; } .moons a { display: grid; grid-template-columns: 88px 1fr; gap: 2px 22px; text-decoration: none; } .moons svg { grid-row: 1 / span 2; width: 100%; transition: transform .8s cubic-bezier(.3, .7, .3, 1); } .moons a:hover svg { transform: translateY(-8px); } .moons b { align-self: end; font: 400 1.8rem/1.2 var(--head); color: #F7E7C1; } .moons span { font-size: 1.05rem; line-height: 1.5; }
+.dawn { margin-top: clamp(80px, 10vw, 150px); padding-block: 440px clamp(70px, 9vw, 130px); background: linear-gradient(#2C2130, #7B4F5E 150px, #DFA28D 290px, #F8E3C6 420px); color: #3A2838; --btn: #3A2838; --btn-ink: #fff; }
+.nation { display: grid; gap: 22px 64px; } .nation p { margin-bottom: 22px; font-size: 1.25rem; } .end { margin: clamp(70px, 9vw, 130px) auto 0; max-width: 18ch; text-align: center; } .foot { background: #F8E3C6; color: #3A2838; }
+@media (min-width: 900px) { .nums { grid-template-columns: repeat(4, 1fr); } .moons { grid-template-columns: repeat(5, 1fr); } .moons a { display: block; } .moons svg { width: 112px; margin-bottom: 20px; } .moons b, .moons span { display: block; } .moons li:nth-child(2), .moons li:nth-child(4) { margin-top: -26px; } .moons li:nth-child(3) { margin-top: -40px; } .nation { grid-template-columns: 1fr 1.2fr; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#main"><img src="/images/iitb-logo.webp" width="180" height="176" alt=""><span>Wellness<br>IIT Bombay</span></a>
+  <nav aria-label="Main"><a href="/about.html">About</a><a href="/care.html">CARE</a><a href="/flourishing-hub.html">Flourishing Hub</a><a href="/events.html">Events</a></nav>
+  <a class="btn" href="/get-help.html">Connect</a>
+</header>
+<main id="main">
+<section class="hero"><canvas aria-hidden="true"></canvas><div class="w"><h1>Wellness at IIT&nbsp;Bombay</h1><p class="sub">Care that is always on. Support that is always near. A community that flourishes together.</p>
+<p class="what">We help every student at IIT Bombay stay well: counselling, a 24/7 crisis team, and workshops for life.</p><p class="hint">Move across the sky and the moon changes with you.</p></div></section>
+<div class="w"><ul class="nums"><li><b>1987</b><span>The year our work began</span></li><li><b>24/7</b><span>Crisis support, day and night</span></li><li><b>700+</b><span>Workshops in the Flourishing Hub’s first year</span></li><li><b>1,400+</b><span>Students reached by the Wellness Course</span></li></ul></div>
+<section class="w"><h2>Someone is near in every phase</h2><ul class="moons"><li><a href="/care.html"><svg viewBox="-54 -54 108 108" aria-hidden="true"><circle r="50" fill="#4A3A4C"/><path d="M0 -50A50 50 0 0 1 0 50A36.0 50 0 0 0 0 -50Z" fill="#F7E7C1"/></svg><b>CARE</b><span>Counselling, psychiatric care, and help with studies and careers.</span></a></li><li><a href="/flourishing-hub.html"><svg viewBox="-54 -54 108 108" aria-hidden="true"><circle r="50" fill="#4A3A4C"/><path d="M0 -50A50 50 0 0 1 0 50A16.0 50 0 0 0 0 -50Z" fill="#F7E7C1"/></svg><b>Flourishing Hub</b><span>Workshops and courses for a full and happy life.</span></a></li><li><a href="/shine.html"><svg viewBox="-54 -54 108 108" aria-hidden="true"><circle r="50" fill="#4A3A4C"/><path d="M0 -50A50 50 0 0 1 0 50A5.0 50 0 0 1 0 -50Z" fill="#F7E7C1"/></svg><b>SHINE</b><span>Early, quiet support inside every department. Being set up now.</span></a></li><li><a href="/rise.html"><svg viewBox="-54 -54 108 108" aria-hidden="true"><circle r="50" fill="#4A3A4C"/><path d="M0 -50A50 50 0 0 1 0 50A28.0 50 0 0 1 0 -50Z" fill="#F7E7C1"/></svg><b>RISE</b><span>The wellbeing app. Coming soon.</span></a></li><li><a href="/wrt.html"><svg viewBox="-54 -54 108 108" aria-hidden="true"><circle r="50" fill="#4A3A4C"/><path d="M0 -50A50 50 0 0 1 0 50A50.0 50 0 0 1 0 -50Z" fill="#F7E7C1"/></svg><b>WRT</b><span>The response team for any crisis, at any hour.</span></a></li></ul></section>
+<section class="dawn"><div class="w"><div class="nation"><h2>Part of a national effort</h2><div><p>In November 2025, IIT Bombay hosted the 2nd National Wellbeing Conclave with the Ministry of Education. About 80 institutions took part.</p><a class="btn" href="/events.html#conclave">See the conclave</a></div></div><h2 class="end">Wellness is not a service we offer. It is a culture we build.</h2></div></section>
+</main>
+<footer class="foot"><div class="w"><span>Student Wellness, IIT Bombay</span><span>Design idea 3 of 5: Every phase of the moon. A sample, not the final site.</span></div></footer>
+<script>
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hero = document.querySelector(".hero"), cv = document.querySelector("canvas"), c = cv.getContext("2d");
+let W, H, R, X, Y, stars, phase = .08, want = .62, hand = 0, seen = true, k;
+let s = 41; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+const seas = [[-.32, -.3, .3], [.12, -.42, .2], [-.1, .06, .26], [.36, -.06, .2], [-.42, .28, .16], [.2, .4, .15], [.5, .3, .1]];
+const spots = Array.from({ length: 26 }, () => { const a = rnd() * 6.28, r = Math.sqrt(rnd()) * .9; return [Math.cos(a) * r, Math.sin(a) * r, .015 + rnd() * .035]; });
+function size() {
+  k = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * k; cv.height = H * k;
+  const wide = W > 820; R = wide ? Math.min(W * .2, H * .33) : Math.min(W * .27, H * .16); X = wide ? W * .72 : W * .5; Y = wide ? H * .47 : 104 + R;
+  s = 41; stars = Array.from({ length: Math.round(W * H / 11000) }, () => [rnd() * W, rnd() * H, .5 + rnd() * 1.1, rnd() * 6.28]);
+}
+const disc = (x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fill(); };
+function draw(t) {
+  c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H); c.fillStyle = "#F9E9CC";
+  for (const [x, y, r, p] of stars) { c.globalAlpha = .25 + .5 * Math.abs(Math.sin(t / 2600 + p)); disc(x, y, r); }
+  c.globalAlpha = 1; c.translate(X, Y);
+  const g = c.createRadialGradient(0, 0, R * .9, 0, 0, R * 2.1); g.addColorStop(0, `rgba(250, 226, 178, ${.08 + phase * .26})`); g.addColorStop(1, "rgba(250, 226, 178, 0)"); c.fillStyle = g; disc(0, 0, R * 2.1);
+  c.fillStyle = "#45354A"; disc(0, 0, R);
+  const rx = Math.abs(1 - 2 * phase) * R;
+  c.save(); c.clip(new Path2D(`M0 ${-R}A${R} ${R} 0 0 1 0 ${R}A${rx} ${R} 0 0 ${phase > .5 ? 1 : 0} 0 ${-R}Z`));
+  const m = c.createRadialGradient(R * .3, -R * .3, R * .1, 0, 0, R); m.addColorStop(0, "#FFF6DD"); m.addColorStop(1, "#EFD6A6"); c.fillStyle = m; disc(0, 0, R);
+  c.fillStyle = "rgba(196, 160, 118, .2)"; for (const [x, y, r] of seas) { disc(x * R, y * R, r * R); disc((x + .06) * R, (y + .05) * R, r * R * .72); }
+  for (const [x, y, r] of spots) { c.fillStyle = "rgba(180, 142, 104, .22)"; disc(x * R, y * R, r * R); }
+  c.restore();
+}
+function step(t) { requestAnimationFrame(step); if (!seen) return; if (t - hand > 4000) want = .55 + .42 * Math.sin(t / 7000); phase += (want - phase) * .035; draw(t); }
+size(); addEventListener("resize", () => { size(); draw(0); });
+if (still) { phase = .78; draw(0); } else requestAnimationFrame(step);
+hero.addEventListener("pointermove", (e) => { hand = performance.now(); want = Math.min(1, Math.max(.04, e.clientX / W * 1.1 - .03)); if (still) { phase = want; draw(0); } }, { passive: true });
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(hero);
+</script>
+</body>
+</html>

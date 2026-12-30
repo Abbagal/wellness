@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Design idea 1: Rangoli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Laila:wght@400;500&family=Mukta:wght@400;500&display=swap">
+<link rel="stylesheet" href="/designs/base.css">
+<style>
+:root { --bg: #8F4A4B; --ink: #FFF8F1; --head: "Laila", serif; --body: "Mukta", sans-serif; --btn: #FFF8F1; --btn-ink: #6E3236; }
+.hero { position: relative; min-height: 100svh; display: grid; align-items: center; padding: 110px 0 60px; }
+.hero .w { display: grid; gap: 36px 48px; align-items: center; }
+.hero h1 { margin-bottom: 24px; } .hero .hint { margin-top: 28px; color: #FBDDD0; }
+.floor { width: min(100%, 640px); margin-inline: auto; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.kolam { width: 100%; overflow: visible; } .kolam path { fill: none; stroke: #FFF8F1; stroke-width: .075; stroke-linecap: round; stroke-linejoin: round; }
+.kolam circle { fill: #F9C56B; }
+.draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 4.5s cubic-bezier(.5, .1, .4, 1) forwards; } @keyframes draw { to { stroke-dashoffset: 0; } }
+.house { background: #FFF8F1; color: #4A2528; padding-block: clamp(64px, 8vw, 120px); --btn: #8F4A4B; --btn-ink: #fff; }
+.five { margin-top: 48px; } .five a { display: grid; grid-template-columns: 110px 1fr; gap: 0 32px; align-items: center; padding: 22px 0; text-decoration: none; border-top: 1px solid #E7CFC4; }
+.five .kolam path { stroke: #8F4A4B; stroke-width: .1; } .five .kolam circle { fill: #D98A2B; } .five b { font: 400 1.9rem/1.2 var(--head); }
+.five a:hover .kolam { rotate: 90deg; } .five .kolam { transition: rotate 1.2s cubic-bezier(.3, .7, .3, 1); }
+.nums { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 28px; padding-block: clamp(56px, 7vw, 100px); } .nums b { display: block; font: 400 clamp(2.8rem, 2rem + 3vw, 4.6rem)/1.1 var(--head); color: #FAD08A; }
+.nation { display: grid; gap: 24px 64px; margin-top: clamp(64px, 8vw, 110px); } .nation p { margin-bottom: 22px; font-size: 1.25rem; }
+.end { padding-block: clamp(72px, 10vw, 150px); text-align: center; } .end h2 { max-width: 18ch; margin-inline: auto; }
+@media (min-width: 900px) { .hero .w { grid-template-columns: 1fr 1.05fr; } .nums { grid-template-columns: repeat(4, 1fr); } .five a { grid-template-columns: 130px 300px 1fr; } .nation { grid-template-columns: 1fr 1.2fr; } }
+@media (max-width: 899px) { .five a span { grid-column: 2; } .five .kolam { grid-row: span 2; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#main"><img src="/images/iitb-logo.webp" width="180" height="176" alt=""><span>Wellness<br>IIT Bombay</span></a>
+  <nav aria-label="Main"><a href="/about.html">About</a><a href="/care.html">CARE</a><a href="/flourishing-hub.html">Flourishing Hub</a><a href="/events.html">Events</a></nav>
+  <a class="btn" href="/get-help.html">Connect</a>
+</header>
+<main id="main">
+<section class="hero"><div class="w">
+  <div><h1>Wellness at IIT&nbsp;Bombay</h1><p class="sub">Care that is always on. Support that is always near. A community that flourishes together.</p>
+<p class="what">We help every student at IIT Bombay stay well: counselling, a 24/7 crisis team, and workshops for life.</p><p class="hint">Touch the rangoli to draw a new one.</p></div>
+  <button class="floor" type="button" aria-label="Draw a new rangoli"></button>
+</div></section>
+<div class="w"><ul class="nums"><li><b>1987</b><span>The year our work began</span></li><li><b>24/7</b><span>Crisis support, day and night</span></li><li><b>700+</b><span>Workshops in the Flourishing Hub’s first year</span></li><li><b>1,400+</b><span>Students reached by the Wellness Course</span></li></ul></div>
+<section class="house"><div class="w">
+  <h2>Every dot is held</h2>
+  <ul class="five"><li><a href="/care.html"><i data-seed="11"></i><b>CARE</b><span>Counselling, psychiatric care, and help with studies and careers.</span></a></li><li><a href="/flourishing-hub.html"><i data-seed="29"></i><b>Flourishing Hub</b><span>Workshops and courses for a full and happy life.</span></a></li><li><a href="/shine.html"><i data-seed="47"></i><b>SHINE</b><span>Early, quiet support inside every department. Being set up now.</span></a></li><li><a href="/rise.html"><i data-seed="83"></i><b>RISE</b><span>The wellbeing app. Coming soon.</span></a></li><li><a href="/wrt.html"><i data-seed="131"></i><b>WRT</b><span>The response team for any crisis, at any hour.</span></a></li></ul>
+  <div class="nation"><h2>Part of a national effort</h2><div><p>In November 2025, IIT Bombay hosted the 2nd National Wellbeing Conclave with the Ministry of Education. About 80 institutions took part.</p><a class="btn" href="/events.html#conclave">See the conclave</a></div></div>
+</div></section>
+<section class="end"><div class="w"><h2>Wellness is not a service we offer. It is a culture we build.</h2></div></section>
+</main>
+<footer class="foot"><div class="w"><span>Student Wellness, IIT Bombay</span><span>Design idea 1 of 5: Rangoli. A sample, not the final site.</span></div></footer>
+<script>
+/* A sikku kolam: the line goes around every dot, and crosses between two dots wherever the "gate" is open. */
+function kolam(size, seed, cls) {
+  let s = seed * 7919 + 17; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const has = (x, y) => Math.abs(x) + Math.abs(y) <= size, D = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+  let best;
+  for (let t = 0; t < 160; t++) {
+    const gate = {}, open = (x, y, d) => {
+      const a = x + D[d][0], b = y + D[d][1]; if (!has(a, b)) return false;
+      const k = [Math.abs(x + a), Math.abs(y + b)].sort((p, q) => p - q).join(); return gate[k] ??= rnd() < .68;
+    };
+    const seen = new Set(), loops = [];
+    for (let x0 = -size; x0 <= size; x0++) for (let y0 = -size; y0 <= size; y0++) if (has(x0, y0)) for (let q = 0; q < 4; q++) {
+      if (seen.has([x0, y0, q].join())) continue;
+      let x = x0, y = y0, from = q, turn = 1, d = "", key;
+      const at = (d0) => { const r = open(x, y, d0) ? .5 : .33; return [x + D[d0][0] * r, y + D[d0][1] * r]; };
+      const way = (d0, t0) => { const u = D[(d0 + t0 + 4) % 4]; if (!open(x, y, d0)) return u; return null; };
+      while (true) {
+        const to = (from + turn + 4) % 4; key = [x, y, turn > 0 ? from : to].join();
+        if (seen.has(key)) break; seen.add(key);
+        const a = at(from), b = at(to), diag = [(D[to][0] - D[from][0]) * .707, (D[to][1] - D[from][1]) * .707];
+        const u = way(from, turn) || diag, v = way(to, turn) || diag, l = .2;
+        d += (d ? "" : "M" + a) + "C" + [a[0] + u[0] * l, a[1] + u[1] * l] + " " + [b[0] - v[0] * l, b[1] - v[1] * l] + " " + b;
+        if (open(x, y, to)) { x += D[to][0]; y += D[to][1]; from = (to + 2) % 4; turn = -turn; } else from = to;
+      }
+      loops.push(d);
+    }
+    if (!best || loops.length < best.length) best = loops;
+    if (best.length === 1) break;
+  }
+  const m = size + .7; let dots = "";
+  for (let x = -size; x <= size; x++) for (let y = -size; y <= size; y++) if (has(x, y)) dots += `<circle cx="${x}" cy="${y}" r=".075"/>`;
+  return `<svg class="kolam ${cls || ""}" viewBox="${-m} ${-m} ${m * 2} ${m * 2}" aria-hidden="true">${dots}${best.map((p) => `<path pathLength="1" d="${p}Z"/>`).join("")}</svg>`;
+}
+const floor = document.querySelector(".floor"); let turn = 5;
+const fresh = () => { floor.innerHTML = kolam(4, turn++, "draw"); };
+floor.addEventListener("click", fresh); fresh();
+document.querySelectorAll("[data-seed]").forEach((n) => { n.innerHTML = kolam(2, +n.dataset.seed, ""); });
+</script>
+</body>
+</html>

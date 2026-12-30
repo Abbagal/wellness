@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Design idea 2: Sahyadri morning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hind:wght@400;500&display=swap">
+<link rel="stylesheet" href="/designs/base.css">
+<style>
+:root { --bg: #24573F; --ink: #17382A; --head: "Marcellus", serif; --body: "Hind", sans-serif; --btn: #17382A; --btn-ink: #fff; --round: 12px; }
+.hero { position: relative; min-height: max(680px, 100svh); overflow: hidden; background: linear-gradient(#DDE9CF, #F6EBC4 38%, #F9D9AE 60%); text-align: center; }
+.hero .w { position: relative; z-index: 2; padding-top: clamp(112px, 15svh, 170px); } .hero :is(.sub, .what) { margin-inline: auto; } .hero .sub { margin-top: 20px; }
+.land, .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sun { transform-origin: 800px 480px; animation: up 6s cubic-bezier(.2, .7, .3, 1) both; } @keyframes up { from { transform: translateY(190px); } }
+.hill { transform: translate(calc(var(--px, 0) * var(--k) * 9px), calc(var(--py, 0) * var(--k) * 5px)); transition: transform 1.2s ease-out; }
+.mist { animation: drift 46s ease-in-out var(--d) infinite alternate; } @keyframes drift { from { transform: translateX(-240px); } to { transform: translateX(260px); } }
+.land-1 { color: #F1F6EA; padding-block: 30px 40px; } .edge { width: 100%; height: clamp(60px, 9vw, 130px); margin-bottom: -1px; }
+.nums { display: grid; gap: 0; } .nums li { display: grid; grid-template-columns: minmax(150px, 1fr) 1.5fr; gap: 24px; align-items: baseline; padding-block: 14px; } .nums b { font: 400 clamp(2.7rem, 1.8rem + 4vw, 5.6rem)/1.1 var(--head); color: #F9DFA8; text-align: right; } .nums span { font-size: 1.2rem; }
+.land-2 { background: #17382A; color: #F1F6EA; padding-block: 40px; } .trail { position: relative; margin-top: 46px; }
+.trail a { display: block; max-width: 460px; padding: 18px 0 18px 34px; text-decoration: none; background: radial-gradient(circle at 9px 38px, #F9C878 8px, transparent 9px); } .trail b { display: block; font: 400 1.9rem/1.3 var(--head); } .trail a:hover b { color: #F9DFA8; }
+@media (min-width: 900px) { .trail li:nth-child(1) { margin-left: 4%; } .trail li:nth-child(2) { margin-left: 22%; } .trail li:nth-child(3) { margin-left: 40%; } .trail li:nth-child(4) { margin-left: 30%; } .trail li:nth-child(5) { margin-left: 52%; } }
+.land-3 { background: #0F271D; color: #F1F6EA; padding-block: 50px 90px; --btn: #F9DFA8; --btn-ink: #17382A; } .nation { display: grid; gap: 22px 64px; } .nation p { margin-bottom: 22px; font-size: 1.25rem; } .end { margin-top: clamp(80px, 11vw, 160px); max-width: 18ch; }
+@media (min-width: 900px) { .nation { grid-template-columns: 1fr 1.2fr; } } .foot { background: #0F271D; color: #C9DAC7; }
+@media (max-width: 820px) { .land { width: 190%; left: -45%; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#main"><img src="/images/iitb-logo.webp" width="180" height="176" alt=""><span>Wellness<br>IIT Bombay</span></a>
+  <nav aria-label="Main"><a href="/about.html">About</a><a href="/care.html">CARE</a><a href="/flourishing-hub.html">Flourishing Hub</a><a href="/events.html">Events</a></nav>
+  <a class="btn" href="/get-help.html">Connect</a>
+</header>
+<main id="main">
+<section class="hero">
+  <svg class="land" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><radialGradient id="m"><stop offset="0" stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="s"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".36" stop-color="#FBC777"/><stop offset=".38" stop-color="#FBC777" stop-opacity=".35"/><stop offset="1" stop-color="#FBC777" stop-opacity="0"/></radialGradient></defs><circle class="sun" cx="1290" cy="470" r="170" fill="url(#s)"/><g class="hill" style="--k:1"><path d="M-60 1000L-60 564L-40 568L-20 573L0 580L20 585L40 589L60 591L80 592L100 595L120 601L140 609L160 616L180 621L200 622L220 618L240 613L260 609L280 604L300 599L320 593L340 584L360 574L380 566L400 562L420 562L440 566L460 571L480 576L500 578L520 580L540 582L560 585L580 589L600 592L620 590L640 586L660 580L680 574L700 572L720 572L740 574L760 575L780 574L800 572L820 569L840 567L860 565L880 563L900 558L920 548L940 535L960 529L980 528L1000 527L1020 527L1040 528L1060 529L1080 530L1100 530L1120 530L1140 529L1160 528L1180 527L1200 527L1220 528L1240 529L1260 530L1280 530L1300 530L1320 537L1340 543L1360 548L1380 553L1400 559L1420 567L1440 579L1460 591L1480 602L1500 609L1520 612L1540 611L1560 610L1580 608L1600 606L1620 603L1640 597L1660 588L1660 1000Z" fill="#BCD3B8"/></g><g class="mist" style="--d:0s"><ellipse cx="300" cy="630" rx="620" ry="42" fill="url(#m)"/></g><g class="hill" style="--k:2"><path d="M-60 1000L-60 628L-40 630L-20 629L0 624L20 616L40 609L60 603L80 595L100 586L120 577L140 576L160 575L180 575L200 576L220 577L240 579L260 579L280 578L300 577L320 576L340 575L360 575L380 576L400 578L420 579L440 579L460 578L480 580L500 591L520 605L540 618L560 630L580 640L600 650L620 660L640 671L660 680L680 685L700 684L720 679L740 672L760 666L780 661L800 659L820 657L840 653L860 649L880 645L900 643L920 644L940 647L960 649L980 648L1000 644L1020 636L1040 629L1060 624L1080 622L1100 621L1120 620L1140 618L1160 617L1180 617L1200 622L1220 630L1240 639L1260 646L1280 649L1300 648L1320 644L1340 640L1360 635L1380 630L1400 623L1420 614L1440 602L1460 589L1480 580L1500 579L1520 579L1540 577L1560 576L1580 575L1600 575L1620 576L1640 577L1660 578L1660 1000Z" fill="#93B892"/></g><g class="mist" style="--d:-9s"><ellipse cx="630" cy="685" rx="620" ry="42" fill="url(#m)"/></g><g class="hill" style="--k:3"><path d="M-60 1000L-60 732L-40 727L-20 721L0 716L20 714L40 712L60 711L80 708L100 705L120 704L140 705L160 709L180 714L200 717L220 716L240 713L260 708L280 704L300 702L320 702L340 703L360 703L380 703L400 703L420 705L440 712L460 721L480 729L500 735L520 737L540 735L560 730L580 726L600 721L620 715L640 707L660 695L680 682L700 670L720 661L740 656L760 653L780 651L800 648L820 643L840 637L860 631L880 628L900 626L920 623L940 619L960 613L980 607L1000 604L1020 605L1040 612L1060 621L1080 631L1100 641L1120 650L1140 659L1160 670L1180 682L1200 693L1220 701L1240 705L1260 704L1280 701L1300 699L1320 700L1340 702L1360 704L1380 705L1400 705L1420 704L1440 705L1460 709L1480 713L1500 717L1520 718L1540 715L1560 709L1580 702L1600 698L1620 696L1640 695L1660 695L1660 1000Z" fill="#669873"/></g><g class="mist" style="--d:-18s"><ellipse cx="960" cy="755" rx="620" ry="42" fill="url(#m)"/></g><g class="hill" style="--k:4"><path d="M-60 1000L-60 797L-40 798L-20 794L0 786L20 777L40 767L60 759L80 752L100 744L120 736L140 726L160 718L180 713L200 711L220 711L240 711L260 710L280 706L300 701L320 696L340 693L360 692L380 693L400 693L420 692L440 692L460 695L480 701L500 712L520 725L540 738L560 748L580 755L600 762L620 768L640 774L660 779L680 782L700 781L720 778L740 773L760 770L780 770L800 773L820 776L840 779L860 779L880 779L900 778L920 779L940 781L960 782L980 780L1000 776L1020 770L1040 764L1060 761L1080 761L1100 765L1120 769L1140 773L1160 776L1180 780L1200 786L1220 794L1240 802L1260 808L1280 810L1300 807L1320 802L1340 796L1360 790L1380 786L1400 782L1420 776L1440 769L1460 761L1480 755L1500 751L1520 749L1540 748L1560 745L1580 739L1600 730L1620 720L1640 711L1660 705L1660 1000Z" fill="#3F7757"/></g><g class="mist" style="--d:-27s"><ellipse cx="1290" cy="825" rx="620" ry="42" fill="url(#m)"/></g><g class="hill" style="--k:5"><path d="M-60 1000L-60 840L-40 832L-20 822L0 812L20 802L40 795L60 790L80 787L100 784L120 782L140 780L160 780L180 783L200 787L220 792L240 796L260 797L280 797L300 796L320 796L340 798L360 801L380 803L400 805L420 807L440 809L460 812L480 818L500 824L520 830L540 833L560 833L580 831L600 828L620 826L640 824L660 822L680 819L700 815L720 811L740 809L760 810L780 814L800 820L820 825L840 830L860 833L880 836L900 839L920 843L940 848L960 851L980 852L1000 851L1020 851L1040 852L1060 855L1080 860L1100 865L1120 869L1140 871L1160 872L1180 872L1200 872L1220 872L1240 871L1260 866L1280 858L1300 849L1320 838L1340 830L1360 823L1380 818L1400 813L1420 808L1440 803L1460 799L1480 797L1500 798L1520 799L1540 800L1560 799L1580 796L1600 792L1620 789L1640 787L1660 788L1660 1000Z" fill="#24573F"/></g></svg>
+  <canvas aria-hidden="true"></canvas>
+  <div class="w"><h1>Wellness at IIT&nbsp;Bombay</h1><p class="sub">Care that is always on. Support that is always near. A community that flourishes together.</p>
+<p class="what">We help every student at IIT Bombay stay well: counselling, a 24/7 crisis team, and workshops for life.</p></div>
+</section>
+<section class="land-1"><div class="w"><ul class="nums"><li><b>1987</b><span>The year our work began</span></li><li><b>24/7</b><span>Crisis support, day and night</span></li><li><b>700+</b><span>Workshops in the Flourishing Hub’s first year</span></li><li><b>1,400+</b><span>Students reached by the Wellness Course</span></li></ul></div></section>
+<div><svg class="edge" viewBox="0 0 1600 130" preserveAspectRatio="none" aria-hidden="true"><path fill="#17382A" d="M0 131L0 19L20 17L40 16L60 15L80 16L100 17L120 18L140 21L160 24L180 28L200 33L220 38L240 43L260 48L280 54L300 60L320 65L340 70L360 75L380 80L400 84L420 88L440 91L460 93L480 95L500 96L520 96L540 96L560 95L580 95L600 93L620 92L640 90L660 89L680 87L700 86L720 84L740 83L760 83L780 82L800 82L820 83L840 84L860 85L880 86L900 87L920 89L940 90L960 92L980 93L1000 94L1020 95L1040 95L1060 95L1080 94L1100 93L1120 91L1140 88L1160 85L1180 81L1200 76L1220 72L1240 66L1260 61L1280 55L1300 50L1320 44L1340 39L1360 34L1380 29L1400 25L1420 22L1440 19L1460 17L1480 16L1500 15L1520 15L1540 16L1560 18L1580 20L1600 23L1600 131Z"/></svg></div>
+<section class="land-2"><div class="w"><h2>Five paths, one valley</h2><ul class="trail"><li><a href="/care.html"><b>CARE</b>Counselling, psychiatric care, and help with studies and careers.</a></li><li><a href="/flourishing-hub.html"><b>Flourishing Hub</b>Workshops and courses for a full and happy life.</a></li><li><a href="/shine.html"><b>SHINE</b>Early, quiet support inside every department. Being set up now.</a></li><li><a href="/rise.html"><b>RISE</b>The wellbeing app. Coming soon.</a></li><li><a href="/wrt.html"><b>WRT</b>The response team for any crisis, at any hour.</a></li></ul></div></section>
+<div style="background:#17382A"><svg class="edge" viewBox="0 0 1600 130" preserveAspectRatio="none" aria-hidden="true"><path fill="#0F271D" d="M0 131L0 60L20 65L40 71L60 77L80 82L100 88L120 93L140 98L160 102L180 106L200 109L220 111L240 112L260 113L280 113L300 112L320 111L340 109L360 106L380 104L400 100L420 97L440 93L460 89L480 86L500 82L520 79L540 76L560 74L580 72L600 70L620 69L640 68L660 68L680 68L700 68L720 68L740 68L760 69L780 69L800 69L820 69L840 69L860 68L880 67L900 66L920 64L940 61L960 58L980 55L1000 51L1020 47L1040 43L1060 39L1080 35L1100 31L1120 27L1140 24L1160 21L1180 18L1200 16L1220 15L1240 14L1260 15L1280 16L1300 18L1320 20L1340 23L1360 27L1380 32L1400 37L1420 42L1440 47L1460 53L1480 58L1500 64L1520 69L1540 74L1560 78L1580 82L1600 85L1600 131Z"/></svg></div>
+<section class="land-3"><div class="w"><div class="nation"><h2>Part of a national effort</h2><div><p>In November 2025, IIT Bombay hosted the 2nd National Wellbeing Conclave with the Ministry of Education. About 80 institutions took part.</p><a class="btn" href="/events.html#conclave">See the conclave</a></div></div><h2 class="end">Wellness is not a service we offer. It is a culture we build.</h2></div></section>
+</main>
+<footer class="foot"><div class="w"><span>Student Wellness, IIT Bombay</span><span>Design idea 2 of 5: Sahyadri morning. A sample, not the final site.</span></div></footer>
+<script>
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const hero = document.querySelector(".hero"), cv = document.querySelector("canvas"), c = cv.getContext("2d");
+let W, H, seen = true, hand = null;
+const size = () => { const k = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * k; cv.height = H * k; c.setTransform(k, 0, 0, k, 0, 0); };
+size(); addEventListener("resize", size);
+/* a small flock: stay close, fly the same way, do not touch */
+const birds = Array.from({ length: 26 }, (_, i) => ({ x: W * .1 + Math.random() * 140, y: H * .62 + Math.random() * 90, vx: 1.2, vy: 0, p: i, s: .7 + Math.random() * .5 }));
+function fly(t) {
+  requestAnimationFrame(fly); if (!seen) return;
+  const goal = hand || { x: W * (.5 + .4 * Math.sin(t / 9000)), y: H * (.66 + .05 * Math.sin(t / 5200)) };
+  c.clearRect(0, 0, W, H); c.strokeStyle = "#17382A"; c.lineCap = "round";
+  for (const b of birds) {
+    let ax = (goal.x - b.x) * .00012, ay = (goal.y - b.y) * .00016, n = 0, mx = 0, my = 0;
+    for (const o of birds) if (o !== b) { const dx = b.x - o.x, dy = b.y - o.y, d = dx * dx + dy * dy; if (d < 1100) { ax += dx * .0014; ay += dy * .0014; } if (d < 9000) { n++; mx += o.vx; my += o.vy; } }
+    if (n) { ax += (mx / n - b.vx) * .02; ay += (my / n - b.vy) * .02; }
+    b.vx += ax; b.vy += ay; const v = Math.hypot(b.vx, b.vy) || 1, m = Math.min(1.9, Math.max(.8, v)); b.vx *= m / v; b.vy *= m / v * .985; b.x += b.vx; b.y += b.vy;
+    const f = Math.sin(t / 170 + b.p * 1.7) * 5 * b.s, w = 9 * b.s; c.lineWidth = 1.8 * b.s;
+    c.beginPath(); c.moveTo(b.x - w, b.y - f); c.quadraticCurveTo(b.x - w * .4, b.y - f * .5 - 2, b.x, b.y); c.quadraticCurveTo(b.x + w * .4, b.y - f * .5 - 2, b.x + w, b.y - f); c.stroke();
+  }
+}
+if (!still) {
+  requestAnimationFrame(fly);
+  hero.addEventListener("pointermove", (e) => { const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; hand = { x, y: Math.max(y, H * .6) }; hero.style.setProperty("--px", (.5 - x / r.width) * 2); hero.style.setProperty("--py", (.5 - y / r.height) * 2); }, { passive: true });
+  hero.addEventListener("pointerleave", () => { hand = null; });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(hero);
+}
+</script>
+</body>
+</html>
