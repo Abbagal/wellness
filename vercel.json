@@ -7,7 +7,7 @@
     },
     {
       "source": "/online-counselling.html",
-      "destination": "/get-help.html",
+      "destination": "/connect.html",
       "permanent": false
     },
     {
@@ -17,7 +17,7 @@
     },
     {
       "source": "/psychiatry.html",
-      "destination": "/get-help.html",
+      "destination": "/connect.html",
       "permanent": false
     },
     {
@@ -33,6 +33,16 @@
     {
       "source": "/reports.html",
       "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/get-help.html",
+      "destination": "/connect.html",
+      "permanent": false
+    },
+    {
+      "source": "/people.html",
+      "destination": "/team.html",
       "permanent": false
     }
   ],
