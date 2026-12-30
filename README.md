@@ -3,7 +3,7 @@
 A static website. No framework, no database, no build step.
 
 ## Pages
-- `index.html`: Home. The flower garden, the tree of initiatives, our leadership and the team.
+- `index.html`: Home. The flower garden, the tree of initiatives and our leadership.
 - `get-help.html`: phone numbers, emails, timings and booking.
 - `care.html`, `shine.html`, `rise.html`, `wrt.html`: one page for each initiative, from the November 2026 slides.
 - `flourishing-hub.html`: workshops, the Wellness Course and other courses.
@@ -16,7 +16,7 @@ A static website. No framework, no database, no build step.
 - `site-chrome.js`: header menu and footer for every page.
 - `script.js`: phone menu, email links, photo viewer, soft arrivals.
 - `garden.js`: the flowers that open under the pointer or finger.
-- `play.js`: lively headings, opening panels, the workshop flower, the timeline, the home page tree and the team strip.
+- `play.js`: lively headings, opening panels, the workshop flower, the timeline, and the home page tree.
 - `styles.css`: colours are at the top. Greens, with rose, marigold and lilac as accents. No blue.
 
 ## The sky and the page colours

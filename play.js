@@ -1,8 +1,8 @@
 /* Text and pictures that answer the visitor. Everything here is an extra: without it, or with reduced
    motion, every page still shows all its words and photos.
    1 headings whose letters lift   2 sentences that light up while scrolling   3 panels that open
-   4 the flower with petals to touch   5 the growing timeline   6 cards that lean   8 the team strip   9 the home page tree
-   10 numbers that count up   11 headings that arrive word by word */
+   4 the flower with petals to touch   5 the growing timeline   6 cards that lean   8 the home page tree
+   9 numbers that count up   10 headings that arrive word by word */
 (function () {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -17,7 +17,7 @@
     const text = node.textContent;
     const show = el("span"); show.setAttribute("aria-hidden", "true");
     const bits = [];
-    text.split(/\s+/).forEach((w, i) => {
+    text.split(/[ \n\t]+/).forEach((w, i) => {
       if (i) show.append(" ");
       const word = el("span", "w", letters ? "" : w);
       if (letters) for (const ch of w) { const l = el("span", "l", ch); word.append(l); bits.push(l); } else bits.push(word);
@@ -72,7 +72,7 @@
     follow();
   } else grows.forEach((g) => { g.style.setProperty("--g", 1); [...g.children].forEach((li) => li.classList.add("open")); });
 
-  /* 11: section headings, word by word; script.js says when they come into view */
+  /* 10: section headings, word by word; script.js says when they come into view */
   if (!reduced) $$("h2.arrive:not(.sr)").forEach((h) => { split(h, false).forEach((w, i) => w.style.setProperty("--i", i)); h.classList.add("words"); });
 
   /* 3 */
@@ -136,18 +136,7 @@
     card.addEventListener("pointerleave", () => card.classList.remove("lean"));
   });
 
-  /* 8: drifts by itself; rests under the mouse, and a tap stops or starts it on a phone */
-  const strip = $(".strip");
-  if (strip && !reduced) {
-    const ul = $("ul", strip), copy = ul.cloneNode(true);
-    copy.setAttribute("aria-hidden", "true");
-    strip.append(copy);
-    strip.classList.add("moving");
-    onScreen(strip, (s) => strip.classList.toggle("off", !s));
-    if (!hover) strip.addEventListener("click", () => strip.classList.toggle("paused")); // on a computer it rests under the mouse
-  }
-
-  /* 9: the tree on the home page. Branches are drawn from box to box and follow the scroll, down and up */
+  /* 8: the tree on the home page. Branches are drawn from box to box and follow the scroll, down and up */
   const tree = $(".tree");
   if (tree) {
     const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
@@ -195,7 +184,7 @@
     document.fonts.ready.then(draw);
   }
 
-  /* 10: numbers count up when they come into view */
+  /* 9: numbers count up when they come into view */
   if (!reduced) $$("[data-count]").forEach((n) => {
     const to = +n.textContent; let raf = 0;
     onScreen(n, (seen) => {

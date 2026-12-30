@@ -83,7 +83,7 @@
     // at the very end of the page nothing may stay hidden
     addEventListener("scroll", () => { if (scrollY + innerHeight > document.documentElement.scrollHeight - 80) $$(".arrive").forEach((n) => n.classList.add("here")); }, { passive: true });
     $$(".part h2:not(.read), .part .lead, .part .acts, .two > *, .row, .soft, .say, .panels, .card, .tiles li, .shots li, .faces li, .msg, .days > *, .bloom, .rasa h3, .sub").forEach((node) => {
-      if (node.getBoundingClientRect().top < innerHeight || node.parentNode.closest(".arrive, .strip, .panel, .tree")) return;
+      if (node.getBoundingClientRect().top < innerHeight || node.parentNode.closest(".arrive, .panel, .tree")) return;
       const near = [...node.parentNode.children].indexOf(node);
       if (node.matches(".two > *, .days > *")) node.classList.add(near ? "from-right" : "from-left");
       if (node.matches(".tiles li, .card, .faces li, .shots li, .msg")) node.style.setProperty("--wait", (near % 4) * .1 + "s");
