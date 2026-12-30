@@ -88,7 +88,7 @@ main { overflow-x: clip; }
 .hero.photo, .night .hero.photo { --deep: #fff; --text: #fff; }
 .hero.photo { --wash: 246, 248, 238; display: flex; align-items: flex-end; justify-content: flex-end; padding-bottom: clamp(36px, 7svh, 72px); background: #1D3B2C; }
 .hero.photo > .hero-pic { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
-.hero.photo::after, .night .hero.photo::before { content: ""; position: absolute; inset: 0; right: 0; top: 0; z-index: 0; width: auto; height: auto; border-radius: 0; box-shadow: none; transform: none; background: linear-gradient(rgba(var(--wash), .94), rgba(var(--wash), .72) 76px, rgba(var(--wash), 0) 170px), linear-gradient(transparent 36%, rgba(18, 40, 29, .62) 62%, rgba(18, 40, 29, .84)); }
+.hero.photo::after, .night .hero.photo::before { content: ""; position: absolute; inset: 0; right: 0; top: 0; z-index: 0; width: auto; height: auto; border-radius: 0; box-shadow: none; transform: none; background: linear-gradient(rgba(var(--wash), .92), rgba(var(--wash), .6) 70px, rgba(var(--wash), 0) 116px), linear-gradient(transparent 44%, rgba(18, 40, 29, .56) 66%, rgba(18, 40, 29, .76)); }
 .night .hero.photo { --wash: 20, 38, 30; }
 .night .hero.photo::before { background: none; }
 .hero-text { width: min(100%, 860px); text-align: left; }
