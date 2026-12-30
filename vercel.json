@@ -6,28 +6,18 @@
       "permanent": false
     },
     {
-      "source": "/care.html",
-      "destination": "/get-help.html",
-      "permanent": false
-    },
-    {
       "source": "/online-counselling.html",
       "destination": "/get-help.html",
       "permanent": false
     },
     {
       "source": "/wellness-response-team.html",
-      "destination": "/get-help.html",
+      "destination": "/wrt.html",
       "permanent": false
     },
     {
       "source": "/psychiatry.html",
       "destination": "/get-help.html",
-      "permanent": false
-    },
-    {
-      "source": "/shine.html",
-      "destination": "/community.html",
       "permanent": false
     },
     {
@@ -38,11 +28,6 @@
     {
       "source": "/student-mentors.html",
       "destination": "/community.html",
-      "permanent": false
-    },
-    {
-      "source": "/rise.html",
-      "destination": "/flourishing-hub.html",
       "permanent": false
     },
     {

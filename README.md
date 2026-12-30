@@ -5,8 +5,9 @@ A static website. No framework, no database, no build step.
 ## Pages
 - `index.html`: Home. A campus photo, then three ways in.
 - `get-help.html`: phone numbers, emails, timings and booking.
-- `flourishing-hub.html`: workshops, the Wellness Course, other courses, RISE IITB.
-- `community.html`: ambassadors, mentors, Faculty Team, SHINE, quiet places on campus.
+- `care.html`, `shine.html`, `rise.html`, `wrt.html`: one page for each initiative, from the November 2026 slides.
+- `flourishing-hub.html`: workshops, the Wellness Course and other courses.
+- `community.html`: ambassadors, mentors, Faculty Team, quiet places on campus.
 - `people.html`: leadership and teams.
 - `events.html`: the 2nd National Wellbeing Conclave and the calendar link.
 - `about.html`: how we work, how it grew, reports.
@@ -15,7 +16,7 @@ A static website. No framework, no database, no build step.
 - `site-chrome.js`: header menu and footer for every page.
 - `script.js`: phone menu, email links, photo viewer, soft arrivals.
 - `garden.js`: the flowers that open under the pointer or finger.
-- `play.js`: lively headings, opening panels, the workshop flower, the timeline, the photo ring and the team strip.
+- `play.js`: lively headings, opening panels, the workshop flower, the timeline, the photo ring and the home page tree.
 - `styles.css`: colours are at the top. Greens, with rose, marigold and lilac as accents. No blue.
 
 ## The sky and the page colours
@@ -25,7 +26,7 @@ The feelings on the home page are a plain list in `index.html`. Nothing a visito
 
 ## Three rules
 1. Emails are written as `<a class="mail">name [at] iitb [dot] ac [dot] in</a>`; `script.js` makes them clickable.
-2. Every fact is written once. Contact details go on `get-help.html` only; other pages link to it. The two Flourishing Hub emails are on `flourishing-hub.html`.
+2. Every fact is written once. Contact details go on `get-help.html` only; other pages link to it. The crisis number is also on `wrt.html`. The two Flourishing Hub emails are on `flourishing-hub.html`.
 3. Nothing is published with a placeholder such as `[XX]`. Leave it out until it is confirmed.
 
 Text is edited directly in the HTML pages. Comments there show where to add a person or a report.

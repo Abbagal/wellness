@@ -1,12 +1,16 @@
 /* The header and footer of every page. Change them here and every page follows.
-   Phone numbers, emails and booking live on ONE page only, get-help.html. Please keep it that way:
+   Phone numbers, emails and booking live on ONE page only, get-help.html (the crisis number is also on wrt.html). Please keep it that way:
    other pages link there instead of repeating them. */
 (function () {
   "use strict";
   var NAV = [
     ["index.html", "Home"],
     ["about.html", "About"],
+    ["care.html", "CARE"],
     ["flourishing-hub.html", "Flourishing Hub"],
+    ["shine.html", "SHINE"],
+    ["rise.html", "RISE"],
+    ["wrt.html", "WRT"],
     ["community.html", "Community"],
     ["people.html", "People"],
     ["events.html", "Events"]

@@ -63,9 +63,24 @@
   }
   $$("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
 
-  /* Blocks below the fold arrive softly, once */
+  /* A stem grows along the header with the page, a flower at its tip; the home photo drifts behind the words */
+  if (!reduced) {
+    const stem = el("div", "stem"), tip = el("i"), pic = $(".hero-pic"), words = $(".hero-text");
+    stem.setAttribute("aria-hidden", "true"); stem.append(el("b"), tip); top.append(stem);
+    let queued = false;
+    const move = () => {
+      queued = false;
+      const room = document.documentElement.scrollHeight - innerHeight, k = room > 0 ? Math.min(1, Math.max(0, scrollY / room)) : 0;
+      stem.style.setProperty("--k", k.toFixed(4));
+      if (pic && scrollY < innerHeight * 1.1) { pic.style.transform = `translateY(${(scrollY * .22).toFixed(1)}px) scale(${(1 + scrollY / 6000).toFixed(4)})`; words.style.transform = `translateY(${(scrollY * -.1).toFixed(1)}px)`; }
+    };
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
+    addEventListener("resize", move); move();
+  }
+
+  /* Blocks below the fold arrive softly, each time the page comes down to them */
   if (!reduced && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("here"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+    const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) e.target.classList.add("here"); else if (e.boundingClientRect.top > innerHeight * .9) e.target.classList.remove("here"); }), { rootMargin: "0px 0px -6% 0px" });
     $$(".row, .feel, .soft, .says, .msgs, .panels, .cards, .tiles, .part .faces").forEach((node) => {
       if (node.getBoundingClientRect().top < innerHeight) return;
       node.classList.add("arrive");
