@@ -81,7 +81,7 @@
   /* Blocks below the fold arrive softly, each time the page comes down to them */
   if (!reduced && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) e.target.classList.add("here"); else if (e.boundingClientRect.top > innerHeight * .9) e.target.classList.remove("here"); }), { rootMargin: "0px 0px -6% 0px" });
-    $$(".row, .feel, .soft, .says, .msgs, .panels, .cards, .tiles, .part .faces").forEach((node) => {
+    $$(".row, .feel, .soft, .says, .msgs, .panels, .cards, .tiles, .shots li, .part .faces").forEach((node) => {
       if (node.getBoundingClientRect().top < innerHeight) return;
       node.classList.add("arrive");
       io.observe(node);

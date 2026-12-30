@@ -1,7 +1,7 @@
 /* Text and pictures that answer the visitor. Everything here is an extra: without it, or with reduced
    motion, every page still shows all its words and photos.
    1 headings whose letters lift   2 sentences that light up while scrolling   3 panels that open
-   4 the flower with petals to touch   5 the growing timeline   6 cards that lean   7 the photo ring   8 the home page tree
+   4 the flower with petals to touch   5 the growing timeline   6 cards that lean   8 the home page tree
    9 the feelings   10 numbers that count up */
 (function () {
   "use strict";
@@ -131,59 +131,6 @@
       card.style.setProperty("--rx", (.5 - (e.clientY - b.top) / b.height) * 12 + "deg");
     });
     card.addEventListener("pointerleave", () => card.classList.remove("lean"));
-  });
-
-  /* 7: turns by itself; drag, the arrows or the keyboard turn it too; a tap opens the photo (script.js) */
-  if (!reduced) $$(".shots").forEach((list) => {
-    const items = $$("li", list), n = items.length, stage = el("div", "ring"), slice = 360 / n;
-    list.before(stage); stage.append(list);
-    let angle = 0, goal = null, speed = .12, paused = false, over = false, drag = null, moved = 0, seen = false, raf = 0, last = 0;
-    const size = () => { stage.style.setProperty("--r", Math.round(items[0].offsetWidth / 2 / Math.tan(Math.PI / n) * 1.12) + "px"); };
-    items.forEach((li, i) => li.style.setProperty("--a", i * slice + "deg"));
-    const place = () => {
-      list.style.transform = "translateZ(calc(var(--r) * -1)) rotateY(" + angle.toFixed(3) + "deg)";
-      items.forEach((li, i) => {
-        const c = Math.cos((angle + i * slice) * Math.PI / 180);
-        li.style.opacity = (c > 0 ? .5 + c * .5 : .3 + c * .14).toFixed(3);
-        li.style.pointerEvents = c > .3 ? "" : "none";
-      });
-    };
-    const step = (t) => {
-      raf = seen ? requestAnimationFrame(step) : 0;
-      const dt = Math.min(50, t - last) / 16.7; last = t;
-      if (drag) { /* the hand has it */ }
-      else if (goal !== null) { angle += (goal - angle) * Math.min(1, .09 * dt); if (Math.abs(goal - angle) < .05) { angle = goal; goal = null; } }
-      else {
-        speed += ((paused || over || $("dialog[open]") ? 0 : .12) - speed) * .04 * dt; // eases to rest, and back
-        angle += speed * dt;
-      }
-      place();
-    };
-    const turn = (d) => { goal = (Math.round((goal ?? angle) / slice) - d) * slice; };
-    const arrow = (d, label) => { const b = el("button", "btn line", label); b.type = "button"; b.addEventListener("click", () => turn(d)); return b; };
-    const bar = el("div", "acts ring-bar");
-    bar.append(arrow(-1, "Previous"), arrow(1, "Next"));
-    stage.after(bar);
-    if (hover) { stage.addEventListener("pointerover", (e) => { over = !!e.target.closest("li"); }); stage.addEventListener("pointerleave", () => { over = false; }); }
-    stage.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, a: angle, v: 0, px: e.clientX }; moved = 0; goal = null; });
-    addEventListener("pointermove", (e) => {
-      if (!drag) return;
-      moved = Math.max(moved, Math.abs(e.clientX - drag.x));
-      drag.v = e.clientX - drag.px; drag.px = e.clientX;
-      angle = drag.a + (e.clientX - drag.x) * .18;
-    });
-    const drop = () => { if (drag) { speed = clamp(drag.v * .12, -2.5, 2.5); drag = null; } };
-    addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
-    stage.addEventListener("click", (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true); // a drag is not a tap
-    stage.addEventListener("click", (e) => { if (moved <= 6 && !e.target.closest("a")) paused = !paused; }); // a tap beside the photos stops or starts it
-    items.forEach((li, i) => $("a", li).addEventListener("focus", (e) => {
-      if (!e.target.matches(":focus-visible")) return;
-      const want = -i * slice; goal = want + Math.round((angle - want) / 360) * 360;
-      stage.scrollLeft = 0;
-    }));
-    new ResizeObserver(size).observe(stage);
-    size(); place();
-    onScreen(stage, (s) => { seen = s; if (s && !raf) { last = performance.now(); raf = requestAnimationFrame(step); } });
   });
 
   /* 9: feelings, one answer at a time; nothing is remembered */
