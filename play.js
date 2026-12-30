@@ -2,7 +2,8 @@
    motion, every page still shows all its words and photos.
    1 headings whose letters lift   2 sentences that light up while scrolling   3 panels that open
    4 the flower with petals to touch   5 the growing timeline   6 cards that lean   8 the home page tree
-   9 the two messages   10 numbers that count up */
+   9 the two messages   10 numbers that count up
+   11 headings that arrive word by word */
 (function () {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -71,6 +72,9 @@
     addEventListener("resize", follow);
     follow();
   } else grows.forEach((g) => { g.style.setProperty("--g", 1); [...g.children].forEach((li) => li.classList.add("open")); });
+
+  /* 11: section headings, word by word; script.js says when they come into view */
+  if (!reduced) $$("h2.arrive:not(.sr)").forEach((h) => { split(h, false).forEach((w, i) => w.style.setProperty("--i", i)); h.classList.add("words"); });
 
   /* 3 */
   $$(".panels").forEach((set, s) => {
