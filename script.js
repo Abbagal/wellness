@@ -48,17 +48,17 @@
   const closer = (dialog) => { const b = el("button", "close"); b.type = "button"; b.setAttribute("aria-label", "Close"); b.addEventListener("click", () => dialog.close()); return b; };
 
   /* Photos open larger, with arrows */
-  const shots = $$(".shots a");
-  if (shots.length) {
-    const view = el("dialog", "view"), img = el("img"), cap = el("p"), n = shots.length;
+  const groups = $$(".shots").map((g) => $$("a", g));
+  if (groups.length) {
+    const view = el("dialog", "view"), img = el("img"), cap = el("p");
     view.setAttribute("aria-label", "Photo viewer");
-    let at = 0;
-    const show = (i) => { at = (i + n) % n; img.src = shots[at].href; img.alt = $("img", shots[at]).alt; cap.textContent = shots[at].dataset.caption + " (" + (at + 1) + " of " + n + ")"; };
+    let at = 0, shots = groups[0]; // each gallery turns through its own photos
+    const show = (i) => { const n = shots.length; at = (i + n) % n; img.src = shots[at].href; img.alt = $("img", shots[at]).alt; cap.textContent = shots[at].dataset.caption + " (" + (at + 1) + " of " + n + ")"; };
     const turn = (d, label) => { const b = el("button", "btn line", label); b.type = "button"; b.addEventListener("click", () => show(at + d)); return b; };
     const acts = el("div", "acts"); acts.append(turn(-1, "Previous"), turn(1, "Next"));
     view.append(closer(view), img, cap, acts);
     document.body.appendChild(view);
-    shots.forEach((a, i) => a.addEventListener("click", (e) => { e.preventDefault(); show(i); view.showModal(); }));
+    groups.forEach((g) => g.forEach((a, i) => a.addEventListener("click", (e) => { e.preventDefault(); shots = g; show(i); view.showModal(); })));
     view.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
   }
   $$("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));

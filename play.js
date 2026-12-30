@@ -134,8 +134,7 @@
   });
 
   /* 7: turns by itself; drag, the arrows or the keyboard turn it too; a tap opens the photo (script.js) */
-  const list = $(".shots");
-  if (list && !reduced) {
+  if (!reduced) $$(".shots").forEach((list) => {
     const items = $$("li", list), n = items.length, stage = el("div", "ring"), slice = 360 / n;
     list.before(stage); stage.append(list);
     let angle = 0, goal = null, speed = .12, paused = false, over = false, drag = null, moved = 0, seen = false, raf = 0, last = 0;
@@ -185,7 +184,7 @@
     new ResizeObserver(size).observe(stage);
     size(); place();
     onScreen(stage, (s) => { seen = s; if (s && !raf) { last = performance.now(); raf = requestAnimationFrame(step); } });
-  }
+  });
 
   /* 9: feelings, one answer at a time; nothing is remembered */
   $$(".feels").forEach((list) => {
