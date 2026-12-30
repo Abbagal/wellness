@@ -305,20 +305,45 @@ details > :not(summary) { padding-bottom: 20px; }
 .rose .petal[aria-pressed="true"] { background: #A93A5E; }
 .tiles.nums li { display: flex; } .tiles.nums b { font: 400 clamp(3rem, 2rem + 3vw, 4.8rem)/1.1 var(--head); }
 
-/* feelings */
-.feels { display: grid; gap: 34px; margin-top: 44px; } .feels p { margin: 6px 0 14px; }
-.feel { display: grid; gap: 22px 40px; margin-top: 34px; }
-@media (min-width: 900px) { .feel { grid-template-columns: 4fr 8fr; } .feel-chips { align-content: center; } }
-.feel-frame { position: relative; overflow: hidden; border-radius: 32px; background: var(--tone); }
-.feel-frame .garden { height: 150px; }
-.feel-chips { display: flex; flex-wrap: wrap; gap: 12px; } .part:not(.tint) .feel-chips button:not([aria-pressed="true"]):not(:hover) { background: var(--mist); }
-.chip { min-height: 54px; padding: 10px 26px; border: 0; border-radius: 999px; background: var(--paper); color: var(--deep); font: 500 1.2rem/1.2 var(--body); cursor: pointer; transition: background .5s, color .5s; }
-.chip:hover { background: var(--tone); }
-.chip[aria-pressed="true"] { background: var(--leaf); color: #fff; }
-.feel-card { position: relative; z-index: 1; min-height: 440px; padding: clamp(28px, 3.6vw, 52px); padding-bottom: 160px; }
-.feel-card.in > * { animation: rise-in 1s cubic-bezier(.2, .7, .2, 1) backwards; } .feel-card.in > :nth-child(2) { animation-delay: .15s; } .feel-card.in > :nth-child(3) { animation-delay: .3s; }
-.feel-card .feel-say { max-width: 18ch; font: 400 clamp(2.3rem, 1.4rem + 3.4vw, 4.4rem)/1.12 var(--head); color: var(--deep); text-wrap: balance; }
-.feel-card p + p { margin: 18px 0 28px; font-size: 1.3rem; color: var(--deep); }
+/* the tree on the home page */
+.tree { position: relative; margin-top: clamp(40px, 5vw, 72px); }
+.tree > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.tree > svg path { fill: none; stroke: #5B8A58; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; }
+.tree > svg path.bloomy { stroke: #A08ACB; }
+.root { position: relative; padding: 26px 30px; border-radius: 28px; background: var(--deep); text-align: center; }
+.root h3 { color: #fff; font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.9rem); }
+.root p { max-width: none; margin-top: 4px; color: #DDE9DC; }
+.leaves { display: grid; gap: 16px; }
+.leaf { position: relative; padding: 18px 20px 20px 92px; border-radius: 28px; background: var(--mist); }
+.leaf h3 { font-size: 1.5rem; } .leaf p { margin-top: 4px; line-height: 1.4; }
+.leaf a { color: inherit; text-decoration: none; } .leaf a::after { content: ""; position: absolute; inset: 0; border-radius: 28px; }
+.leaf a:focus-visible { outline: none; } .leaf a:focus-visible::after { outline: 3px solid var(--leaf); outline-offset: 3px; }
+.four .leaf { background: #F4F0FA; }
+.bud { position: absolute; left: 14px; top: 14px; display: grid; place-items: center; width: 62px; height: 62px; }
+.bud > * { grid-area: 1 / 1; }
+.bud .fl { width: 62px; height: 62px; fill: #F7C6CC; } .four .bud .fl { fill: #D2C2EC; } .leaf.sun .fl { fill: #FFD27A; } .leaf.lilac .fl { fill: #C9B4EA; } .leaf.sage .fl { fill: #B9D6AE; } .bud .fl circle { r: 9px; fill: #fff; }
+.bud .ic { z-index: 1; width: 24px; height: 24px; stroke: var(--deep); }
+/* the tree stands in its own strip of garden */
+.tree-part { --bed: clamp(150px, 16vw, 210px); position: relative; padding-bottom: calc(var(--bed) + 24px); } .tree-part > .garden { height: var(--bed); } .tree-part .tree { margin-top: 0; }
+.others { position: relative; justify-self: center; width: max-content; margin: 26px 0 26px 28px; padding: 8px 30px; border-radius: 999px; background: #6B4F9E; color: #fff; font: 400 1.35rem/1.4 var(--head); }
+.tree .leaves { margin-left: 28px; } .root + .leaves { margin-top: 26px; }
+@media (min-width: 1000px) {
+  .root { width: min(100%, 560px); margin-inline: auto; }
+  .tree .leaves { margin-left: 0; } .root + .leaves { margin-top: 92px; }
+  .five { grid-template-columns: repeat(5, 1fr); gap: 22px; } .four { grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .leaf { padding: 26px 18px 28px; text-align: center; }
+  .leaf h3 { font-size: clamp(1.3rem, .7rem + .95vw, 1.65rem); } .leaf p { margin-inline: auto; font-size: 1.05rem; }
+  .bud { position: relative; left: auto; top: auto; width: 84px; height: 84px; margin: 0 auto 14px; } .bud .fl { width: 84px; height: 84px; } .bud .ic { width: 30px; height: 30px; }
+  .others { margin: 64px auto 72px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .alive .leaf { opacity: .3; transform: translateY(26px) scale(.96); transition: opacity .7s, transform .9s cubic-bezier(.2, .8, .3, 1.2); }
+  .alive .leaf.on, .alive .leaf:focus-within { opacity: 1; transform: none; }
+  .alive .bud .fl { transform: scale(.2) rotate(-140deg); transition: transform 1.2s cubic-bezier(.2, .8, .3, 1.25); }
+  .alive .on .bud .fl { transform: none; }
+  .alive .others { opacity: .3; transform: scale(.8); transition: opacity .6s, transform .8s cubic-bezier(.2, .8, .3, 1.3); } .alive .others.on { opacity: 1; transform: none; }
+}
+@media (hover: hover) { .leaf:has(a):hover .fl { transform: rotate(60deg) scale(1.1); } .leaf:has(a):hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; } }
 
 /* picture cards, small facts with icons, and tap-to-call tiles */
 .ic { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--leaf); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }

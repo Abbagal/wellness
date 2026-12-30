@@ -1,7 +1,7 @@
 /* Text and pictures that answer the visitor. Everything here is an extra: without it, or with reduced
    motion, every page still shows all its words and photos.
    1 headings whose letters lift   2 sentences that light up while scrolling   3 panels that open
-   4 the flower with petals to touch   5 the growing timeline   6 cards that lean   8 the team strip   9 the feelings
+   4 the flower with petals to touch   5 the growing timeline   6 cards that lean   8 the team strip   9 the home page tree
    10 numbers that count up   11 headings that arrive word by word */
 (function () {
   "use strict";
@@ -147,29 +147,53 @@
     if (!hover) strip.addEventListener("click", () => strip.classList.toggle("paused")); // on a computer it rests under the mouse
   }
 
-  /* 9: feelings, one answer at a time; nothing is remembered */
-  $$(".feels").forEach((list) => {
-    const all = $$("li", list), box = el("div", "feel"), chips = el("div", "feel-chips"), card = el("div", "feel-card");
-    card.setAttribute("role", "status");
-    const buttons = all.map((li, i) => {
-      const b = el("button", "chip", $("h3", li).textContent);
-      b.type = "button";
-      b.addEventListener("click", () => pick(i));
-      chips.append(b);
-      return b;
-    });
-    function pick(i) {
-      buttons.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
-      card.replaceChildren(...[...all[i].children].slice(1).map((n) => n.cloneNode(true)));
-      if (!reduced) { card.classList.remove("in"); void card.offsetWidth; card.classList.add("in"); }
-    }
-    const frame = el("div", "feel-frame"), art = el("canvas", "garden");
-    art.dataset.flowers = "cosmos daisy"; art.setAttribute("aria-hidden", "true");
-    frame.append(card, art);
-    box.append(chips, frame);
-    list.replaceWith(box);
-    pick(document.documentElement.classList.contains("late") ? 0 : 3);
-  });
+  /* 9: the tree on the home page. Branches are drawn from box to box and follow the scroll, down and up */
+  const tree = $(".tree");
+  if (tree) {
+    const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("aria-hidden", "true"); tree.prepend(svg); tree.classList.add("alive");
+    const root = $(".root", tree), others = $(".others", tree), sets = $$(".leaves", tree).map((u) => $$(".leaf", u));
+    let limbs = [], queued = false;
+    const draw = () => {
+      const T = tree.getBoundingClientRect();
+      const box = (n) => { let x = n.offsetLeft, y = n.offsetTop; return { x, y, w: n.offsetWidth, h: n.offsetHeight, cx: x + n.offsetWidth / 2 }; };
+      svg.setAttribute("viewBox", "0 0 " + T.width + " " + T.height); svg.replaceChildren(); limbs = [];
+      const limb = (d, y0, y1, node, cls) => {
+        const p = document.createElementNS(NS, "path");
+        p.setAttribute("d", d); p.setAttribute("pathLength", "1"); if (cls) p.setAttribute("class", cls);
+        svg.append(p); limbs.push({ p, y0, y1, node });
+      };
+      const R = box(root), O = box(others), a = sets[0].map(box), b = sets[1].map(box), rb = R.y + R.h;
+      if (a[0].y === a[4].y) {
+        const curve = (x, y, B) => { const m = (y + B.y) / 2; return `M${x} ${y}C${x} ${m + 14} ${B.cx} ${m - 14} ${B.cx} ${B.y + 4}`; };
+        a.forEach((B, i) => limb(curve(R.cx, rb, B), rb, B.y, sets[0][i]));
+        const gap = (a[2].x + a[2].w + a[3].x) / 2, low = a[2].y + a[2].h;
+        limb(`M${R.cx} ${rb}C${R.cx} ${rb + 46} ${gap} ${rb + 30} ${gap} ${a[2].y}V${low}C${gap} ${low + 30} ${O.cx} ${O.y - 30} ${O.cx} ${O.y + 4}`, rb, O.y, others);
+        b.forEach((B, i) => limb(curve(O.cx, O.y + O.h, B), O.y + O.h, B.y, sets[1][i], "bloomy"));
+      } else {
+        const x = 12, twig = (B) => { const y = B.y + 44; return `M${x} ${y - 34}C${x} ${y} ${x + 8} ${y} ${B.x + 4} ${y}`; };
+        const end = (B) => B.y + 20;
+        limb(`M${x} ${rb - 8}V${end(O)}`, rb, end(O));
+        limb(`M${x} ${end(O)}V${b[3].y + 14}`, end(O), b[3].y + 14, null, "bloomy");
+        a.forEach((B, i) => limb(twig(B), B.y + 10, B.y + 70, sets[0][i]));
+        limb(`M${x} ${end(O)}H${O.x + 4}`, O.y, O.y + 20, others);
+        b.forEach((B, i) => limb(twig(B), B.y + 10, B.y + 70, sets[1][i], "bloomy"));
+      }
+      grow();
+    };
+    const grow = () => {
+      queued = false;
+      const y = reduced ? 1e9 : innerHeight * .8 - tree.getBoundingClientRect().top;
+      limbs.forEach(({ p, y0, y1, node }) => {
+        const t = clamp((y - y0) / (y1 - y0 + 30), 0, 1);
+        p.style.strokeDashoffset = 1 - t; p.style.opacity = t ? 1 : 0;
+        if (node) node.classList.toggle("on", t > .92);
+      });
+    };
+    addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(grow); } }, { passive: true });
+    new ResizeObserver(draw).observe(tree);
+    document.fonts.ready.then(draw);
+  }
 
   /* 10: numbers count up when they come into view */
   if (!reduced) $$("[data-count]").forEach((n) => {
