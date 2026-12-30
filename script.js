@@ -63,10 +63,10 @@
   }
   $$("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
 
-  /* A stem grows along the header with the page, a flower at its tip; the home photo drifts behind the words */
+  /* A fine line along the header follows the page; the home photo drifts behind the words */
   if (!reduced) {
-    const stem = el("div", "stem"), tip = el("i"), pic = $(".hero-pic"), words = $(".hero-text");
-    stem.setAttribute("aria-hidden", "true"); stem.append(el("b"), tip); top.append(stem);
+    const stem = el("div", "stem"), pic = $(".hero-pic"), words = $(".hero-text");
+    stem.setAttribute("aria-hidden", "true"); stem.append(el("b")); top.append(stem);
     let queued = false;
     const move = () => {
       queued = false;

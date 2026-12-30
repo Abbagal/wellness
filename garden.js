@@ -1,199 +1,140 @@
-/* The garden: flowers that open where the visitor's pointer or finger passes, and stay open.
-   Any <canvas class="garden" data-flowers="cosmos daisy"> becomes one. Kinds: cosmos, daisy, marigold, violet.
-   Drawn in the browser, no libraries. With reduced motion it is a still picture, already in bloom. */
+/* The lake: misty hills, still water and lotuses, after Powai in the morning.
+   Any <canvas class="garden" data-flowers="cosmos daisy"> becomes one; inside .head it has hills and a sun,
+   elsewhere only water. A lotus opens when the visitor's pointer or finger comes near, and stays open; a touch makes a ripple.
+   Lotus colours by name: cosmos pink, daisy white, marigold gold, violet mauve.
+   Drawn in the browser, no libraries. With reduced motion it is a still picture. */
 (function () {
   "use strict";
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const TAU = Math.PI * 2;
-  const COLOURS = {
-    cosmos: [["#F2A7B5", "#D9738A"], ["#F7C6CC", "#E08E9D"], ["#E98BA0", "#C25C77"]],
-    daisy: [["#FFFFFF", "#E3E8D8"], ["#FFF8E8", "#EADFC0"]],
-    marigold: [["#F6B73C", "#DE8A1E"], ["#F9CB5F", "#E5A02C"], ["#F09A3E", "#CF6F1F"]],
-    violet: [["#B9A2DC", "#8E74BD"], ["#CDBBE8", "#A08ACB"]]
+  const LOTUS = {
+    cosmos: ["#FBE9EB", "#EFC6CD", "#DFA3AE"], daisy: ["#FFFFFF", "#F6F1EC", "#E2DCD3"],
+    marigold: ["#FDF3D9", "#F4DFAE", "#E2C383"], violet: ["#F3EDF8", "#DCD0E8", "#BDADD0"]
   };
+  const place = [...location.pathname].reduce((n, ch) => n + ch.charCodeAt(0) * 37, 0); // every page has its own hills
+  const random = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const mix = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t);
+  const blend = (a, b, t) => a.map((v, i) => Math.round(mix(v, b[i], t)));
+  const ink = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
-  function random(seed) { return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
-  const mix = (a, b, t) => a + (b - a) * t;
-  const ease = (t) => t * t * (3 - 2 * t);
-
-  function petal(c, len, wide, tip) {
-    c.beginPath();
-    c.moveTo(0, 0);
-    c.bezierCurveTo(wide * .5, -len * .25, wide, -len * .8, wide * tip, -len);
-    c.quadraticCurveTo(0, -len * (tip > .3 ? .93 : 1.06), -wide * tip, -len);
-    c.bezierCurveTo(-wide, -len * .8, -wide * .5, -len * .25, 0, 0);
+  function petal(c, len, wide) {
+    c.beginPath(); c.moveTo(0, 0);
+    c.bezierCurveTo(wide, -len * .3, wide * .8, -len * .75, 0, -len);
+    c.bezierCurveTo(-wide * .8, -len * .75, -wide, -len * .3, 0, 0);
     c.fill();
   }
-
-  function head(c, p, r) {
-    const b = ease(p.bloom), [light, dark] = p.colour;
-    if (b < .98) { // the bud, which gives way to the petals
-      c.fillStyle = "#6E9A62";
-      c.beginPath(); c.ellipse(0, -r * .1, r * .2 * (1 - b * .4), r * .32 * (1 - b * .4), 0, 0, TAU); c.fill();
-      c.fillStyle = light;
-      c.beginPath(); c.ellipse(0, -r * .3, r * .1, r * .15, 0, 0, TAU); c.fill();
-    }
-    if (b < .02) return;
-    c.save();
-    c.scale(1, mix(.5, .84, b));
-    const ring = (n, len, wide, tip, colour, turn) => {
-      c.fillStyle = colour;
-      for (let i = 0; i < n; i++) { c.save(); c.rotate(i / n * TAU + turn); petal(c, len, wide, tip); c.restore(); }
+  function lotus(c, r, bloom, [pale, mid, deep]) {
+    const b = ease(bloom), fan = (n, spread, len, wide, colour) => {
+      for (let i = 0; i < n; i++) { // from the outside in, so the middle petal lies on top
+        const s = i % 2 ? 1 : -1, a = (1 - (i >> 1) / Math.max(1, (n - 1) / 2)) * s * (i === n - 1 ? 0 : 1);
+        c.save(); c.rotate(a * spread * mix(.36, 1, b)); c.fillStyle = colour; petal(c, r * len * mix(.86, 1, b), r * wide); c.restore();
+      }
     };
-    const l = r * b;
-    if (p.kind === "cosmos") {
-      ring(8, l, l * .36, .55, dark, p.turn + .39);
-      ring(8, l * .97, l * .31, .55, light, p.turn);
-    } else if (p.kind === "daisy") {
-      ring(13, l * .95, l * .15, .25, dark, p.turn + .24);
-      ring(13, l, l * .14, .25, light, p.turn);
-    } else if (p.kind === "violet") {
-      ring(5, l * .92, l * .5, .5, dark, p.turn + .3);
-      ring(5, l * .82, l * .42, .5, light, p.turn);
-    } else {
-      ring(12, l * .9, l * .27, .5, dark, p.turn);
-      ring(11, l * .72, l * .25, .5, light, p.turn + .2);
-      ring(9, l * .48, l * .2, .5, dark, p.turn + .5);
-      ring(7, l * .3, l * .15, .5, light, p.turn);
-    }
-    if (p.kind !== "marigold") {
-      c.fillStyle = "#E9A93A"; c.beginPath(); c.arc(0, 0, l * .19, 0, TAU); c.fill();
-      c.fillStyle = "#F7CF72"; c.beginPath(); c.arc(-l * .04, -l * .05, l * .11, 0, TAU); c.fill();
-    }
-    c.restore();
+    fan(7, 1.38, .98, .2, deep); fan(7, 1.06, 1.02, .2, mid); fan(5, .62, .9, .21, pale);
   }
 
-  function plant(canvas, number) {
-    const c = canvas.getContext("2d");
-    const kinds = (canvas.dataset.flowers || "cosmos daisy marigold violet").split(" ");
-    const big = canvas.hasAttribute("data-big");
-    const night = document.documentElement.classList.contains("night") && canvas.parentElement.matches(".hero, .head");
-    const mist = night ? [44, 68, 56] : [214, 228, 204], shade = night ? .62 : 1;
-    let flies = [];
-    let W, H, k, plants, grass, petals = [], raf = 0, seen = false, active = 0, skip = 0;
-    const hand = { x: -999, y: 0, on: false }, breeze = { x: 0 };
-
-    // three rows, back to front: size, haze, how many per 100px, tallest share of the canvas
-    const ROWS = big ? [[.5, .62, 5.2, .62], [.78, .3, 3.6, .7], [1.15, 0, 2.1, .66]] : [[.42, .55, 6, .66], [.62, .25, 4.2, .74], [.86, 0, 2.4, .74]];
+  function lake(canvas, number) {
+    const c = canvas.getContext("2d"), area = canvas.parentElement, wide = area.matches(".hero, .head");
+    const night = wide && document.documentElement.classList.contains("night");
+    const kinds = (canvas.dataset.flowers || "cosmos daisy").split(" ");
+    const hillFar = night ? [58, 84, 76] : [205, 222, 214], hillNear = night ? [22, 44, 38] : [104, 145, 130];
+    const waterTop = night ? [44, 68, 61] : [218, 232, 225], waterLow = night ? [24, 46, 40] : [171, 201, 188];
+    let W, H, k, line, back, plants = [], glints = [], rings = [], raf = 0, seen = false, odd = 0, active = 0, next = 0;
 
     function build() {
       const w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h || (w === W && h === H)) return;
-      const old = plants;
-      W = w; H = h;
-      k = Math.min(devicePixelRatio || 1, 2);
+      W = w; H = h; k = Math.min(devicePixelRatio || 1, 2);
       canvas.width = W * k; canvas.height = H * k;
-      const r = random(977 + number * 131);
-      plants = []; grass = [];
-      ROWS.forEach(([size, haze, count, tall], row) => {
-        const g = document.createElement("canvas"), x = g.getContext("2d");
-        g.width = W * k; g.height = H * k; x.scale(k, k);
-        const green = (t) => "rgb(" + [mix(mix(74, 128, t) * shade, mist[0], haze), mix(mix(122, 168, t) * shade, mist[1], haze), mix(mix(78, 104, t) * shade, mist[2], haze)].map(Math.round) + ")";
-        for (let i = 0, n = W / (3.6 + size * 2.4); i < n; i++) {
-          const bx = r() * W, bh = H * mix(.10, .32, r()) * mix(.8, 1.1, size), lean = (r() - .5) * 34 * size;
-          x.fillStyle = green(r());
-          x.beginPath(); x.moveTo(bx - 2.6 * size, H); x.quadraticCurveTo(bx + lean * .2, H - bh * .6, bx + lean, H - bh);
-          x.quadraticCurveTo(bx + lean * .3 + 3 * size, H - bh * .55, bx + 2.6 * size, H); x.fill();
+      line = wide ? H * .5 : H * .2;
+      const r = random(977 + number * 131 + place);
+      back = document.createElement("canvas"); back.width = W * k; back.height = H * k;
+      const x = back.getContext("2d"); x.scale(k, k);
+      if (wide) for (let row = 0; row < 4; row++) { // the hills, far to near, each standing in its own mist
+        const t = row / 3, top = line * mix(.5, .84, t), swell = line * mix(.28, .13, t), p = [r() * 9, r() * 9, r() * 9], stretch = Math.max(W, 700);
+        const height = (px) => { const u = px / stretch * TAU; return top - swell * (.55 * Math.sin(u * (1 + t) + p[0]) + .3 * Math.sin(u * (2.3 + t) + p[1]) + .1 * Math.sin(u * 6.1 + p[2])); };
+        const colour = blend(hillFar, hillNear, t * .82);
+        for (const flip of [0, 1]) {
+          const at = (px) => flip ? line + (line - height(px)) * .5 : height(px);
+          const g = x.createLinearGradient(0, flip ? line : top - swell, 0, flip ? line + (line - top + swell) * .5 : line);
+          g.addColorStop(0, ink(colour, flip ? .34 : 1)); g.addColorStop(1, ink(flip ? colour : blend(colour, waterTop, .72), flip ? 0 : 1));
+          x.fillStyle = g; x.beginPath(); x.moveTo(0, line);
+          for (let px = 0; px <= W + 8; px += 8) x.lineTo(px, at(px));
+          x.lineTo(W, line); x.fill();
         }
-        grass.push(g);
-        const n = Math.round(W / 100 * count);
-        for (let i = 0; i < n; i++) {
-          const kind = kinds[Math.floor(r() * kinds.length)], set = COLOURS[kind];
-          plants.push({
-            row, size, haze, kind, colour: set[Math.floor(r() * set.length)],
-            x: (i + .5 + (r() - .5) * .9) / n * W, h: H * tall * mix(.5, 1, r()), r: mix(20, 31, r()) * size * (big ? Math.min(1, .62 + W / 2600) : 1),
-            lean: (r() - .5) * 30 * size, phase: r() * TAU, turn: r() * TAU, tilt: (r() - .5) * .5, leaf: r(),
-            bloom: 0, want: r() < (still ? .82 : .4) ? 1 : 0
-          });
-          if (still) plants[plants.length - 1].bloom = plants[plants.length - 1].want;
-        }
-      });
-      flies = night ? Array.from({ length: Math.round(W / 60) }, () => ({ x: r() * W, y: H * mix(.04, .75, r()), p: r() * TAU, s: mix(.3, .8, r()) })) : [];
-      if (old && !still) { const share = old.filter((p) => p.want).length / old.length; plants.forEach((p) => { if (r() < share) p.bloom = p.want = 1; }); }
+      }
+      x.globalCompositeOperation = "destination-over";
+      const g = x.createLinearGradient(0, line, 0, H);
+      g.addColorStop(0, ink(waterTop, wide ? 1 : 0)); g.addColorStop(1, ink(waterLow, wide ? 1 : .75));
+      x.fillStyle = g; x.fillRect(0, line, W, H - line);
+
+      glints = Array.from({ length: Math.round(W / 26) }, () => { const d = r(); return { x: r() * W, y: mix(line + 4, H, d * d), w: mix(16, 110, r()) * mix(.4, 1.2, d), p: r() * TAU }; });
+      const old = plants, n = wide ? Math.max(5, Math.round(W / 165)) : Math.max(4, Math.round(W / 130));
+      plants = Array.from({ length: n }, (_, i) => {
+        const d = r(), kind = kinds[Math.floor(r() * kinds.length)], open = old[i] ? old[i].want : r() < (still ? .85 : .45) ? 1 : 0;
+        // the middle is left clear, so that the water stays open
+        return { x: (i + .5 + (r() - .5) * .7) / n * W, y: mix(line + (H - line) * .3, H * (wide ? .8 : .9), d), r: mix(19, 46, d) * (W < 600 ? .72 : 1) * (wide ? 1 : .9), set: LOTUS[kind], p: r() * TAU, pads: r() < .7 ? 2 : 1, side: r() < .5 ? -1 : 1, want: open, bloom: open };
+      }).sort((a, b) => a.y - b.y);
       draw(0);
     }
 
+    function pad(x, y, r, turn) {
+      c.beginPath(); c.moveTo(x, y); c.ellipse(x, y, r, r * .3, 0, turn, turn + TAU * .93); c.closePath(); c.fill();
+    }
+
     function draw(t) {
-      c.setTransform(k, 0, 0, k, 0, 0);
-      c.clearRect(0, 0, W, H);
-      let row = -1;
+      c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H);
+      if (wide) { // the sun behind the hills breathes: about four seconds in, six out
+        const cycle = t % 10, breath = still ? .6 : cycle < 4 ? ease(cycle / 4) : 1 - ease((cycle - 4) / 6);
+        const sx = W * (W < 700 ? .74 : .5), sy = line * .42, sr = Math.min(64, H * .11), tone = night ? [246, 236, 205] : [255, 250, 236];
+        for (const [size, a] of [[1.8, night ? .06 : .18], [1.4, night ? .1 : .26], [1, night ? .9 : .95]]) { c.fillStyle = ink(tone, a); c.beginPath(); c.arc(sx, sy, sr * (1 + (size - 1) * mix(.55, 1, breath)), 0, TAU); c.fill(); }
+      }
+      c.drawImage(back, 0, 0, W, H);
+      c.fillStyle = night ? "#C9DDD2" : "#FFFFFF";
+      for (const q of glints) {
+        c.globalAlpha = (.12 + .16 * Math.sin(t * .5 + q.p)) * (night ? .4 : 1.5); if (c.globalAlpha <= 0) continue;
+        c.beginPath(); c.ellipse(q.x + Math.sin(t * .12 + q.p) * 18, q.y, q.w, 1.1, 0, 0, TAU); c.fill();
+      }
+      c.strokeStyle = night ? "#C9DDD2" : "#FFFFFF"; c.lineWidth = 1.4;
+      for (const q of rings) for (let i = 0; i < 3; i++) {
+        const a = q.age - i * .5; if (a <= 0 || a > 4) continue;
+        c.globalAlpha = (1 - a / 4) * .7; c.beginPath(); c.ellipse(q.x, q.y, a * q.s, a * q.s * .28, 0, 0, TAU); c.stroke();
+      }
       for (const p of plants) {
-        if (p.row !== row) { row = p.row; c.globalAlpha = 1; c.drawImage(grass[row], 0, 0, W, H); }
-        const near = hand.on ? Math.max(0, 1 - Math.abs(hand.x - p.x) / 160) * Math.sign(p.x - hand.x || 1) : 0;
-        p.push = mix(p.push || 0, near * 9 * p.size, .06);
-        const sway = (Math.sin(t * .7 + p.phase + p.x * .006) * 6 + Math.sin(t * .31 + p.x * .003) * 5) * p.size + p.push;
-        const x = p.x + p.lean + sway, y = H - p.h;
-        c.globalAlpha = 1 - p.haze * .62;
-        c.strokeStyle = c.fillStyle = night ? "#3F6B4A" : "#5B8A58";
-        c.lineWidth = 2.6 * p.size;
-        c.beginPath(); c.moveTo(p.x, H); c.quadraticCurveTo(p.x + p.lean * .1, H - p.h * .55, x, y); c.stroke();
-        for (const s of [1, -1]) {
-          c.save(); c.translate(mix(p.x, x, .28) , H - p.h * (.38 + .16 * (s > 0 ? p.leaf : 1 - p.leaf)));
-          c.rotate(s * (1.02 + sway * .006)); petal(c, 40 * p.size, 7 * p.size, .1); c.restore();
-        }
-        c.save(); c.translate(x, y); c.rotate(p.tilt + sway * .012);
-        if (p.bloom === 1) { // an open flower no longer changes, so it is drawn once and reused
-          const m = Math.ceil(p.r * 1.1);
-          if (!p.open) { p.open = document.createElement("canvas"); p.open.width = p.open.height = m * 2 * k; const o = p.open.getContext("2d"); o.scale(k, k); o.translate(m, m); head(o, p, p.r); }
-          c.drawImage(p.open, -m, -m, m * 2, m * 2);
-        } else head(c, p, p.r);
-        c.restore();
-      }
-      for (const f of flies) { // fireflies, at night only
-        const x = f.x + Math.sin(t * f.s * .5 + f.p) * 26, y = f.y + Math.cos(t * f.s * .7 + f.p) * 14, glow = still ? .7 : .5 + .5 * Math.sin(t * f.s * 1.6 + f.p);
-        c.fillStyle = "#FBE08A";
-        c.globalAlpha = glow * .16; c.beginPath(); c.arc(x, y, 9, 0, TAU); c.fill();
-        c.globalAlpha = glow; c.beginPath(); c.arc(x, y, 2.2, 0, TAU); c.fill();
-      }
-      c.globalAlpha = 1;
-      for (const q of petals) {
-        c.save(); c.globalAlpha = Math.min(1, q.life); c.translate(q.x, q.y); c.rotate(q.a); c.fillStyle = q.colour; petal(c, 11, 5, .5); c.restore();
+        const y = p.y + Math.sin(t * .6 + p.p) * 1.4, x = p.x + Math.sin(t * .23 + p.p) * 2;
+        c.globalAlpha = night ? .8 : .92;
+        c.fillStyle = night ? "#2F5A4C" : "#6E9C88"; pad(x - p.side * p.r * 1.35, y + p.r * .18, p.r * 1.25, p.p);
+        if (p.pads > 1) { c.fillStyle = night ? "#3B6A5A" : "#86B09D"; pad(x + p.side * p.r * 1.7, y + p.r * .4, p.r * .9, p.p + 2); }
+        c.fillStyle = night ? "#3B6A5A" : "#7DA894"; pad(x, y + 1, p.r * 1.05, p.p + 4);
+        c.save(); c.translate(x, y + 2); c.globalAlpha = .2; c.scale(1, -.55); lotus(c, p.r, p.bloom, p.set); c.restore();
+        c.save(); c.translate(x, y); c.rotate(Math.sin(t * .5 + p.p) * .03); c.globalAlpha = night ? .88 : 1; lotus(c, p.r, p.bloom, p.set); c.restore();
       }
       c.globalAlpha = 1;
     }
 
-    function wakeNear(x, y, reach) {
-      for (const p of plants) if (!p.want) {
-        const dx = p.x + p.lean - x, dy = (H - p.h - y) * .55;
-        if (dx * dx + dy * dy < reach * reach) p.want = 1;
-      }
-    }
-
+    let last = 0;
     function step(now) {
       raf = seen ? requestAnimationFrame(step) : 0;
-      if (now - active > 1500 && (skip++ & 1)) return; // half the frames when nobody is touching it
-      // until someone joins in, a slow breeze walks through and wakes a flower here and there
-      if (!hand.on) {
-        breeze.x = (breeze.x + W / 620) % W;
-        if (skip % 6 === 0) { const p = plants[Math.floor(Math.random() * plants.length)]; if (Math.abs(p.x - breeze.x) < W * .16) p.want = 1; }
+      if (now - active > 1500 && (odd++ & 1)) return; // half the frames when nobody is touching it
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      if (now > next) { // now and then a drop falls and one more lotus opens
+        if (next) { rings.push({ x: W * mix(.12, .88, Math.random()), y: mix(line + (H - line) * .2, H * .85, Math.random()), s: 26, age: 0 }); const shut = plants.filter((p) => !p.want); if (shut.length) shut[0].want = 1; }
+        next = now + 4200;
       }
-      for (const p of plants) if (p.bloom < p.want) p.bloom = Math.min(1, p.bloom + .016 + p.bloom * .012);
-      petals = petals.filter((q) => (q.life -= .008) > 0);
-      petals.forEach((q) => { q.vy += .012; q.x += q.vx + Math.sin(now / 500 + q.a) * .5; q.y += q.vy; q.a += q.s; });
+      for (const p of plants) if (p.bloom < p.want) p.bloom = Math.min(1, p.bloom + dt * .55);
+      rings = rings.filter((q) => (q.age += dt) < 5);
       draw(now / 1000);
     }
 
-    const area = canvas.parentElement;
-    const reach = () => (big ? 150 : 95);
-    function follow(e) {
-      const b = canvas.getBoundingClientRect();
-      hand.x = e.clientX - b.left; hand.y = e.clientY - b.top; hand.on = true; active = performance.now();
-      wakeNear(hand.x, Math.max(hand.y, H * .3), reach());
-    }
     if (!still) {
-      area.addEventListener("pointermove", follow, { passive: true });
-      area.addEventListener("pointerleave", () => { hand.on = false; });
-      area.addEventListener("pointerdown", (e) => {
-        follow(e);
-        if (hand.y < 0) return;
-        const set = COLOURS[kinds[0]];
-        for (let i = 0; i < 9; i++) petals.push({ x: hand.x, y: hand.y, vx: (Math.random() - .5) * 3.4, vy: -1.2 - Math.random() * 1.6, a: Math.random() * TAU, s: (Math.random() - .5) * .09, life: 1.6, colour: set[i % set.length][0] });
-      }, { passive: true });
-      new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf) raf = requestAnimationFrame(step); }).observe(canvas);
+      const at = (e) => { const b = canvas.getBoundingClientRect(); return [(e.clientX - b.left) * W / b.width, (e.clientY - b.top) * H / b.height]; };
+      area.addEventListener("pointermove", (e) => { const [x, y] = at(e); active = performance.now(); for (const p of plants) if (Math.abs(p.x - x) < 90 && y > line * .6) p.want = 1; }, { passive: true });
+      area.addEventListener("pointerdown", (e) => { const [x, y] = at(e); active = performance.now(); if (y > line) rings.push({ x, y, s: 44, age: 0 }); for (const p of plants) if (Math.abs(p.x - x) < 120) p.want = 1; }, { passive: true });
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(step); } }).observe(canvas);
     }
     new ResizeObserver(build).observe(canvas);
     build();
   }
 
-  document.querySelectorAll("canvas.garden").forEach(plant);
+  document.querySelectorAll("canvas.garden").forEach(lake);
 })();

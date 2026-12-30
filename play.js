@@ -32,7 +32,7 @@
   if (h1 && !reduced) {
     const letters = split(h1, true), area = h1.closest("section");
     let at = [], frame = 0, wait = 0;
-    letters.forEach((l, i) => { l.style.animationDelay = i * 28 + "ms"; });
+    letters.forEach((l, i) => { l.style.animationDelay = i * 45 + "ms"; });
     h1.classList.add("lively");
     const measure = () => { at = letters.map((l) => { const b = l.getBoundingClientRect(); return [b.left + b.width / 2 + scrollX, b.top + b.height / 2 + scrollY]; }); };
     const lift = (x, y) => letters.forEach((l, i) => {
@@ -127,8 +127,8 @@
     card.addEventListener("pointermove", (e) => {
       card.classList.add("lean");
       const b = card.getBoundingClientRect();
-      card.style.setProperty("--ry", ((e.clientX - b.left) / b.width - .5) * 12 + "deg");
-      card.style.setProperty("--rx", (.5 - (e.clientY - b.top) / b.height) * 12 + "deg");
+      card.style.setProperty("--ry", ((e.clientX - b.left) / b.width - .5) * 5 + "deg");
+      card.style.setProperty("--rx", (.5 - (e.clientY - b.top) / b.height) * 5 + "deg");
     });
     card.addEventListener("pointerleave", () => card.classList.remove("lean"));
   });
