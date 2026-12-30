@@ -3,7 +3,7 @@
 A static website. No framework, no database, no build step.
 
 ## Pages
-- `index.html`: Home. The garden, then three ways in.
+- `index.html`: Home. A campus photo, then three ways in.
 - `get-help.html`: phone numbers, emails, timings and booking.
 - `flourishing-hub.html`: workshops, the Wellness Course, other courses, RISE IITB.
 - `community.html`: ambassadors, mentors, Faculty Team, SHINE, quiet places on campus.
