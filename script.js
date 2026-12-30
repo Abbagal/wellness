@@ -80,7 +80,9 @@
 
   /* Blocks below the fold arrive softly, each time the page comes down to them */
   if (!reduced && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) e.target.classList.add("here"); else if (e.boundingClientRect.top > innerHeight * .9) e.target.classList.remove("here"); }), { rootMargin: "0px 0px -6% 0px" });
+    const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) e.target.classList.add("here"); else if (e.boundingClientRect.top > innerHeight * .9) e.target.classList.remove("here"); }), { rootMargin: "0px 0px -14% 0px" });
+    // at the very end of the page nothing may stay hidden
+    addEventListener("scroll", () => { if (scrollY + innerHeight > document.documentElement.scrollHeight - 80) $$(".arrive").forEach((n) => n.classList.add("here")); }, { passive: true });
     $$(".part h2:not(.read), .part .lead, .part .acts, .two > *, .row, .soft, .say, .panels, .card, .tiles li, .shots li, .faces li, .flow > li, .days > *, .bloom, .quotes, .rasa h3, .sub").forEach((node) => {
       if (node.getBoundingClientRect().top < innerHeight || node.parentNode.closest(".arrive, .tree, .panel")) return;
       const near = [...node.parentNode.children].indexOf(node);

@@ -452,11 +452,28 @@ dialog::backdrop { background: rgba(29, 59, 44, .55); }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   main { overflow-x: clip; }
-  .arrive { opacity: 0; translate: 0 34px; transition: opacity .9s ease var(--wait, 0s), translate 1.1s cubic-bezier(.2, .7, .2, 1) var(--wait, 0s), scale 1.1s cubic-bezier(.2, .7, .2, 1) var(--wait, 0s), transform .5s cubic-bezier(.2, .8, .3, 1.3); }
-  .arrive.from-left { translate: -56px 0; } .arrive.from-right { translate: 56px 0; }
-  .shots .arrive, .card.arrive, .quotes.arrive { scale: .95; }
-  .arrive.here { opacity: 1; translate: none; scale: none; }
-  @supports (animation-timeline: view()) { .part.tint { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; } }
-  @keyframes settle { from { border-radius: 90px 90px 0 0; } to { border-radius: 0; } }
+  /* blocks arrive: they rise, or come in from the side */
+  .arrive { opacity: 0; translate: 0 80px; transition: opacity 1s ease var(--wait, 0s), translate 1.2s cubic-bezier(.16, .8, .24, 1) var(--wait, 0s), scale 1.2s cubic-bezier(.16, .8, .24, 1) var(--wait, 0s), clip-path 1.2s cubic-bezier(.16, .8, .24, 1) var(--wait, 0s), transform .5s cubic-bezier(.2, .8, .3, 1.3); }
+  .arrive.from-left { translate: -90px 0; } .arrive.from-right { translate: 90px 0; }
+  .shots .arrive, .card.arrive, .quotes.arrive { scale: .88; }
+  h2.arrive { translate: 0 50px; clip-path: inset(0 0 100% 0); }
+  .arrive.here { opacity: 1; translate: none; scale: none; } h2.arrive.here { clip-path: inset(-20% -5% -30% -5%); }
+  /* the first section slides over the opening picture like a sheet */
+  main > .part { position: relative; z-index: 1; }
+  main > :is(.hero, .head) + .part { margin-top: -30px; border-radius: 40px 40px 0 0; }
+  main > :is(.hero, .head) + .part:not(.tint) { background: var(--paper); }
+  .hero.photo { padding-bottom: calc(clamp(36px, 7svh, 72px) + 30px); }
+  /* and these follow the scroll itself, down and up (browsers without it simply skip them) */
+  @supports (animation-timeline: view()) {
+    .head { animation: sink linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .part.tint { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+    .part > .wrap { transform-origin: 50% 100%; animation: leave linear both; animation-timeline: view(); animation-range: exit 66% exit 100%; }
+    .shots img, .card > picture img { animation: draw-back linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    .card > picture { display: block; overflow: hidden; }
+  }
+  @keyframes sink { to { translate: 0 38%; opacity: .55; } }
+  @keyframes settle { from { border-radius: 120px 120px 0 0; } to { border-radius: 0; } }
+  @keyframes leave { to { opacity: .2; scale: .93; } }
+  @keyframes draw-back { from { scale: 1.22; } to { scale: 1; } }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
