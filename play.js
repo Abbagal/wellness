@@ -1,7 +1,7 @@
 /* Text and pictures that answer the visitor. Everything here is an extra: without it, or with reduced
    motion, every page still shows all its words and photos.
    1 headings whose letters lift   2 sentences that light up while scrolling   3 panels that open
-   4 the flower with petals to touch   5 the growing timeline   6 cards that lean   8 the home page tree
+   5 the growing timeline   6 cards that lean   8 the home page tree
    9 numbers that count up   10 headings that arrive word by word */
 (function () {
   "use strict";
@@ -88,41 +88,6 @@
     });
     set.classList.add("live");
     open(all[0]);
-  });
-
-  /* 4: a numbered list becomes a flower, one petal for each item */
-  $$(".shops").forEach((list) => {
-    const names = $$("li", list).map((li) => ($("span", li) || li).textContent), notes = $$("li", list).map((li) => ($("small", li) || {}).textContent), n = names.length;
-    const word = list.dataset.word === "" ? "" : "Workshop ";
-    const box = el("div", "bloom"), flower = el("div", "bloom-flower"), say = el("div", "bloom-say");
-    const count = el("p", "bloom-count"), title = el("p", "bloom-title"), note = el("p", "bloom-note");
-    let now = 0, timer = 0, touched = false;
-    const petals = names.map((name, i) => {
-      const b = el("button", "petal");
-      b.type = "button"; b.setAttribute("aria-label", word + (i + 1) + ": " + name + (notes[i] ? ". " + notes[i] : ""));
-      b.style.setProperty("--a", i * 360 / n + "deg");
-      b.append(el("span", "", String(i + 1)));
-      const pick = () => { touched = true; clearInterval(timer); show(i); };
-      b.addEventListener("click", pick);
-      b.addEventListener("focus", () => { if (b.matches(":focus-visible")) pick(); });
-      if (hover) b.addEventListener("pointerenter", pick);
-      flower.append(b);
-      return b;
-    });
-    flower.append(el("i"));
-    say.append(count, title); if (notes[0]) say.append(note);
-    box.append(flower, say);
-    function show(i) {
-      now = i;
-      petals.forEach((p, k) => p.setAttribute("aria-pressed", String(k === i)));
-      note.textContent = notes[i] || "";
-      count.textContent = word + (i + 1) + " of " + n;
-      title.textContent = names[i];
-      if (!reduced) { title.classList.remove("in"); void title.offsetWidth; title.classList.add("in"); }
-    }
-    list.replaceWith(box);
-    show(0);
-    if (!reduced) onScreen(box, (seen) => { clearInterval(timer); if (seen && !touched) timer = setInterval(() => show((now + 1) % n), 2600); });
   });
 
   /* 6 */

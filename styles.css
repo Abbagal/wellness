@@ -220,17 +220,61 @@ details > :not(summary) { padding-bottom: 20px; }
 /* the workshop flower */
 .shops { margin-top: 40px; }
 .bloom { display: grid; gap: 28px 72px; align-items: center; margin: 44px 0 20px; }
-.bloom-flower { position: relative; width: min(100%, 480px); aspect-ratio: 1; margin-inline: auto; }
-.petal { position: absolute; left: 39%; bottom: 50%; width: 22%; height: 48%; padding: 0; border: 0; border-radius: 50% 50% 46% 46% / 42% 42% 58% 58%; background: #F2A7B5; transform: rotate(var(--a)); transform-origin: 50% 100%; cursor: pointer; transition: transform .7s cubic-bezier(.2, .8, .3, 1.3), background .4s; }
-.petal:nth-child(even) { background: #F7C6CC; }
-.petal span { position: absolute; left: 0; right: 0; top: 20%; color: var(--deep); font: 400 1.6rem/1.2 var(--head); transform: rotate(calc(var(--a) * -1)); }
-.lilac .petal { background: #B9A2DC; } .lilac .petal:nth-child(even) { background: #D2C2EC; }
-.petal[aria-pressed="true"], .lilac .petal[aria-pressed="true"] { background: #6B4F9E; transform: rotate(var(--a)) scale(1.06); }
-.petal[aria-pressed="true"] span { color: #fff; }
-.petal:focus-visible { outline-offset: -4px; border-radius: 50% 50% 46% 46% / 42% 42% 58% 58%; z-index: 1; }
-.bloom-flower > i { position: absolute; inset: 40%; border-radius: 50%; background: radial-gradient(circle at 40% 38%, #F9DC8E, #F0AE35); }
+/* the living pictures (scenes.js) */
+.scene { --ink: #6B4F9E; position: relative; width: min(100%, 480px); aspect-ratio: 1; margin-inline: auto; }
+.rose .scene { --ink: #A93A5E; } .sun .scene { --ink: #8A4F0A; }
+.scene svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.scene svg text { font: 400 25px var(--head); text-anchor: middle; }
+.spots { position: absolute; inset: 0; pointer-events: none; }
+.spot { position: absolute; display: grid; place-items: center; width: 46px; height: 46px; margin: -23px 0 0 -23px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .92); color: var(--deep); font: 400 1.3rem/1 var(--head); cursor: pointer; pointer-events: auto; transition: background .4s, color .4s, scale .6s cubic-bezier(.2, .8, .3, 1.4); }
+.spot[aria-pressed="true"] { background: var(--ink); color: #fff; scale: 1.14; }
+.spot:focus-visible { border-radius: 50%; }
+.scene .part { transition: transform 1.1s cubic-bezier(.2, .8, .3, 1.2), opacity .6s; }
+.blades path { fill: none; stroke: #5B8A58; stroke-width: 4; stroke-linecap: round; }
+.scene .sway { transform-origin: 240px 430px; }
+.stalk { fill: none; stroke: #5B8A58; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--grow, 1)); transition: stroke-dashoffset 1.1s ease; }
+.plant .spot[aria-pressed="false"] { box-shadow: 0 0 0 2px var(--stem); }
+.plant .part { transform: scale(0) rotate(35deg); } .plant .part.on { transform: none; }
+.plant .part.at { transform: scale(1.07); }
+.fly { transform: translate(var(--fx), var(--fy)) rotate(14deg); transition: transform 1.7s cubic-bezier(.45, .05, .25, 1); } .wings path { fill: #F6A93B; }
+.lane { fill: none; stroke: #F1E0BF; stroke-width: 34; stroke-linecap: round; }
+.lit { fill: none; stroke: #F2A7B5; stroke-width: 34; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s ease; }
+.stones { fill: none; stroke: #fff; stroke-width: 8; stroke-linecap: round; stroke-dasharray: .1 20; }
+.walker { fill: #A93A5E; stroke: #fff; stroke-width: 3; }
+.paths .part { opacity: 0; } .paths .part.at { opacity: 1; } .paths .part.at .lit { stroke-dashoffset: 0; }
+.paths .halo { fill: #F2A7B5; transform-origin: 240px 66px; }
+.lamps svg, .scene.sun svg { overflow: hidden; border-radius: 36px; }
+.lamps .dots { fill: #F6B73C; opacity: .55; } .bowl { fill: #C9673B; transition: fill .8s; } .part.at + .bowl { fill: #E28550; }
+.lamps .glow { opacity: 0; transform: scale(.4); transform-origin: 0 -30px; transition: opacity 1.2s, transform 1.4s cubic-bezier(.2, .8, .3, 1.1); }
+.glow:has(+ .on) { opacity: .7; transform: none; } .glow:has(+ .at) { opacity: 1; transform: scale(1.35); }
+.lamps .part { transform: scale(0); } .lamps .part.on { transform: none; } .lamps .part.at { transform: scale(1.18); } .flame { transform-origin: 0 2px; }
+.lamps .spot[aria-pressed="true"] { background: #F6B73C; color: var(--deep); }
+.scene.sun .day { opacity: var(--k, 0); transition: opacity 1.4s; }
+.scene.sun .climb { transform: translateY(calc(var(--k, 0) * -84px)); transition: transform 1.5s cubic-bezier(.3, .7, .2, 1); }
+.scene.sun .spots { transform: translateY(calc(var(--k, 0) * -17.5%)); transition: transform 1.5s cubic-bezier(.3, .7, .2, 1); }
+.scene.sun .part { transform: scale(0); } .scene.sun .part.on { transform: none; } .scene.sun .part.at { transform: scale(1.09); } .scene.sun .halo { opacity: .5; }
+.scene.sun { --ink: #8A4F0A; } .scene.sun .blades path { stroke: #A9CB9C; }
+.wheel, .inner { transform-origin: 240px 240px; transform: rotate(var(--turn, 0deg)); transition: transform 1.5s cubic-bezier(.3, .7, .2, 1); } .inner { transform: rotate(calc(var(--turn, 0deg) * -1)); }
+.mandala .spots { transform: rotate(var(--turn, 0deg)); transition: transform 1.5s cubic-bezier(.3, .7, .2, 1); }
+.mandala .spot span { transform: rotate(calc(var(--turn, 0deg) * -1)); transition: transform 1.5s cubic-bezier(.3, .7, .2, 1); }
+.mandala .part.at { transform: scale(1.07); } .heart { fill: var(--now); transition: fill 1s; }
+@media (prefers-reduced-motion: no-preference) {
+  .mandala:not(.seen) .part { transform: scale(0); } .mandala.seen .part { animation: unfold 1s cubic-bezier(.2, .8, .3, 1.2) calc(var(--i) * .1s) backwards; }
+  .live .sway { animation: sway 7s ease-in-out infinite alternate; } .live .wings { animation: flap 1.1s ease-in-out infinite alternate; }
+  .live .stones { animation: along 1.4s linear infinite; } .live.paths .halo, .live.sun .halo { animation: breathe 3s ease-out infinite; }
+  .live .flame { animation: flicker 1.7s ease-in-out var(--d) infinite alternate; }
+  .scene:not(.live) * { animation-play-state: paused; }
+}
+@media (max-width: 480px) { .spot { width: 42px; height: 42px; margin: -21px 0 0 -21px; } }
+@media (prefers-reduced-motion: reduce) { .scene *, .scene .part { transition: none; } .walker { display: none; } }
+@keyframes unfold { from { transform: scale(0) rotate(-40deg); } }
+@keyframes sway { from { transform: rotate(-.8deg); } to { transform: rotate(.8deg); } }
+@keyframes flap { from { transform: scaleX(1); } to { transform: scaleX(.45); } }
+@keyframes along { to { stroke-dashoffset: -20.1; } }
+@keyframes breathe { from { transform: scale(1); opacity: .6; } to { transform: scale(1.4); opacity: 0; } }
+@keyframes flicker { 0% { transform: scale(1, 1) skewX(0); } 40% { transform: scale(.93, 1.08) skewX(2.5deg); } 70% { transform: scale(1.04, .95) skewX(-2deg); } 100% { transform: scale(.97, 1.05) skewX(1deg); } }
 .bloom-title { min-height: 3.4em; margin-top: 8px; font: 400 clamp(2.1rem, 1.3rem + 2.8vw, 3.8rem)/1.14 var(--head); color: var(--deep); text-wrap: balance; }
-.bloom-title.in { animation: rise-in .8s cubic-bezier(.2, .7, .2, 1); }
+.bloom-title.in, .bloom-note.in { animation: rise-in .8s cubic-bezier(.2, .7, .2, 1); }
 @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } }
 @media (min-width: 900px) { .bloom { grid-template-columns: 480px 1fr; } }
 
@@ -289,8 +333,6 @@ details > :not(summary) { padding-bottom: 20px; }
 /* the initiative pages */
 .shops li { flex-wrap: wrap; } .shops small { flex-basis: 100%; padding-left: calc(1.2em + 16px); color: var(--quiet); font-weight: 400; }
 .bloom-note { max-width: 34ch; margin-top: 14px; font-size: 1.3rem; color: var(--deep); } .bloom-title:has(+ .bloom-note) { min-height: 0; } .bloom-say:has(.bloom-note) { min-height: 15rem; }
-.sun .petal { background: #F9CB5F; } .sun .petal:nth-child(even) { background: #FBDD9B; } .sun .petal[aria-pressed="true"] { background: #8A4F0A; }
-.rose .petal[aria-pressed="true"] { background: #A93A5E; }
 .tiles.nums li { display: flex; } .tiles.nums b { font: 400 clamp(3rem, 2rem + 3vw, 4.8rem)/1.1 var(--head); }
 
 /* the tree on the home page */
