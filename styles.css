@@ -175,7 +175,7 @@ details > :not(summary) { padding-bottom: 20px; }
 
 /* team */
 .lead-one { display: grid; gap: 28px 64px; align-items: end; }
-.lead-one img { width: min(100%, 420px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 32px; background: var(--mist); }
+.lead-one img { width: min(100%, 420px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 32px; background: var(--stem); }
 @media (min-width: 800px) { .lead-one { grid-template-columns: 420px 1fr; } }
 .leads + .tint { padding-top: 0; } .leads + .tint > .wrap::before { content: ""; display: block; margin-bottom: clamp(48px, 5.6vw, 84px); border-top: 1px solid var(--stem); }
 .faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 36px 24px; margin-top: 44px; }
