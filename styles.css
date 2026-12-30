@@ -334,6 +334,7 @@ details > :not(summary) { padding-bottom: 20px; }
 @media (min-width: 760px) { .days { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 900px) { .tiles.four { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 899px) { .tiles.four { grid-template-columns: 1fr 1fr; } }
+.card > picture img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .rasa .bloom .bloom-say { min-height: 0; } .rasa { margin-top: clamp(44px, 5vw, 76px); } .rasa h3 { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.5rem); }
 @media (min-width: 900px) { .cards.pair { grid-template-columns: 1fr 1fr; } }
 
