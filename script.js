@@ -63,10 +63,10 @@
   }
   $$("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); }));
 
-  /* A fine line along the header follows the page */
+  /* A stem grows along the header with the page, a flower at its tip */
   if (!reduced) {
-    const stem = el("div", "stem");
-    stem.setAttribute("aria-hidden", "true"); stem.append(el("b")); top.append(stem);
+    const stem = el("div", "stem"), tip = el("i");
+    stem.setAttribute("aria-hidden", "true"); stem.append(el("b"), tip); top.append(stem);
     let queued = false;
     const move = () => {
       queued = false;
@@ -79,14 +79,14 @@
 
   /* Blocks below the fold arrive softly, each time the page comes down to them */
   if (!reduced && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) e.target.classList.add("here"); else if (e.boundingClientRect.top > innerHeight * .9) e.target.classList.remove("here"); }), { rootMargin: "0px 0px -14% 0px" });
+    const io = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) e.target.classList.add("here"); else if (e.target.getBoundingClientRect().top > innerHeight) e.target.classList.remove("here"); }), { rootMargin: "0px 0px -14% 0px" });
     // at the very end of the page nothing may stay hidden
     addEventListener("scroll", () => { if (scrollY + innerHeight > document.documentElement.scrollHeight - 80) $$(".arrive").forEach((n) => n.classList.add("here")); }, { passive: true });
-    $$(".part h2:not(.read), .part .lead, .part .acts, .two > *, .row, .soft, .say, .panels, .card, .tiles li, .shots li, .faces li, .flow > li, .days > *, .bloom, .quotes, .rasa h3, .sub").forEach((node) => {
-      if (node.getBoundingClientRect().top < innerHeight || node.parentNode.closest(".arrive, .tree, .panel")) return;
+    $$(".part h2:not(.read), .part .lead, .part .acts, .two > *, .row, .soft, .say, .panels, .card, .tiles li, .shots li, .faces li, .msg, .feel, .days > *, .bloom, .rasa h3, .sub").forEach((node) => {
+      if (node.getBoundingClientRect().top < innerHeight || node.parentNode.closest(".arrive, .strip, .panel")) return;
       const near = [...node.parentNode.children].indexOf(node);
       if (node.matches(".two > *, .days > *")) node.classList.add(near ? "from-right" : "from-left");
-      if (node.matches(".tiles li, .card, .faces li, .shots li, .flow > li")) node.style.setProperty("--wait", (near % 4) * .1 + "s");
+      if (node.matches(".tiles li, .card, .faces li, .shots li, .msg")) node.style.setProperty("--wait", (near % 4) * .1 + "s");
       node.classList.add("arrive");
       io.observe(node);
     });

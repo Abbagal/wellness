@@ -3,10 +3,11 @@
 A static website. No framework, no database, no build step.
 
 ## Pages
-- `index.html`: Home. A campus photo, then three ways in.
+- `index.html`: Home. The flower garden, the feelings, our leadership and the team.
 - `get-help.html`: phone numbers, emails, timings and booking.
 - `care.html`, `shine.html`, `rise.html`, `wrt.html`: one page for each initiative, from the November 2026 slides.
 - `flourishing-hub.html`: workshops, the Wellness Course and other courses.
+- `community.html`: ambassadors, mentors, faculty and quiet places.
 - `team.html`: leadership and teams.
 - `events.html`: the 2nd National Wellbeing Conclave and the calendar link.
 - `about.html`: how we work, how it grew, reports.
@@ -14,8 +15,8 @@ A static website. No framework, no database, no build step.
 ## Shared files
 - `site-chrome.js`: header menu and footer for every page.
 - `script.js`: phone menu, email links, photo viewer, soft arrivals.
-- `leaves.js`: the peepal branches and the soft leaf shade behind every page, drawn by code.
-- `play.js`: lively headings, opening panels, the workshop flower, the timeline and the home page tree.
+- `garden.js`: the flowers that open under the pointer or finger.
+- `play.js`: lively headings, opening panels, the workshop flower, the timeline, the feelings and the team strip.
 - `styles.css`: colours are at the top. Greens, with rose, marigold and lilac as accents. No blue.
 
 ## The sky and the page colours

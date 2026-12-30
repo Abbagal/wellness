@@ -11,6 +11,7 @@
     ["shine.html", "SHINE"],
     ["rise.html", "RISE"],
     ["wrt.html", "WRT"],
+    ["community.html", "Community"],
     ["team.html", "Team"],
     ["events.html", "Events"]
   ];
@@ -20,9 +21,11 @@
 
   var links = NAV.map(function (n) { return '<li><a href="' + n[0] + '"' + here(n[0]) + ">" + n[1] + "</a></li>"; }).join("");
 
-  // Late at night (10 pm to 4 am) the home page says so. To preview, add ?time=late to the address.
-  var h = new Date().getHours();
-  if (/[?&]time=late\b/.test(location.search) || h >= 22 || h < 4) document.documentElement.classList.add("late");
+  // The sky follows the visitor's clock. To preview: add ?time=morning, day, evening, night or late to the address.
+  var ask = /[?&]time=(morning|day|evening|night|late)\b/.exec(location.search), h = new Date().getHours();
+  var time = ask ? ask[1] : h >= 22 || h < 4 ? "late" : h < 5 || h >= 19 ? "night" : h < 9 ? "morning" : h < 16 ? "day" : "evening";
+  document.documentElement.classList.add(time);
+  if (time === "late") document.documentElement.classList.add("night");
 
   document.currentScript.insertAdjacentHTML("afterend",
     '<header class="top"><div class="top-in">' +
