@@ -3,7 +3,7 @@
 A static website. No framework, no database, no build step.
 
 ## Pages
-- `index.html`: Home. The flower garden, the tree of initiatives and our leadership.
+- `index.html`: Home. The flower garden, the work in four numbers, the tree of initiatives, the national role and our leadership.
 - `get-help.html`: phone numbers, emails, timings and booking.
 - `care.html`, `shine.html`, `rise.html`, `wrt.html`: one page for each initiative, from the November 2026 slides.
 - `flourishing-hub.html`: workshops, the Wellness Course and other courses.
