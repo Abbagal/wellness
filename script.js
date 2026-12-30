@@ -9,7 +9,7 @@
   $("main").insertAdjacentHTML("afterend", window.SITE_FOOTER);
 
   const greet = $(".hero p");
-  if (greet && document.documentElement.classList.contains("late")) greet.after(el("p", "", "Still awake? So are we. Someone is here all night."));
+  if (greet && document.documentElement.classList.contains("late")) greet.textContent = "Still awake? So are we. Someone is here all night.";
 
   /* Header: solid once the page moves; the menu on phones */
   const top = $(".top"), menu = $(".menu");

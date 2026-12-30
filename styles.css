@@ -82,6 +82,7 @@ main { overflow-x: clip; }
 .hero .garden { height: min(58%, 560px); }
 .hero > :not(canvas) { position: relative; z-index: 1; }
 .hero p { max-width: 36ch; margin: 20px auto 0; font-size: 1.28rem; line-height: 1.45; color: var(--deep); text-wrap: balance; }
+.hero .what { max-width: 46ch; margin-top: 12px; font-size: 1.1rem; }
 .hero .acts { justify-content: center; }
 @media (max-width: 939px) { .hero .garden { height: 46%; } }
 .head { position: relative; padding: calc(var(--bar) + clamp(36px, 7vw, 88px)) 0 clamp(190px, 20vw, 250px); overflow: hidden; color: var(--text); background: var(--sky); }
@@ -301,7 +302,7 @@ details > :not(summary) { padding-bottom: 20px; }
 .faces .fl { width: 64px; }
 
 /* home: the work in numbers, and the national role */
-.glance { padding-bottom: 0; } .part.glance > .wrap > h2 { max-width: 16em; }
+.glance { padding-bottom: 0; }
 @media (max-width: 480px) { .glance .tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .glance .tiles.nums li { padding: 20px 16px; } .glance .tiles.nums b { font-size: 2.5rem; } }
 .nation { display: grid; gap: 24px 64px; align-items: center; margin-bottom: clamp(56px, 7vw, 104px); padding: clamp(30px, 5vw, 68px); border-radius: 36px; background: var(--deep); }
 .nation h2 { color: #fff; } .nation p { color: #E3EDE0; font-size: 1.3rem; line-height: 1.5; } .nation .btn { background: #fff; color: var(--deep); }
