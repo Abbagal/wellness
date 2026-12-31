@@ -519,18 +519,20 @@ dialog::backdrop { background: rgba(29, 59, 44, .55); }
   ::view-transition-old(words) { animation: words-out .4s ease both; } ::view-transition-new(words) { animation: words-in .9s .15s cubic-bezier(.16, .7, .2, 1) both; }
   @keyframes words-out { to { opacity: 0; translate: 0 -34px; } } @keyframes words-in { from { opacity: 0; translate: 0 60px; } }
 
-  /* blocks arrive when the page comes down to them (script.js adds .arrive and .here) */
-  .arrive { --slow: cubic-bezier(.16, .7, .2, 1); opacity: 0; translate: 0 70px; transition: opacity 1.1s ease var(--wait, 0s), translate 1.5s var(--slow) var(--wait, 0s), rotate 1.5s var(--slow) var(--wait, 0s); }
+  /* blocks arrive when the page comes to them, from below or from above (script.js adds .arrive, .above and .here) */
+  .arrive { --slow: cubic-bezier(.16, .7, .2, 1); opacity: 0; translate: 0 80px; transition: opacity .75s ease var(--wait, 0s), translate 1.1s var(--slow) var(--wait, 0s), rotate 1.1s var(--slow) var(--wait, 0s); }
+  .arrive.above { translate: 0 -80px; }
   .arrive.from-left { translate: -90px 0; } .arrive.from-right { translate: 90px 0; }
-  .card.arrive:not(.here) { rotate: 4deg; } .card.arrive { transform-origin: 50% 0; }   /* like a petal settling; names of people always stay straight */
+  .card.arrive:not(.here) { rotate: 4deg; } .card.arrive.above:not(.here) { rotate: -4deg; } .card.arrive { transform-origin: 50% 0; }   /* like a petal settling; names of people always stay straight */
   .arrive.here { opacity: 1; translate: none; rotate: none; }
   /* pictures open like a petal: pointed at two corners, round at the other two */
-  .shots a, .arrive > picture, picture.arrive, .poster.arrive { clip-path: inset(0 round 24px); transition: clip-path 1.7s cubic-bezier(.3, .6, .15, 1) var(--wait, 0s), opacity .8s ease var(--wait, 0s); }
+  .shots a, .arrive > picture, picture.arrive, .poster.arrive { clip-path: inset(0 round 24px); transition: clip-path 1.2s cubic-bezier(.3, .6, .15, 1) var(--wait, 0s), opacity .8s ease var(--wait, 0s); }
   .shots a:focus-visible { clip-path: none; }
   .shots .arrive { translate: none; } .two > picture.arrive, .poster.arrive { translate: none; }
   .shots .arrive:not(.here) a, .arrive:not(.here) > picture, picture.arrive:not(.here), .poster.arrive:not(.here) { clip-path: inset(24% 34% round 0 100% 0 100%); }
   /* headings come word by word (play.js splits them) */
-  h2.words { translate: none; opacity: 1; } .words .w { opacity: 0; translate: 0 .55em; rotate: 5deg; transform-origin: 0 100%; transition: opacity .9s ease calc(var(--i) * .11s), translate 1.2s cubic-bezier(.16, .7, .2, 1) calc(var(--i) * .11s), rotate 1.2s cubic-bezier(.16, .7, .2, 1) calc(var(--i) * .11s); }
+  h2.words { translate: none; opacity: 1; } .words .w { opacity: 0; translate: 0 .55em; rotate: 5deg; transform-origin: 0 100%; transition: opacity .7s ease calc(var(--i) * .07s), translate 1s cubic-bezier(.16, .7, .2, 1) calc(var(--i) * .07s), rotate 1s cubic-bezier(.16, .7, .2, 1) calc(var(--i) * .07s); }
+  .words.above .w { translate: 0 -.55em; rotate: -5deg; }
   .words.here .w { opacity: 1; translate: none; rotate: none; }
   /* the small round icons open a moment after their tile */
   .tiles .arrive .ic { scale: .3; rotate: -50deg; transition: scale 1.2s cubic-bezier(.2, .9, .3, 1.25) calc(var(--wait, 0s) + .15s), rotate 1.2s ease calc(var(--wait, 0s) + .15s); } .tiles .arrive.here .ic { scale: none; rotate: none; }
@@ -547,13 +549,13 @@ dialog::backdrop { background: rgba(29, 59, 44, .55); }
   @supports (animation-timeline: view()) {
     .hero > :not(canvas), .head > .wrap { animation: sink linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
     .part.tint { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
-    .part > .wrap { animation: leave linear both; animation-timeline: view(); animation-range: exit 70% exit 100%; }
+    .part > .wrap { animation: leave linear both; animation-timeline: view(); animation-range: exit 55% exit 100%; }
     .shots img, .card > picture img { animation: draw-back linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
     .card > picture { display: block; overflow: hidden; }
   }
   @keyframes sink { to { translate: 0 90px; opacity: 0; } }
   @keyframes settle { from { border-radius: 120px 120px 0 0; } to { border-radius: 0; } }
-  @keyframes leave { to { opacity: .3; } }
+  @keyframes leave { to { opacity: .15; scale: .96; } }
   @keyframes draw-back { from { scale: 1.18; } to { scale: 1; } }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
