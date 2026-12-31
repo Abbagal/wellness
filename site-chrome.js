@@ -1,5 +1,6 @@
 /* The header and footer of every page. Change them here and every page follows.
-   Phone numbers, emails and booking live on ONE page only, get-help.html (the crisis number is also on wrt.html). Please keep it that way:
+   Phone numbers, emails and booking live on ONE page only, get-help.html (the crisis number is also on wrt.html,
+   and the footer has the crisis number, the address and the wellness email). Please keep it that way:
    other pages link there instead of repeating them. */
 (function () {
   "use strict";
@@ -37,12 +38,24 @@
       '<a class="btn help" href="get-help.html"' + here("get-help.html") + ">Connect</a>" +
     "</div></header>");
 
+  var EXPLORE = ["care.html", "flourishing-hub.html", "shine.html", "rise.html", "wrt.html", "events.html", "team.html"];
+  var explore = NAV.filter(function (n) { return EXPLORE.indexOf(n[0]) >= 0; }).concat([["get-help.html", "Connect"]])
+    .map(function (n) { return '<li><a href="' + n[0] + '"' + here(n[0]) + ">" + n[1] + "</a></li>"; }).join("");
+
   window.SITE_FOOTER =
-    '<footer class="foot"><div class="wrap foot-in">' +
-      '<p class="foot-name">Student Wellness, IIT Bombay</p>' +
-      '<ul><li><a href="https://swc.iitb.ac.in" target="_blank" rel="noopener">Student Wellness Centre</a></li>' +
-      '<li><a href="https://www.flourishing-iitb.org" target="_blank" rel="noopener">Flourishing Hub portal</a></li>' +
-      '<li><a href="https://www.iitb.ac.in" target="_blank" rel="noopener">IIT Bombay</a></li></ul>' +
-      '<p class="foot-small">This site has no sign-ups, no forms and no tracking, and keeps none of your data. Share image: <a href="https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg" target="_blank" rel="noopener">Main Building</a> by Shishirdasika, CC BY-SA 4.0, cropped.</p>' +
+    '<footer class="foot"><div class="wrap">' +
+      '<p class="foot-now"><span>Need someone now?</span> <a href="tel:+918356810252">WRT, 24x7: <b>+91 8356-810252</b></a></p>' +
+      '<div class="foot-in">' +
+        '<div><p class="foot-name">Student Wellness, IIT Bombay</p>' +
+          "<address>Student Wellness Centre<br>6th floor, New Student Activity Centre<br>IIT Bombay, Powai, Mumbai 400076</address>" +
+          '<p><a class="mail" href="get-help.html">wellness [at] iitb [dot] ac [dot] in</a></p></div>' +
+        '<nav aria-label="Explore"><h2>Explore</h2><ul class="foot-two">' + explore + "</ul></nav>" +
+        '<nav aria-label="IIT Bombay sites"><h2>IIT Bombay</h2><ul>' +
+          '<li><a href="https://swc.iitb.ac.in" target="_blank" rel="noopener">Student Wellness Centre</a></li>' +
+          '<li><a href="https://www.flourishing-iitb.org" target="_blank" rel="noopener">Flourishing Hub portal</a></li>' +
+          '<li><a href="https://www.iitb.ac.in" target="_blank" rel="noopener">IIT Bombay</a></li></ul></nav>' +
+      "</div>" +
+      // The photo credit is required by its licence for as long as images/hero.jpg is the share image.
+      '<p class="foot-small"><span>© ' + new Date().getFullYear() + ' Student Wellness, IIT Bombay</span> <span>Share image: <a href="https://commons.wikimedia.org/wiki/File:Main_building_in_IIT_Bombay.jpg" target="_blank" rel="noopener">Main Building</a> by Shishirdasika, CC BY-SA 4.0, cropped</span></p>' +
     "</div></footer>";
 })();
