@@ -17,12 +17,18 @@
     const text = node.textContent;
     const show = el("span"); show.setAttribute("aria-hidden", "true");
     const bits = [];
-    text.split(/[ \n\t]+/).forEach((w, i) => {
-      if (i) show.append(" ");
-      const word = el("span", "w", letters ? "" : w);
-      if (letters) for (const ch of w) { const l = el("span", "l", ch); word.append(l); bits.push(l); } else bits.push(word);
-      show.append(word);
+    // Spans inside the text (a line in handwriting, say) are kept; only their words are split.
+    const cut = (from, to) => from.childNodes.forEach((c) => {
+      if (c.nodeType === 1) { const same = c.cloneNode(false); to.append(same); cut(c, same); return; }
+      c.textContent.split(/[ \n\t]+/).forEach((w, i) => {
+        if (i) to.append(" ");
+        if (!w) return;
+        const word = el("span", "w", letters ? "" : w);
+        if (letters) for (const ch of w) { const l = el("span", "l", ch); word.append(l); bits.push(l); } else bits.push(word);
+        to.append(word);
+      });
     });
+    cut(node, show);
     node.replaceChildren(el("span", "sr", text), show);
     return bits;
   }
